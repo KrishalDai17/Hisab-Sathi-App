@@ -1,10 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hisab_sathi/app/hisab_sathi_app.dart';
 import 'package:hisab_sathi/app/router.dart';
+import 'package:hisab_sathi/core/database/app_database.dart';
+import 'package:hisab_sathi/core/database/database_opener.dart';
+import 'package:hisab_sathi/core/database/seed_data.dart';
+import 'package:hisab_sathi/core/providers/app_providers.dart';
+import 'package:hisab_sathi/core/security/encryption_key_service.dart';
 import 'package:hisab_sathi/core/theme/app_theme.dart';
 import 'package:hisab_sathi/core/utils/npr_formatter.dart';
 import 'package:hisab_sathi/features/splash/presentation/splash_screen.dart';
+
+Future<({AppDatabase db, InMemorySecretStore store})> _createSeededTestEnv() async {
+  final store = InMemorySecretStore();
+  final db = DatabaseOpener.openInMemoryDatabase();
+  await LocalSeedData.seedIfEmpty(db);
+  return (db: db, store: store);
+}
 
 void main() {
   group('NprFormatter (integer paisa)', () {
@@ -31,7 +44,7 @@ void main() {
     });
   });
 
-  group('Phase 1 UI Screens', () {
+  group('Phase 1 & Phase 2 UI Integration', () {
     testWidgets('Splash screen displays brand title and tagline', (
       tester,
     ) async {
@@ -51,8 +64,17 @@ void main() {
     });
 
     testWidgets('Onboarding advances slides and skips to Auth', (tester) async {
+      final env = await _createSeededTestEnv();
+      addTearDown(env.db.close);
+
       await tester.pumpWidget(
-        const HisabSathiApp(initialRoute: AppRoutes.onboarding),
+        ProviderScope(
+          overrides: [
+            secretStoreProvider.overrideWithValue(env.store),
+            appDatabaseProvider.overrideWithValue(env.db),
+          ],
+          child: const HisabSathiApp(initialRoute: AppRoutes.onboarding),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -69,11 +91,20 @@ void main() {
       expect(find.text('Welcome Back!'), findsOneWidget);
     });
 
-    testWidgets('Auth screen toggles Login/Register and navigates on valid submit', (
+    testWidgets('Auth screen toggles Login/Register and enters local dashboard', (
       tester,
     ) async {
+      final env = await _createSeededTestEnv();
+      addTearDown(env.db.close);
+
       await tester.pumpWidget(
-        const HisabSathiApp(initialRoute: AppRoutes.auth),
+        ProviderScope(
+          overrides: [
+            secretStoreProvider.overrideWithValue(env.store),
+            appDatabaseProvider.overrideWithValue(env.db),
+          ],
+          child: const HisabSathiApp(initialRoute: AppRoutes.auth),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -105,40 +136,81 @@ void main() {
       expect(find.text('Total Balance'), findsOneWidget);
     });
 
-    testWidgets('Main Dashboard displays sample data and toggles balance mask', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        const HisabSathiApp(initialRoute: AppRoutes.dashboard),
-      );
-      await tester.pumpAndSettle();
+    testWidgets(
+      'Main Dashboard reads SQLite data, switches workspaces, and adds transaction',
+      (tester) async {
+        final env = await _createSeededTestEnv();
+        addTearDown(env.db.close);
 
-      expect(find.text('Hi, Ram Kumar 👋'), findsOneWidget);
-      expect(find.text('Total Balance'), findsOneWidget);
-      expect(find.text('रू 1,25,450'), findsOneWidget);
-      expect(find.text('रू 85,000'), findsOneWidget);
-      expect(find.text('रू 32,500'), findsOneWidget);
-      expect(find.text('Expense Alert'), findsOneWidget);
-      expect(
-        find.text("You've spent 72% of your monthly budget!"),
-        findsOneWidget,
-      );
-      expect(find.text('Quick Actions'), findsOneWidget);
-      expect(find.text('Recent Transactions'), findsOneWidget);
-      expect(find.text('Grocery Shopping'), findsOneWidget);
-      expect(find.text('- रू 1,200'), findsOneWidget);
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              secretStoreProvider.overrideWithValue(env.store),
+              appDatabaseProvider.overrideWithValue(env.db),
+            ],
+            child: const HisabSathiApp(initialRoute: AppRoutes.dashboard),
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      // Toggle balance visibility
-      await tester.tap(find.byIcon(Icons.visibility_outlined));
-      await tester.pumpAndSettle();
+        expect(find.text('Hi, Ram Kumar 👋'), findsOneWidget);
+        expect(find.text('Total Balance'), findsOneWidget);
+        expect(find.text('रू 1,25,450'), findsOneWidget);
+        expect(find.text('रू 85,000'), findsOneWidget);
+        expect(find.text('रू 32,500'), findsOneWidget);
+        expect(find.text('Expense Alert'), findsOneWidget);
+        expect(
+          find.text("You've spent 72% of your monthly budget!"),
+          findsOneWidget,
+        );
+        expect(find.text('Grocery Shopping'), findsOneWidget);
+        expect(find.text('Personal'), findsOneWidget);
 
-      expect(find.text('रू ••••••'), findsOneWidget);
-      expect(find.text('रू 1,25,450'), findsNothing);
+        // Toggle balance visibility
+        await tester.tap(find.byIcon(Icons.visibility_outlined));
+        await tester.pumpAndSettle();
+        expect(find.text('रू ••••••'), findsOneWidget);
+        await tester.tap(find.byIcon(Icons.visibility_off_outlined));
+        await tester.pumpAndSettle();
 
-      // Switch bottom navigation tab to Business preview
-      await tester.tap(find.text('Business'));
-      await tester.pumpAndSettle();
-      expect(find.text('Business Accounting'), findsOneWidget);
-    });
+        // Record a real expense via Quick Action modal and verify SQLite balance updates
+        await tester.ensureVisible(find.text('Add\nExpense'));
+        await tester.tap(find.text('Add\nExpense'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Record Expense (Personal)'), findsOneWidget);
+        await tester.enterText(
+          find.byKey(const ValueKey('quick_tx_amount')),
+          '500',
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('quick_tx_description')),
+          'Momo Lunch',
+        );
+        await tester.ensureVisible(
+          find.widgetWithText(ElevatedButton, 'Save Expense'),
+        );
+        await tester.tap(find.widgetWithText(ElevatedButton, 'Save Expense'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pumpAndSettle();
+
+        expect(find.text('रू 1,24,950'), findsOneWidget);
+        expect(find.text('Momo Lunch'), findsOneWidget);
+
+        // Switch workspace to Business ("Small Shop")
+        await tester.ensureVisible(find.text('Personal'));
+        await tester.tap(find.text('Personal'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Small Shop'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pumpAndSettle();
+
+        expect(find.text('रू 2,50,000'), findsOneWidget);
+        expect(find.text('Sale to Customer'), findsOneWidget);
+        expect(find.text('Momo Lunch'), findsNothing);
+      },
+    );
   });
 }

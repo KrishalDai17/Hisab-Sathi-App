@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/router.dart';
+import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
@@ -8,15 +10,15 @@ import '../../../shared/widgets/hisab_buttons.dart';
 import '../../../shared/widgets/hisab_logo.dart';
 
 /// Authentication screen supporting Login & Register pill toggle,
-/// phone/email + password validation, and social sign-in buttons.
-class AuthScreen extends StatefulWidget {
+/// local profile persistence, and offline entry into the local-first dashboard.
+class AuthScreen extends ConsumerStatefulWidget {
   const AuthScreen({super.key});
 
   @override
-  State<AuthScreen> createState() => _AuthScreenState();
+  ConsumerState<AuthScreen> createState() => _AuthScreenState();
 }
 
-class _AuthScreenState extends State<AuthScreen> {
+class _AuthScreenState extends ConsumerState<AuthScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _identifierController = TextEditingController();
@@ -34,17 +36,35 @@ class _AuthScreenState extends State<AuthScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     setState(() => _isSubmitting = true);
-    Navigator.of(context).pushReplacementNamed(AppRoutes.dashboard);
+
+    try {
+      final identifier = _identifierController.text.trim();
+      final isEmail = identifier.contains('@');
+      if (!_isLoginMode && _nameController.text.trim().isNotEmpty) {
+        await ref.read(workspaceRepositoryProvider).upsertLocalProfile(
+              fullName: _nameController.text.trim(),
+              email: isEmail ? identifier : null,
+              phone: isEmail ? null : identifier,
+            );
+        ref.invalidate(localUserProfileProvider);
+      }
+      if (!mounted) return;
+      Navigator.of(context).pushReplacementNamed(AppRoutes.dashboard);
+    } finally {
+      if (mounted) {
+        setState(() => _isSubmitting = false);
+      }
+    }
   }
 
   void _continueWithProvider(String provider) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          '$provider sign-in connects in Phase 2 (Supabase Auth). Entering preview dashboard.',
+          '$provider cloud auth arrives with Supabase sync. Entering local-first workspace.',
         ),
         behavior: SnackBarBehavior.floating,
       ),
@@ -65,10 +85,10 @@ class _AuthScreenState extends State<AuthScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Reset Password', style: AppTypography.headlineMedium),
+            Text('Local Profile & Password', style: AppTypography.headlineMedium),
             const SizedBox(height: 8),
             Text(
-              'OTP and email password reset via Supabase Auth will be enabled in Phase 2.',
+              'You are currently using local-first mode. Cloud password recovery via Supabase Auth will be enabled when cloud sync is connected.',
               style: AppTypography.bodyMedium,
             ),
             const SizedBox(height: 20),
@@ -312,7 +332,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           context,
                         ).pushReplacementNamed(AppRoutes.dashboard),
                         child: Text(
-                          'Preview Dashboard (Sample Data)',
+                          'Continue Offline (Local Workspace)',
                           style: AppTypography.bodySmall.copyWith(
                             color: AppColors.textMuted,
                             decoration: TextDecoration.underline,

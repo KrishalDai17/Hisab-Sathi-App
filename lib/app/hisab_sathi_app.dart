@@ -18,6 +18,9 @@ class HisabSathiApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       initialRoute: initialRoute,
+      onGenerateInitialRoutes: (routeName) => [
+        AppRouter.onGenerateRoute(RouteSettings(name: routeName)),
+      ],
       onGenerateRoute: AppRouter.onGenerateRoute,
     );
   }

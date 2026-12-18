@@ -45,7 +45,7 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   void _goToOnboarding() {
-    if (!mounted) return;
+    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
     Navigator.of(context).pushReplacementNamed(AppRoutes.onboarding);
   }
 
