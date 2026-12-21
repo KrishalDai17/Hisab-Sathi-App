@@ -69,6 +69,10 @@ class Transactions extends Table {
   TextColumn get transactionType => text()(); // income | expense | transfer
   IntColumn get amountPaisa => integer()();
   TextColumn get description => text()();
+  TextColumn get notes => text().nullable()();
+  TextColumn get destinationAccountId =>
+      text().nullable().references(Accounts, #id)();
+  TextColumn get transferGroupId => text().nullable()();
   DateTimeColumn get transactionDate => dateTime()();
   TextColumn get status => text().withDefault(const Constant('posted'))(); // draft | posted | reversed
   TextColumn get reversedTransactionId => text().nullable()();
@@ -110,7 +114,9 @@ class Budgets extends Table {
   IntColumn get year => integer()();
   IntColumn get month => integer()();
   IntColumn get alertThresholdPercent =>
-      integer().withDefault(const Constant(70))();
+      integer().withDefault(const Constant(80))();
+  IntColumn get dangerThresholdPercent =>
+      integer().withDefault(const Constant(100))();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
   IntColumn get revision => integer().withDefault(const Constant(1))();
@@ -161,6 +167,7 @@ class RecurringTransactions extends Table {
   TextColumn get description => text()();
   TextColumn get frequency => text()(); // daily | weekly | monthly | yearly
   DateTimeColumn get nextDueDate => dateTime()();
+  DateTimeColumn get lastGeneratedDueDate => dateTime().nullable()();
   BoolColumn get isActive => boolean().withDefault(const Constant(true))();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();

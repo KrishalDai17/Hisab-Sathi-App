@@ -1,8 +1,10 @@
 import 'package:drift/drift.dart';
+import '../../features/business/data/drift_business_settings_repository.dart';
+import '../../features/personal_finance/data/drift_category_repository.dart';
 import '../constants/app_constants.dart';
 import 'app_database.dart';
 
-/// Deterministic local seed data for first launch so Phase 1 UI screens open
+/// Deterministic local seed data for first launch so Phase 1/3 screens open
 /// immediately with realistic Nepal NPR balances and separate Personal & Business
 /// workspaces while remaining 100% persisted in local SQLite.
 abstract final class LocalSeedData {
@@ -24,7 +26,12 @@ abstract final class LocalSeedData {
 
   static Future<void> seedIfEmpty(AppDatabase db) async {
     final existingUsers = await db.select(db.userProfiles).get();
-    if (existingUsers.isNotEmpty) return;
+    if (existingUsers.isNotEmpty) {
+      // Ensure any missing default personal categories are available after upgrade
+      await DriftCategoryRepository(db)
+          .ensureDefaultPersonalCategories(personalWorkspaceId);
+      return;
+    }
 
     final now = DateTime.now().toUtc();
 
@@ -96,9 +103,6 @@ abstract final class LocalSeedData {
 
       // 4. Workspace-specific Accounts
       // Opening balance + net monthly flows = NPR 1,25,450 (12,545,000 paisa)
-      // Personal flows below: Income 85,000 (35,000 Salary + 8,000 Freelance + 42,000 Bonus),
-      // Expenses 32,500 (1,200 Grocery + 2,300 NEA + 4,500 Online + 24,500 Rent/Household).
-      // Net flow = +52,500 -> Opening 72,950 -> Current = 1,25,450 NPR!
       await db.into(db.accounts).insert(
             AccountsCompanion.insert(
               id: personalCashAccountId,
@@ -157,100 +161,33 @@ abstract final class LocalSeedData {
             ),
           );
 
-      // 5. Categories (Personal & Business isolated)
-      const catGroceries = 'cat-pers-groceries';
-      const catSalary = 'cat-pers-salary';
-      const catUtilities = 'cat-pers-utilities';
-      const catShopping = 'cat-pers-shopping';
-      const catFreelance = 'cat-pers-freelance';
-      const catHousehold = 'cat-pers-household';
+      // 5. Seed all 7 default income + 14 default expense categories for Personal
+      for (final template in DriftCategoryRepository.defaultPersonalCategories) {
+        await db.into(db.categories).insert(
+              CategoriesCompanion.insert(
+                id: 'cat-$personalWorkspaceId-${template.key}',
+                workspaceId: personalWorkspaceId,
+                name: template.name,
+                nameNe: Value(template.nameNe),
+                categoryType: template.categoryType,
+                iconName: Value(template.iconName),
+                colorHex: Value(template.colorHex),
+                isSystem: const Value(true),
+                createdAt: now,
+                updatedAt: now,
+              ),
+            );
+      }
+
+      const catGroceries = 'cat-$personalWorkspaceId-groceries';
+      const catSalary = 'cat-$personalWorkspaceId-salary';
+      const catUtilities = 'cat-$personalWorkspaceId-utilities';
+      const catShopping = 'cat-$personalWorkspaceId-shopping';
+      const catFreelance = 'cat-$personalWorkspaceId-freelancing';
+      const catRent = 'cat-$personalWorkspaceId-rent';
       const catBizSales = 'cat-biz-sales';
       const catBizPurchases = 'cat-biz-purchases';
 
-      await db.into(db.categories).insert(
-            CategoriesCompanion.insert(
-              id: catGroceries,
-              workspaceId: personalWorkspaceId,
-              name: 'Groceries',
-              nameNe: const Value('किराना'),
-              categoryType: 'expense',
-              iconName: const Value('shopping_cart'),
-              colorHex: const Value('#14593E'),
-              isSystem: const Value(true),
-              createdAt: now,
-              updatedAt: now,
-            ),
-          );
-      await db.into(db.categories).insert(
-            CategoriesCompanion.insert(
-              id: catSalary,
-              workspaceId: personalWorkspaceId,
-              name: 'Salary',
-              nameNe: const Value('तलब'),
-              categoryType: 'income',
-              iconName: const Value('wallet'),
-              colorHex: const Value('#187A4E'),
-              isSystem: const Value(true),
-              createdAt: now,
-              updatedAt: now,
-            ),
-          );
-      await db.into(db.categories).insert(
-            CategoriesCompanion.insert(
-              id: catUtilities,
-              workspaceId: personalWorkspaceId,
-              name: 'Utilities',
-              nameNe: const Value('बिजुली / पानी'),
-              categoryType: 'expense',
-              iconName: const Value('bolt'),
-              colorHex: const Value('#CF3131'),
-              isSystem: const Value(true),
-              createdAt: now,
-              updatedAt: now,
-            ),
-          );
-      await db.into(db.categories).insert(
-            CategoriesCompanion.insert(
-              id: catShopping,
-              workspaceId: personalWorkspaceId,
-              name: 'Shopping',
-              nameNe: const Value('किनमेल'),
-              categoryType: 'expense',
-              iconName: const Value('shopping_bag'),
-              colorHex: const Value('#2563EB'),
-              isSystem: const Value(true),
-              createdAt: now,
-              updatedAt: now,
-            ),
-          );
-      await db.into(db.categories).insert(
-            CategoriesCompanion.insert(
-              id: catFreelance,
-              workspaceId: personalWorkspaceId,
-              name: 'Freelance',
-              nameNe: const Value('फ्रिल्यान्स'),
-              categoryType: 'income',
-              iconName: const Value('laptop'),
-              colorHex: const Value('#E09112'),
-              isSystem: const Value(true),
-              createdAt: now,
-              updatedAt: now,
-            ),
-          );
-      await db.into(db.categories).insert(
-            CategoriesCompanion.insert(
-              id: catHousehold,
-              workspaceId: personalWorkspaceId,
-              name: 'Household & Rent',
-              nameNe: const Value('घरभाडा'),
-              categoryType: 'expense',
-              iconName: const Value('home'),
-              colorHex: const Value('#CF3131'),
-              isSystem: const Value(true),
-              createdAt: now,
-              updatedAt: now,
-            ),
-          );
       await db.into(db.categories).insert(
             CategoriesCompanion.insert(
               id: catBizSales,
@@ -281,6 +218,7 @@ abstract final class LocalSeedData {
           );
 
       // 6. Personal Monthly Budget: NPR 45,000 -> 32,500 spent = 72%
+      // Uses configurable warning threshold 70% on seeded budget to match reference mockup.
       await db.into(db.budgets).insert(
             BudgetsCompanion.insert(
               id: 'budget-pers-monthly',
@@ -291,6 +229,7 @@ abstract final class LocalSeedData {
               year: now.year,
               month: now.month,
               alertThresholdPercent: const Value(70),
+              dangerThresholdPercent: const Value(100),
               createdAt: now,
               updatedAt: now,
             ),
@@ -380,7 +319,7 @@ abstract final class LocalSeedData {
           id: 'seed-tx-7',
           workspaceId: personalWorkspaceId,
           accountId: personalBankAccountId,
-          categoryId: const Value(catHousehold),
+          categoryId: const Value(catRent),
           transactionType: TransactionType.expense.value,
           amountPaisa: 2450000, // रू 24,500
           description: 'Monthly Rent & Household',
@@ -453,5 +392,8 @@ abstract final class LocalSeedData {
             ),
           );
     });
+
+    await DriftBusinessSettingsRepository(db)
+        .ensureBusinessWorkspaceProvisioned(businessWorkspaceId);
   }
 }

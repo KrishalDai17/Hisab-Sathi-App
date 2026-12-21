@@ -6,23 +6,33 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/npr_formatter.dart';
-import '../../../../shared/widgets/hisab_buttons.dart';
+import '../../ai_assistant/presentation/hisab_ai_screen.dart';
 import '../../personal_finance/domain/finance_models.dart';
+import '../../personal_finance/presentation/screens/accounts_screen.dart';
+import '../../personal_finance/presentation/screens/budgets_screen.dart';
+import '../../personal_finance/presentation/screens/recurring_transactions_screen.dart';
+import '../../personal_finance/presentation/screens/savings_goals_screen.dart';
+import '../../personal_finance/presentation/screens/transaction_detail_screen.dart';
+import '../../personal_finance/presentation/screens/transaction_form_screen.dart';
+import '../../personal_finance/presentation/screens/transaction_history_screen.dart';
 import '../../workspace/domain/workspace_models.dart';
 import 'widgets/balance_hero_card.dart';
 import 'widgets/expense_alert_banner.dart';
 import 'widgets/quick_actions_row.dart';
 import 'widgets/transaction_tile.dart';
 
-/// Main Dashboard wired to local-first Drift repositories via Riverpod.
-/// Preserves the Phase 1 visual design while reading/writing real SQLite data.
+/// Main Personal Finance Dashboard wired to reactive Drift SQLite repositories.
+/// Preserves the Phase 1 visual layout while exposing real balances, date filters,
+/// budget warnings, category breakdowns, savings progress, and account cards.
 class HomeDashboardScreen extends ConsumerStatefulWidget {
   const HomeDashboardScreen({
     super.key,
     required this.onPhaseFeatureTap,
+    this.onNavigateToReports,
   });
 
   final void Function(String title, String description) onPhaseFeatureTap;
+  final VoidCallback? onNavigateToReports;
 
   @override
   ConsumerState<HomeDashboardScreen> createState() =>
@@ -92,221 +102,33 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
     );
   }
 
-  Future<void> _showQuickTransactionModal({
-    required WorkspaceEntity workspace,
-    required TransactionType type,
-  }) async {
-    final accountsFuture =
-        ref.read(accountRepositoryProvider).listAccounts(workspace.id);
-    final categoriesFuture =
-        ref.read(categoryRepositoryProvider).listCategories(workspace.id);
-
-    final amountController = TextEditingController();
-    final descController = TextEditingController();
-    final formKey = GlobalKey<FormState>();
-    String? selectedAccountId;
-    String? selectedCategoryId;
-
-    await showModalBottomSheet<void>(
+  Future<void> _pickCustomDateRange() async {
+    final now = DateTime.now();
+    final picked = await showDateRangePicker(
       context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.surfaceWhite,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (ctx) => FutureBuilder<
-          ({List<AccountEntity> accounts, List<CategoryEntity> categories})>(
-        future: Future.wait<Object>([accountsFuture, categoriesFuture]).then(
-          (results) => (
-            accounts: results[0] as List<AccountEntity>,
-            categories: results[1] as List<CategoryEntity>,
-          ),
-        ),
-        builder: (ctx, snapshot) {
-          final isIncome = type == TransactionType.income;
-          final bottomInset = MediaQuery.viewInsetsOf(ctx).bottom;
-
-          if (!snapshot.hasData) {
-            return Padding(
-              padding: EdgeInsets.fromLTRB(20, 24, 20, 32 + bottomInset),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    isIncome
-                        ? 'Record Income (${workspace.name})'
-                        : 'Record Expense (${workspace.name})',
-                    style: AppTypography.headlineMedium,
-                  ),
-                  const SizedBox(height: 20),
-                  const CircularProgressIndicator(color: AppColors.forestGreen),
-                ],
-              ),
-            );
-          }
-
-          final accounts = snapshot.data!.accounts;
-          final categories = snapshot.data!.categories;
-          if (accounts.isEmpty) {
-            return Padding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 28),
-              child: Text(
-                'No active accounts in this workspace.',
-                style: AppTypography.bodyMedium,
-              ),
-            );
-          }
-
-          final matchingCategories = categories
-              .where(
-                (c) =>
-                    c.categoryType == type.value || c.categoryType == 'both',
-              )
-              .toList();
-
-          selectedAccountId ??= accounts.first.id;
-          selectedCategoryId ??=
-              matchingCategories.isNotEmpty ? matchingCategories.first.id : null;
-
-          return StatefulBuilder(
-            builder: (ctx, setSheetState) {
-              return Padding(
-                padding: EdgeInsets.fromLTRB(20, 20, 20, 24 + bottomInset),
-                child: Form(
-                  key: formKey,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          isIncome
-                              ? 'Record Income (${workspace.name})'
-                              : 'Record Expense (${workspace.name})',
-                          style: AppTypography.headlineMedium,
-                        ),
-                        const SizedBox(height: 14),
-                        TextFormField(
-                          key: const ValueKey('quick_tx_amount'),
-                          controller: amountController,
-                          keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true,
-                          ),
-                          decoration: const InputDecoration(
-                            labelText: 'Amount (NPR)',
-                            hintText: 'e.g. 1500',
-                            prefixText: 'रू ',
-                          ),
-                          validator: (v) {
-                            final parsed = _parseRupeesToPaisa(v ?? '');
-                            if (parsed == null || parsed <= 0) {
-                              return 'Enter a valid NPR amount above 0';
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 12),
-                        TextFormField(
-                          key: const ValueKey('quick_tx_description'),
-                          controller: descController,
-                          decoration: const InputDecoration(
-                            labelText: 'Description',
-                            hintText: 'e.g. Grocery Shopping',
-                          ),
-                          validator: (v) => (v == null || v.trim().isEmpty)
-                              ? 'Description is required'
-                              : null,
-                        ),
-                        const SizedBox(height: 12),
-                        DropdownButtonFormField<String>(
-                          initialValue: selectedAccountId,
-                          decoration:
-                              const InputDecoration(labelText: 'Account'),
-                          items: accounts
-                              .map(
-                                (a) => DropdownMenuItem(
-                                  value: a.id,
-                                  child: Text(a.name),
-                                ),
-                              )
-                              .toList(),
-                          onChanged: (val) {
-                            if (val != null) {
-                              setSheetState(() => selectedAccountId = val);
-                            }
-                          },
-                        ),
-                        if (matchingCategories.isNotEmpty) ...[
-                          const SizedBox(height: 12),
-                          DropdownButtonFormField<String>(
-                            initialValue: selectedCategoryId,
-                            decoration:
-                                const InputDecoration(labelText: 'Category'),
-                            items: matchingCategories
-                                .map(
-                                  (c) => DropdownMenuItem(
-                                    value: c.id,
-                                    child: Text(c.name),
-                                  ),
-                                )
-                                .toList(),
-                            onChanged: (val) =>
-                                setSheetState(() => selectedCategoryId = val),
-                          ),
-                        ],
-                        const SizedBox(height: 18),
-                        HisabPrimaryButton(
-                          label: isIncome ? 'Save Income' : 'Save Expense',
-                          backgroundColor: isIncome
-                              ? AppColors.forestGreen
-                              : AppColors.expenseRed,
-                          onPressed: () async {
-                            if (!(formKey.currentState?.validate() ?? false)) {
-                              return;
-                            }
-                            final amountPaisa =
-                                _parseRupeesToPaisa(amountController.text)!;
-                            await ref
-                                .read(transactionRepositoryProvider)
-                                .createTransaction(
-                                  CreateTransactionInput(
-                                    workspaceId: workspace.id,
-                                    accountId: selectedAccountId!,
-                                    categoryId: selectedCategoryId,
-                                    transactionType: type,
-                                    amountPaisa: amountPaisa,
-                                    description: descController.text.trim(),
-                                    transactionDate: DateTime.now(),
-                                  ),
-                                );
-                            ref
-                                .read(dashboardRefreshTickProvider.notifier)
-                                .state++;
-                            if (ctx.mounted) Navigator.of(ctx).pop();
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
-          );
-        },
+      firstDate: DateTime(2020),
+      lastDate: DateTime(now.year + 1, 12, 31),
+      initialDateRange: DateTimeRange(
+        start: now.subtract(const Duration(days: 30)),
+        end: now,
       ),
     );
+    if (picked != null) {
+      ref.read(dashboardDateRangeProvider.notifier).state =
+          DateRangeFilter.fromPreset(
+        DatePeriodPreset.custom,
+        customStart: picked.start,
+        customEnd: picked.end,
+      );
+    }
   }
 
-  /// Parses decimal rupee input cleanly into integer paisa without float drift.
-  static int? _parseRupeesToPaisa(String raw) {
-    final cleaned = raw.trim().replaceAll(',', '');
-    if (cleaned.isEmpty) return null;
-    final match = RegExp(r'^(\d+)(?:\.(\d{1,2}))?$').firstMatch(cleaned);
-    if (match == null) return null;
-    final rupees = int.parse(match.group(1)!);
-    final paisaStr = (match.group(2) ?? '').padRight(2, '0');
-    final paisa = int.parse(paisaStr);
-    return rupees * AppConstants.paisaPerRupee + paisa;
+  Future<void> _openTransactionForm(TransactionType type) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<bool>(
+        builder: (_) => TransactionFormScreen(transactionType: type),
+      ),
+    );
   }
 
   void _showNotificationsSheet(WorkspaceDashboardSummary summary) {
@@ -322,175 +144,43 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Local Alerts', style: AppTypography.headlineMedium),
+            Text('Personal Finance Alerts', style: AppTypography.headlineMedium),
             const SizedBox(height: 14),
-            _NotificationPreviewItem(
-              icon: Icons.warning_amber_rounded,
-              color: AppColors.expenseRed,
-              bgColor: AppColors.expenseIconBg,
-              title: 'Monthly Budget at ${summary.budgetUsedPercent}%',
-              subtitle:
-                  'Expenses reached ${NprFormatter.format(summary.monthlyExpensePaisa)} this month.',
-            ),
-            const SizedBox(height: 10),
-            const _NotificationPreviewItem(
-              icon: Icons.storage_rounded,
-              color: AppColors.forestGreen,
-              bgColor: AppColors.incomeIconBg,
-              title: 'Local-First SQLite Active',
-              subtitle:
-                  'All entries are stored locally in encrypted storage with outbox tracking.',
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _showBudgetDetailsSheet(WorkspaceDashboardSummary summary) {
-    final remainingPaisa =
-        summary.monthlyBudgetLimitPaisa - summary.monthlyExpensePaisa;
-    final progress = summary.monthlyBudgetLimitPaisa > 0
-        ? (summary.budgetUsedPercent / 100).clamp(0.0, 1.0)
-        : 0.0;
-
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: AppColors.surfaceWhite,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (ctx) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Monthly Budget Overview', style: AppTypography.headlineMedium),
-            const SizedBox(height: 6),
-            Text(
-              "You've used ${summary.budgetUsedPercent}% of your ${NprFormatter.format(summary.monthlyBudgetLimitPaisa)} monthly budget.",
-              style: AppTypography.bodyMedium,
-            ),
-            const SizedBox(height: 16),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: LinearProgressIndicator(
-                value: progress,
-                minHeight: 10,
-                backgroundColor: AppColors.alertBackground,
-                valueColor: const AlwaysStoppedAnimation(AppColors.expenseRed),
+            if (summary.hasActiveBudget &&
+                summary.budgetHealthStatus != BudgetHealthStatus.normal)
+              _NotificationPreviewItem(
+                icon: Icons.warning_amber_rounded,
+                color: AppColors.expenseRed,
+                bgColor: AppColors.expenseIconBg,
+                title: summary.budgetHealthStatus == BudgetHealthStatus.danger
+                    ? 'Budget Exceeded (${summary.budgetUsedPercent}%)'
+                    : 'Budget Warning (${summary.budgetUsedPercent}%)',
+                subtitle:
+                    'Expenses reached ${NprFormatter.format(summary.monthlyExpensePaisa)} of ${NprFormatter.format(summary.monthlyBudgetLimitPaisa)}.',
               ),
-            ),
-            const SizedBox(height: 14),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Spent: ${NprFormatter.format(summary.monthlyExpensePaisa)}',
-                  style: AppTypography.titleSmall,
-                ),
-                Text(
-                  'Remaining: ${NprFormatter.format(remainingPaisa)}',
-                  style: AppTypography.titleSmall.copyWith(
-                    color: remainingPaisa >= 0
-                        ? AppColors.incomeGreen
-                        : AppColors.expenseRed,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _showTransactionDetails(
-    TransactionEntity tx,
-    WorkspaceEntity workspace,
-  ) {
-    final isExpense = tx.transactionType == TransactionType.expense;
-    final signed = isExpense ? -tx.amountPaisa : tx.amountPaisa;
-    final canReverse = tx.status == FinancialRecordStatus.posted &&
-        tx.reversedTransactionId == null;
-
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: AppColors.surfaceWhite,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (ctx) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(tx.description, style: AppTypography.titleMedium),
-                      const SizedBox(height: 2),
-                      Text(
-                        '${tx.categoryName ?? 'Uncategorized'} • ${tx.status.value.toUpperCase()}',
-                        style: AppTypography.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-                Text(
-                  NprFormatter.format(signed, showSign: true),
-                  style: AppTypography.titleMedium.copyWith(
-                    color: isExpense
-                        ? AppColors.expenseRed
-                        : AppColors.incomeGreen,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: AppColors.scaffoldBackground,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Workspace: ${workspace.name}',
-                      style: AppTypography.bodySmall),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Revision: ${tx.revision} • Sync: ${tx.syncStatus.value}',
-                    style: AppTypography.bodySmall,
-                  ),
-                ],
-              ),
-            ),
-            if (canReverse) ...[
-              const SizedBox(height: 16),
-              HisabPrimaryButton(
-                label: 'Record Reversal (Preserve Audit Trail)',
-                backgroundColor: AppColors.expenseRed,
-                onPressed: () async {
-                  await ref
-                      .read(transactionRepositoryProvider)
-                      .reversePostedTransaction(
-                        workspaceId: workspace.id,
-                        transactionId: tx.id,
-                        reason: 'User reversal from dashboard',
-                      );
-                  ref.read(dashboardRefreshTickProvider.notifier).state++;
-                  if (ctx.mounted) Navigator.of(ctx).pop();
-                },
+            if (summary.dueRecurringCount > 0) ...[
+              const SizedBox(height: 10),
+              _NotificationPreviewItem(
+                icon: Icons.repeat_rounded,
+                color: AppColors.warningAmber,
+                bgColor: AppColors.warningBg,
+                title:
+                    '${summary.dueRecurringCount} Recurring Schedule(s) Due',
+                subtitle:
+                    'Open Recurring Transactions to review and confirm posting.',
               ),
             ],
+            if (!(summary.hasActiveBudget &&
+                    summary.budgetHealthStatus != BudgetHealthStatus.normal) &&
+                summary.dueRecurringCount == 0)
+              const _NotificationPreviewItem(
+                icon: Icons.check_circle_outline_rounded,
+                color: AppColors.forestGreen,
+                bgColor: AppColors.incomeIconBg,
+                title: 'All Caught Up',
+                subtitle:
+                    'No budget overruns or pending recurring dues right now.',
+              ),
           ],
         ),
       ),
@@ -503,6 +193,7 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
     final workspaceAsync = ref.watch(activeWorkspaceProvider);
     final workspacesAsync = ref.watch(workspacesListProvider);
     final summaryAsync = ref.watch(dashboardSummaryProvider);
+    final activeDateRange = ref.watch(dashboardDateRangeProvider);
 
     final userName = profileAsync.valueOrNull?.fullName ?? 'Ram Kumar';
     final activeWorkspace = workspaceAsync.valueOrNull;
@@ -524,214 +215,526 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
             ),
           ),
         ),
-        data: (summary) => SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.pagePadding,
-            12,
-            AppSpacing.pagePadding,
-            28,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Top Greeting Header + Workspace Selector Pill
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Hi, $userName 👋',
-                          style: AppTypography.headlineMedium.copyWith(
-                            fontSize: 21,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Row(
-                          children: [
-                            Text(
-                              'Good morning!',
-                              style: AppTypography.bodySmall.copyWith(
-                                fontSize: 13.5,
-                              ),
+        data: (summary) {
+          final showBudgetAlert = summary.hasActiveBudget &&
+              summary.budgetHealthStatus != BudgetHealthStatus.normal;
+
+          return SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.pagePadding,
+              12,
+              AppSpacing.pagePadding,
+              28,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Top Greeting Header + Workspace Selector Pill
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Hi, $userName 👋',
+                            style: AppTypography.headlineMedium.copyWith(
+                              fontSize: 21,
                             ),
-                            if (activeWorkspace != null &&
-                                allWorkspaces.length > 1) ...[
-                              const SizedBox(width: 8),
-                              InkWell(
-                                onTap: () => _showWorkspaceSwitcher(
-                                  activeWorkspace,
-                                  allWorkspaces,
+                          ),
+                          const SizedBox(height: 2),
+                          Row(
+                            children: [
+                              Text(
+                                'Good morning!',
+                                style: AppTypography.bodySmall.copyWith(
+                                  fontSize: 13.5,
                                 ),
-                                borderRadius: BorderRadius.circular(12),
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 2,
+                              ),
+                              if (activeWorkspace != null &&
+                                  allWorkspaces.length > 1) ...[
+                                const SizedBox(width: 8),
+                                InkWell(
+                                  onTap: () => _showWorkspaceSwitcher(
+                                    activeWorkspace,
+                                    allWorkspaces,
                                   ),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.mintTint,
-                                    borderRadius: BorderRadius.circular(12),
-                                    border: Border.all(
-                                      color: AppColors.mintBorder,
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 2,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.mintTint,
+                                      borderRadius: BorderRadius.circular(12),
+                                      border: Border.all(
+                                        color: AppColors.mintBorder,
+                                      ),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          activeWorkspace.name,
+                                          style:
+                                              AppTypography.labelSmall.copyWith(
+                                            color: AppColors.forestGreen,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 2),
+                                        const Icon(
+                                          Icons.keyboard_arrow_down_rounded,
+                                          size: 14,
+                                          color: AppColors.forestGreen,
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        activeWorkspace.name,
-                                        style: AppTypography.labelSmall.copyWith(
-                                          color: AppColors.forestGreen,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 2),
-                                      const Icon(
-                                        Icons.keyboard_arrow_down_rounded,
-                                        size: 14,
-                                        color: AppColors.forestGreen,
-                                      ),
-                                    ],
+                                ),
+                              ],
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        IconButton(
+                          onPressed: () => _showNotificationsSheet(summary),
+                          tooltip: 'Notifications',
+                          icon: const Icon(
+                            Icons.notifications_none_rounded,
+                            size: 27,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        if (showBudgetAlert || summary.dueRecurringCount > 0)
+                          Positioned(
+                            right: 9,
+                            top: 9,
+                            child: Container(
+                              width: 9,
+                              height: 9,
+                              decoration: BoxDecoration(
+                                color: AppColors.expenseRed,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: AppColors.scaffoldBackground,
+                                  width: 1.5,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+
+                // Hero Total Balance Card (Backed by SQLite Account Balances)
+                BalanceHeroCard(
+                  totalBalancePaisa: summary.totalBalancePaisa,
+                  incomePaisa: summary.monthlyIncomePaisa,
+                  expensePaisa: summary.monthlyExpensePaisa,
+                  isBalanceVisible: _isBalanceVisible,
+                  onToggleVisibility: () =>
+                      setState(() => _isBalanceVisible = !_isBalanceVisible),
+                ),
+                const SizedBox(height: 14),
+
+                // Expense Alert Banner (strictly follows actual budget thresholds)
+                if (showBudgetAlert) ...[
+                  ExpenseAlertBanner(
+                    budgetUsedPercent: summary.budgetUsedPercent,
+                    onViewDetails: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const BudgetsScreen(),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+
+                // Date-Period Selector (Today / This Week / This Month / This Year / Custom)
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: DatePeriodPreset.values.map((preset) {
+                      final selected = activeDateRange.preset == preset;
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          label: Text(preset.label),
+                          selected: selected,
+                          selectedColor: AppColors.forestGreen,
+                          backgroundColor: AppColors.surfaceWhite,
+                          labelStyle: AppTypography.labelSmall.copyWith(
+                            color: selected
+                                ? AppColors.surfaceWhite
+                                : AppColors.textPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          onSelected: (_) {
+                            if (preset == DatePeriodPreset.custom) {
+                              _pickCustomDateRange();
+                            } else {
+                              ref
+                                  .read(dashboardDateRangeProvider.notifier)
+                                  .state = DateRangeFilter.fromPreset(preset);
+                            }
+                          },
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                // Quick Actions Section
+                _SectionHeader(
+                  title: 'Quick Actions',
+                  onSeeAll: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const AccountsScreen(),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                QuickActionsRow(
+                  onAddIncome: () =>
+                      _openTransactionForm(TransactionType.income),
+                  onAddExpense: () =>
+                      _openTransactionForm(TransactionType.expense),
+                  onVoiceAi: () async {
+                    await Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const HisabAiScreen(),
+                      ),
+                    );
+                    if (mounted) refreshBusinessModule(ref);
+                  },
+                  onReports: widget.onNavigateToReports ??
+                      () => widget.onPhaseFeatureTap(
+                            'Reports',
+                            'Switch to Reports tab to view charts.',
+                          ),
+                ),
+                const SizedBox(height: 14),
+
+                // Personal Module Shortcuts Strip
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      _ToolShortcutChip(
+                        icon: Icons.account_balance_wallet_outlined,
+                        label: 'Accounts',
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const AccountsScreen(),
+                          ),
+                        ),
+                      ),
+                      _ToolShortcutChip(
+                        icon: Icons.pie_chart_outline_rounded,
+                        label: 'Budgets',
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const BudgetsScreen(),
+                          ),
+                        ),
+                      ),
+                      _ToolShortcutChip(
+                        icon: Icons.savings_outlined,
+                        label: 'Goals',
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const SavingsGoalsScreen(),
+                          ),
+                        ),
+                      ),
+                      _ToolShortcutChip(
+                        icon: Icons.repeat_rounded,
+                        label: summary.dueRecurringCount > 0
+                            ? 'Recurring (${summary.dueRecurringCount})'
+                            : 'Recurring',
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const RecurringTransactionsScreen(),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+
+                // Recent Transactions Section
+                _SectionHeader(
+                  title: 'Recent Transactions',
+                  onSeeAll: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const TransactionHistoryScreen(),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                if (summary.recentTransactions.isEmpty)
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceWhite,
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                      border: Border.all(color: AppColors.divider),
+                    ),
+                    child: Text(
+                      'No transactions recorded for ${activeDateRange.preset.label.toLowerCase()}.',
+                      textAlign: TextAlign.center,
+                      style: AppTypography.bodyMedium,
+                    ),
+                  )
+                else
+                  ...summary.recentTransactions.map(
+                    (tx) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: TransactionTile(
+                        transaction: tx,
+                        onTap: activeWorkspace == null
+                            ? () {}
+                            : () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => TransactionDetailScreen(
+                                      workspaceId: activeWorkspace.id,
+                                      transactionId: tx.id,
+                                    ),
+                                  ),
+                                ),
+                      ),
+                    ),
+                  ),
+
+                // Account Balances Overview
+                if (summary.accounts.isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  _SectionHeader(
+                    title: 'Account Balances',
+                    onSeeAll: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const AccountsScreen(),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    height: 82,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: summary.accounts.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 10),
+                      itemBuilder: (_, idx) {
+                        final acct = summary.accounts[idx];
+                        return InkWell(
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => TransactionHistoryScreen(
+                                initialAccountId: acct.id,
+                                initialAccountName: acct.name,
+                              ),
+                            ),
+                          ),
+                          borderRadius: BorderRadius.circular(14),
+                          child: Container(
+                            width: 158,
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: AppColors.surfaceWhite,
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(color: AppColors.divider),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  acct.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTypography.labelSmall.copyWith(
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                                Text(
+                                  _isBalanceVisible
+                                      ? NprFormatter.format(
+                                          acct.currentBalancePaisa,
+                                        )
+                                      : 'रू •••••',
+                                  style: AppTypography.titleSmall.copyWith(
+                                    color: AppColors.textPrimary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+
+                // Expense Category Breakdown Preview
+                if (summary.expenseBreakdown.isNotEmpty) ...[
+                  const SizedBox(height: 18),
+                  _SectionHeader(
+                    title: 'Expense Breakdown',
+                    onSeeAll: widget.onNavigateToReports ?? () {},
+                  ),
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceWhite,
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                      border: Border.all(color: AppColors.divider),
+                    ),
+                    child: Column(
+                      children: summary.expenseBreakdown.take(4).map((cat) {
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Column(
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    cat.categoryName,
+                                    style: AppTypography.titleSmall,
+                                  ),
+                                  Text(
+                                    '${NprFormatter.format(cat.totalPaisa)} (${cat.percentage}%)',
+                                    style: AppTypography.bodySmall.copyWith(
+                                      color: AppColors.expenseRed,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 5),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(6),
+                                child: LinearProgressIndicator(
+                                  value:
+                                      (cat.percentage / 100).clamp(0.0, 1.0),
+                                  minHeight: 6,
+                                  backgroundColor: AppColors.expenseIconBg,
+                                  valueColor: const AlwaysStoppedAnimation(
+                                    AppColors.expenseRed,
                                   ),
                                 ),
                               ),
                             ],
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      IconButton(
-                        onPressed: () => _showNotificationsSheet(summary),
-                        tooltip: 'Notifications',
-                        icon: const Icon(
-                          Icons.notifications_none_rounded,
-                          size: 27,
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                      if (summary.budgetUsedPercent >= 70)
-                        Positioned(
-                          right: 9,
-                          top: 9,
-                          child: Container(
-                            width: 9,
-                            height: 9,
-                            decoration: BoxDecoration(
-                              color: AppColors.expenseRed,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: AppColors.scaffoldBackground,
-                                width: 1.5,
-                              ),
-                            ),
                           ),
-                        ),
-                    ],
+                        );
+                      }).toList(),
+                    ),
                   ),
                 ],
-              ),
-              const SizedBox(height: 16),
 
-              // Hero Total Balance Card (Backed by SQLite Account Balances)
-              BalanceHeroCard(
-                totalBalancePaisa: summary.totalBalancePaisa,
-                incomePaisa: summary.monthlyIncomePaisa,
-                expensePaisa: summary.monthlyExpensePaisa,
-                isBalanceVisible: _isBalanceVisible,
-                onToggleVisibility: () =>
-                    setState(() => _isBalanceVisible = !_isBalanceVisible),
-              ),
-              const SizedBox(height: 16),
-
-              // Expense Alert Banner (Preserved consistent visual warning)
-              if (summary.monthlyBudgetLimitPaisa > 0 &&
-                  summary.budgetUsedPercent >= 70) ...[
-                ExpenseAlertBanner(
-                  budgetUsedPercent: summary.budgetUsedPercent,
-                  onViewDetails: () => _showBudgetDetailsSheet(summary),
-                ),
-                const SizedBox(height: 20),
-              ],
-
-              // Quick Actions Section
-              _SectionHeader(
-                title: 'Quick Actions',
-                onSeeAll: () => widget.onPhaseFeatureTap(
-                  'Quick Actions',
-                  'Additional Personal & Business shortcuts arrive in Phase 3 & Phase 4.',
-                ),
-              ),
-              const SizedBox(height: 14),
-              QuickActionsRow(
-                onAddIncome: activeWorkspace == null
-                    ? () {}
-                    : () => _showQuickTransactionModal(
-                          workspace: activeWorkspace,
-                          type: TransactionType.income,
-                        ),
-                onAddExpense: activeWorkspace == null
-                    ? () {}
-                    : () => _showQuickTransactionModal(
-                          workspace: activeWorkspace,
-                          type: TransactionType.expense,
-                        ),
-                onVoiceAi: () => widget.onPhaseFeatureTap(
-                  'Hisab Sathi AI',
-                  'Nepali & English voice capture with confirmation preview arrives in Phase 5.',
-                ),
-                onReports: () => widget.onPhaseFeatureTap(
-                  'Reports & Analytics',
-                  'Full Personal & Business charts arrive in Phase 3 & Phase 4.',
-                ),
-              ),
-              const SizedBox(height: 22),
-
-              // Recent Transactions Section (Backed by SQLite Transactions)
-              _SectionHeader(
-                title: 'Recent Transactions',
-                onSeeAll: () => widget.onPhaseFeatureTap(
-                  'Transaction History',
-                  'Full searchable transaction history screen arrives in Phase 3.',
-                ),
-              ),
-              const SizedBox(height: 12),
-              if (summary.recentTransactions.isEmpty)
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceWhite,
-                    borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                    border: Border.all(color: AppColors.divider),
-                  ),
-                  child: Text(
-                    'No transactions recorded in this workspace yet.',
-                    textAlign: TextAlign.center,
-                    style: AppTypography.bodyMedium,
-                  ),
-                )
-              else
-                ...summary.recentTransactions.map(
-                  (tx) => Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: TransactionTile(
-                      transaction: tx,
-                      onTap: activeWorkspace == null
-                          ? () {}
-                          : () => _showTransactionDetails(tx, activeWorkspace),
+                // Savings Goals Progress Preview
+                if (summary.savingsGoals.isNotEmpty) ...[
+                  const SizedBox(height: 18),
+                  _SectionHeader(
+                    title: 'Savings Goals',
+                    onSeeAll: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const SavingsGoalsScreen(),
+                      ),
                     ),
                   ),
-                ),
-            ],
-          ),
+                  const SizedBox(height: 10),
+                  ...summary.savingsGoals.take(2).map(
+                        (g) => Container(
+                          margin: const EdgeInsets.only(bottom: 8),
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: AppColors.surfaceWhite,
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: AppColors.divider),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(g.name, style: AppTypography.titleSmall),
+                                  Text(
+                                    '${g.progressPercent}%',
+                                    style: AppTypography.labelSmall.copyWith(
+                                      color: AppColors.forestGreen,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 6),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(6),
+                                child: LinearProgressIndicator(
+                                  value: g.progressPercent / 100,
+                                  minHeight: 6,
+                                  backgroundColor: AppColors.mintTint,
+                                  valueColor: const AlwaysStoppedAnimation(
+                                    AppColors.forestGreen,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                ],
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _ToolShortcutChip extends StatelessWidget {
+  const _ToolShortcutChip({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: ActionChip(
+        avatar: Icon(icon, size: 17, color: AppColors.forestGreen),
+        label: Text(label),
+        backgroundColor: AppColors.surfaceWhite,
+        side: const BorderSide(color: AppColors.borderLight),
+        labelStyle: AppTypography.labelSmall.copyWith(
+          color: AppColors.textPrimary,
+          fontWeight: FontWeight.w600,
         ),
+        onPressed: onTap,
       ),
     );
   }

@@ -2147,6 +2147,113 @@ class $WorkspaceSettingsTable extends WorkspaceSettings
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _businessAddressMeta = const VerificationMeta(
+    'businessAddress',
+  );
+  @override
+  late final GeneratedColumn<String> businessAddress = GeneratedColumn<String>(
+    'business_address',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _businessPhoneMeta = const VerificationMeta(
+    'businessPhone',
+  );
+  @override
+  late final GeneratedColumn<String> businessPhone = GeneratedColumn<String>(
+    'business_phone',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _businessEmailMeta = const VerificationMeta(
+    'businessEmail',
+  );
+  @override
+  late final GeneratedColumn<String> businessEmail = GeneratedColumn<String>(
+    'business_email',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _panNumberMeta = const VerificationMeta(
+    'panNumber',
+  );
+  @override
+  late final GeneratedColumn<String> panNumber = GeneratedColumn<String>(
+    'pan_number',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _vatNumberMeta = const VerificationMeta(
+    'vatNumber',
+  );
+  @override
+  late final GeneratedColumn<String> vatNumber = GeneratedColumn<String>(
+    'vat_number',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _defaultTaxRateBpsMeta = const VerificationMeta(
+    'defaultTaxRateBps',
+  );
+  @override
+  late final GeneratedColumn<int> defaultTaxRateBps = GeneratedColumn<int>(
+    'default_tax_rate_bps',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _isTaxInclusiveMeta = const VerificationMeta(
+    'isTaxInclusive',
+  );
+  @override
+  late final GeneratedColumn<bool> isTaxInclusive = GeneratedColumn<bool>(
+    'is_tax_inclusive',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_tax_inclusive" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _allowNegativeStockMeta =
+      const VerificationMeta('allowNegativeStock');
+  @override
+  late final GeneratedColumn<bool> allowNegativeStock = GeneratedColumn<bool>(
+    'allow_negative_stock',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("allow_negative_stock" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _businessLogoPathMeta = const VerificationMeta(
+    'businessLogoPath',
+  );
+  @override
+  late final GeneratedColumn<String> businessLogoPath = GeneratedColumn<String>(
+    'business_logo_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -2212,6 +2319,15 @@ class $WorkspaceSettingsTable extends WorkspaceSettings
     dateCalendar,
     budgetAlertThresholdPercent,
     appLockEnabled,
+    businessAddress,
+    businessPhone,
+    businessEmail,
+    panNumber,
+    vatNumber,
+    defaultTaxRateBps,
+    isTaxInclusive,
+    allowNegativeStock,
+    businessLogoPath,
     createdAt,
     updatedAt,
     revision,
@@ -2282,6 +2398,81 @@ class $WorkspaceSettingsTable extends WorkspaceSettings
         ),
       );
     }
+    if (data.containsKey('business_address')) {
+      context.handle(
+        _businessAddressMeta,
+        businessAddress.isAcceptableOrUnknown(
+          data['business_address']!,
+          _businessAddressMeta,
+        ),
+      );
+    }
+    if (data.containsKey('business_phone')) {
+      context.handle(
+        _businessPhoneMeta,
+        businessPhone.isAcceptableOrUnknown(
+          data['business_phone']!,
+          _businessPhoneMeta,
+        ),
+      );
+    }
+    if (data.containsKey('business_email')) {
+      context.handle(
+        _businessEmailMeta,
+        businessEmail.isAcceptableOrUnknown(
+          data['business_email']!,
+          _businessEmailMeta,
+        ),
+      );
+    }
+    if (data.containsKey('pan_number')) {
+      context.handle(
+        _panNumberMeta,
+        panNumber.isAcceptableOrUnknown(data['pan_number']!, _panNumberMeta),
+      );
+    }
+    if (data.containsKey('vat_number')) {
+      context.handle(
+        _vatNumberMeta,
+        vatNumber.isAcceptableOrUnknown(data['vat_number']!, _vatNumberMeta),
+      );
+    }
+    if (data.containsKey('default_tax_rate_bps')) {
+      context.handle(
+        _defaultTaxRateBpsMeta,
+        defaultTaxRateBps.isAcceptableOrUnknown(
+          data['default_tax_rate_bps']!,
+          _defaultTaxRateBpsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_tax_inclusive')) {
+      context.handle(
+        _isTaxInclusiveMeta,
+        isTaxInclusive.isAcceptableOrUnknown(
+          data['is_tax_inclusive']!,
+          _isTaxInclusiveMeta,
+        ),
+      );
+    }
+    if (data.containsKey('allow_negative_stock')) {
+      context.handle(
+        _allowNegativeStockMeta,
+        allowNegativeStock.isAcceptableOrUnknown(
+          data['allow_negative_stock']!,
+          _allowNegativeStockMeta,
+        ),
+      );
+    }
+    if (data.containsKey('business_logo_path')) {
+      context.handle(
+        _businessLogoPathMeta,
+        businessLogoPath.isAcceptableOrUnknown(
+          data['business_logo_path']!,
+          _businessLogoPathMeta,
+        ),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -2349,6 +2540,42 @@ class $WorkspaceSettingsTable extends WorkspaceSettings
         DriftSqlType.bool,
         data['${effectivePrefix}app_lock_enabled'],
       )!,
+      businessAddress: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_address'],
+      ),
+      businessPhone: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_phone'],
+      ),
+      businessEmail: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_email'],
+      ),
+      panNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pan_number'],
+      ),
+      vatNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}vat_number'],
+      ),
+      defaultTaxRateBps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}default_tax_rate_bps'],
+      )!,
+      isTaxInclusive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_tax_inclusive'],
+      )!,
+      allowNegativeStock: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}allow_negative_stock'],
+      )!,
+      businessLogoPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_logo_path'],
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -2386,6 +2613,15 @@ class WorkspaceSettingRow extends DataClass
   final String dateCalendar;
   final int budgetAlertThresholdPercent;
   final bool appLockEnabled;
+  final String? businessAddress;
+  final String? businessPhone;
+  final String? businessEmail;
+  final String? panNumber;
+  final String? vatNumber;
+  final int defaultTaxRateBps;
+  final bool isTaxInclusive;
+  final bool allowNegativeStock;
+  final String? businessLogoPath;
   final DateTime createdAt;
   final DateTime updatedAt;
   final int revision;
@@ -2398,6 +2634,15 @@ class WorkspaceSettingRow extends DataClass
     required this.dateCalendar,
     required this.budgetAlertThresholdPercent,
     required this.appLockEnabled,
+    this.businessAddress,
+    this.businessPhone,
+    this.businessEmail,
+    this.panNumber,
+    this.vatNumber,
+    required this.defaultTaxRateBps,
+    required this.isTaxInclusive,
+    required this.allowNegativeStock,
+    this.businessLogoPath,
     required this.createdAt,
     required this.updatedAt,
     required this.revision,
@@ -2415,6 +2660,27 @@ class WorkspaceSettingRow extends DataClass
       budgetAlertThresholdPercent,
     );
     map['app_lock_enabled'] = Variable<bool>(appLockEnabled);
+    if (!nullToAbsent || businessAddress != null) {
+      map['business_address'] = Variable<String>(businessAddress);
+    }
+    if (!nullToAbsent || businessPhone != null) {
+      map['business_phone'] = Variable<String>(businessPhone);
+    }
+    if (!nullToAbsent || businessEmail != null) {
+      map['business_email'] = Variable<String>(businessEmail);
+    }
+    if (!nullToAbsent || panNumber != null) {
+      map['pan_number'] = Variable<String>(panNumber);
+    }
+    if (!nullToAbsent || vatNumber != null) {
+      map['vat_number'] = Variable<String>(vatNumber);
+    }
+    map['default_tax_rate_bps'] = Variable<int>(defaultTaxRateBps);
+    map['is_tax_inclusive'] = Variable<bool>(isTaxInclusive);
+    map['allow_negative_stock'] = Variable<bool>(allowNegativeStock);
+    if (!nullToAbsent || businessLogoPath != null) {
+      map['business_logo_path'] = Variable<String>(businessLogoPath);
+    }
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     map['revision'] = Variable<int>(revision);
@@ -2433,6 +2699,27 @@ class WorkspaceSettingRow extends DataClass
       dateCalendar: Value(dateCalendar),
       budgetAlertThresholdPercent: Value(budgetAlertThresholdPercent),
       appLockEnabled: Value(appLockEnabled),
+      businessAddress: businessAddress == null && nullToAbsent
+          ? const Value.absent()
+          : Value(businessAddress),
+      businessPhone: businessPhone == null && nullToAbsent
+          ? const Value.absent()
+          : Value(businessPhone),
+      businessEmail: businessEmail == null && nullToAbsent
+          ? const Value.absent()
+          : Value(businessEmail),
+      panNumber: panNumber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(panNumber),
+      vatNumber: vatNumber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(vatNumber),
+      defaultTaxRateBps: Value(defaultTaxRateBps),
+      isTaxInclusive: Value(isTaxInclusive),
+      allowNegativeStock: Value(allowNegativeStock),
+      businessLogoPath: businessLogoPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(businessLogoPath),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       revision: Value(revision),
@@ -2459,6 +2746,15 @@ class WorkspaceSettingRow extends DataClass
         json['budgetAlertThresholdPercent'],
       ),
       appLockEnabled: serializer.fromJson<bool>(json['appLockEnabled']),
+      businessAddress: serializer.fromJson<String?>(json['businessAddress']),
+      businessPhone: serializer.fromJson<String?>(json['businessPhone']),
+      businessEmail: serializer.fromJson<String?>(json['businessEmail']),
+      panNumber: serializer.fromJson<String?>(json['panNumber']),
+      vatNumber: serializer.fromJson<String?>(json['vatNumber']),
+      defaultTaxRateBps: serializer.fromJson<int>(json['defaultTaxRateBps']),
+      isTaxInclusive: serializer.fromJson<bool>(json['isTaxInclusive']),
+      allowNegativeStock: serializer.fromJson<bool>(json['allowNegativeStock']),
+      businessLogoPath: serializer.fromJson<String?>(json['businessLogoPath']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       revision: serializer.fromJson<int>(json['revision']),
@@ -2478,6 +2774,15 @@ class WorkspaceSettingRow extends DataClass
         budgetAlertThresholdPercent,
       ),
       'appLockEnabled': serializer.toJson<bool>(appLockEnabled),
+      'businessAddress': serializer.toJson<String?>(businessAddress),
+      'businessPhone': serializer.toJson<String?>(businessPhone),
+      'businessEmail': serializer.toJson<String?>(businessEmail),
+      'panNumber': serializer.toJson<String?>(panNumber),
+      'vatNumber': serializer.toJson<String?>(vatNumber),
+      'defaultTaxRateBps': serializer.toJson<int>(defaultTaxRateBps),
+      'isTaxInclusive': serializer.toJson<bool>(isTaxInclusive),
+      'allowNegativeStock': serializer.toJson<bool>(allowNegativeStock),
+      'businessLogoPath': serializer.toJson<String?>(businessLogoPath),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'revision': serializer.toJson<int>(revision),
@@ -2493,6 +2798,15 @@ class WorkspaceSettingRow extends DataClass
     String? dateCalendar,
     int? budgetAlertThresholdPercent,
     bool? appLockEnabled,
+    Value<String?> businessAddress = const Value.absent(),
+    Value<String?> businessPhone = const Value.absent(),
+    Value<String?> businessEmail = const Value.absent(),
+    Value<String?> panNumber = const Value.absent(),
+    Value<String?> vatNumber = const Value.absent(),
+    int? defaultTaxRateBps,
+    bool? isTaxInclusive,
+    bool? allowNegativeStock,
+    Value<String?> businessLogoPath = const Value.absent(),
     DateTime? createdAt,
     DateTime? updatedAt,
     int? revision,
@@ -2506,6 +2820,23 @@ class WorkspaceSettingRow extends DataClass
     budgetAlertThresholdPercent:
         budgetAlertThresholdPercent ?? this.budgetAlertThresholdPercent,
     appLockEnabled: appLockEnabled ?? this.appLockEnabled,
+    businessAddress: businessAddress.present
+        ? businessAddress.value
+        : this.businessAddress,
+    businessPhone: businessPhone.present
+        ? businessPhone.value
+        : this.businessPhone,
+    businessEmail: businessEmail.present
+        ? businessEmail.value
+        : this.businessEmail,
+    panNumber: panNumber.present ? panNumber.value : this.panNumber,
+    vatNumber: vatNumber.present ? vatNumber.value : this.vatNumber,
+    defaultTaxRateBps: defaultTaxRateBps ?? this.defaultTaxRateBps,
+    isTaxInclusive: isTaxInclusive ?? this.isTaxInclusive,
+    allowNegativeStock: allowNegativeStock ?? this.allowNegativeStock,
+    businessLogoPath: businessLogoPath.present
+        ? businessLogoPath.value
+        : this.businessLogoPath,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     revision: revision ?? this.revision,
@@ -2530,6 +2861,29 @@ class WorkspaceSettingRow extends DataClass
       appLockEnabled: data.appLockEnabled.present
           ? data.appLockEnabled.value
           : this.appLockEnabled,
+      businessAddress: data.businessAddress.present
+          ? data.businessAddress.value
+          : this.businessAddress,
+      businessPhone: data.businessPhone.present
+          ? data.businessPhone.value
+          : this.businessPhone,
+      businessEmail: data.businessEmail.present
+          ? data.businessEmail.value
+          : this.businessEmail,
+      panNumber: data.panNumber.present ? data.panNumber.value : this.panNumber,
+      vatNumber: data.vatNumber.present ? data.vatNumber.value : this.vatNumber,
+      defaultTaxRateBps: data.defaultTaxRateBps.present
+          ? data.defaultTaxRateBps.value
+          : this.defaultTaxRateBps,
+      isTaxInclusive: data.isTaxInclusive.present
+          ? data.isTaxInclusive.value
+          : this.isTaxInclusive,
+      allowNegativeStock: data.allowNegativeStock.present
+          ? data.allowNegativeStock.value
+          : this.allowNegativeStock,
+      businessLogoPath: data.businessLogoPath.present
+          ? data.businessLogoPath.value
+          : this.businessLogoPath,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       revision: data.revision.present ? data.revision.value : this.revision,
@@ -2549,6 +2903,15 @@ class WorkspaceSettingRow extends DataClass
           ..write('dateCalendar: $dateCalendar, ')
           ..write('budgetAlertThresholdPercent: $budgetAlertThresholdPercent, ')
           ..write('appLockEnabled: $appLockEnabled, ')
+          ..write('businessAddress: $businessAddress, ')
+          ..write('businessPhone: $businessPhone, ')
+          ..write('businessEmail: $businessEmail, ')
+          ..write('panNumber: $panNumber, ')
+          ..write('vatNumber: $vatNumber, ')
+          ..write('defaultTaxRateBps: $defaultTaxRateBps, ')
+          ..write('isTaxInclusive: $isTaxInclusive, ')
+          ..write('allowNegativeStock: $allowNegativeStock, ')
+          ..write('businessLogoPath: $businessLogoPath, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('revision: $revision, ')
@@ -2566,6 +2929,15 @@ class WorkspaceSettingRow extends DataClass
     dateCalendar,
     budgetAlertThresholdPercent,
     appLockEnabled,
+    businessAddress,
+    businessPhone,
+    businessEmail,
+    panNumber,
+    vatNumber,
+    defaultTaxRateBps,
+    isTaxInclusive,
+    allowNegativeStock,
+    businessLogoPath,
     createdAt,
     updatedAt,
     revision,
@@ -2583,6 +2955,15 @@ class WorkspaceSettingRow extends DataClass
           other.budgetAlertThresholdPercent ==
               this.budgetAlertThresholdPercent &&
           other.appLockEnabled == this.appLockEnabled &&
+          other.businessAddress == this.businessAddress &&
+          other.businessPhone == this.businessPhone &&
+          other.businessEmail == this.businessEmail &&
+          other.panNumber == this.panNumber &&
+          other.vatNumber == this.vatNumber &&
+          other.defaultTaxRateBps == this.defaultTaxRateBps &&
+          other.isTaxInclusive == this.isTaxInclusive &&
+          other.allowNegativeStock == this.allowNegativeStock &&
+          other.businessLogoPath == this.businessLogoPath &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.revision == this.revision &&
@@ -2597,6 +2978,15 @@ class WorkspaceSettingsCompanion extends UpdateCompanion<WorkspaceSettingRow> {
   final Value<String> dateCalendar;
   final Value<int> budgetAlertThresholdPercent;
   final Value<bool> appLockEnabled;
+  final Value<String?> businessAddress;
+  final Value<String?> businessPhone;
+  final Value<String?> businessEmail;
+  final Value<String?> panNumber;
+  final Value<String?> vatNumber;
+  final Value<int> defaultTaxRateBps;
+  final Value<bool> isTaxInclusive;
+  final Value<bool> allowNegativeStock;
+  final Value<String?> businessLogoPath;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> revision;
@@ -2610,6 +3000,15 @@ class WorkspaceSettingsCompanion extends UpdateCompanion<WorkspaceSettingRow> {
     this.dateCalendar = const Value.absent(),
     this.budgetAlertThresholdPercent = const Value.absent(),
     this.appLockEnabled = const Value.absent(),
+    this.businessAddress = const Value.absent(),
+    this.businessPhone = const Value.absent(),
+    this.businessEmail = const Value.absent(),
+    this.panNumber = const Value.absent(),
+    this.vatNumber = const Value.absent(),
+    this.defaultTaxRateBps = const Value.absent(),
+    this.isTaxInclusive = const Value.absent(),
+    this.allowNegativeStock = const Value.absent(),
+    this.businessLogoPath = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.revision = const Value.absent(),
@@ -2624,6 +3023,15 @@ class WorkspaceSettingsCompanion extends UpdateCompanion<WorkspaceSettingRow> {
     this.dateCalendar = const Value.absent(),
     this.budgetAlertThresholdPercent = const Value.absent(),
     this.appLockEnabled = const Value.absent(),
+    this.businessAddress = const Value.absent(),
+    this.businessPhone = const Value.absent(),
+    this.businessEmail = const Value.absent(),
+    this.panNumber = const Value.absent(),
+    this.vatNumber = const Value.absent(),
+    this.defaultTaxRateBps = const Value.absent(),
+    this.isTaxInclusive = const Value.absent(),
+    this.allowNegativeStock = const Value.absent(),
+    this.businessLogoPath = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
     this.revision = const Value.absent(),
@@ -2641,6 +3049,15 @@ class WorkspaceSettingsCompanion extends UpdateCompanion<WorkspaceSettingRow> {
     Expression<String>? dateCalendar,
     Expression<int>? budgetAlertThresholdPercent,
     Expression<bool>? appLockEnabled,
+    Expression<String>? businessAddress,
+    Expression<String>? businessPhone,
+    Expression<String>? businessEmail,
+    Expression<String>? panNumber,
+    Expression<String>? vatNumber,
+    Expression<int>? defaultTaxRateBps,
+    Expression<bool>? isTaxInclusive,
+    Expression<bool>? allowNegativeStock,
+    Expression<String>? businessLogoPath,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? revision,
@@ -2657,6 +3074,16 @@ class WorkspaceSettingsCompanion extends UpdateCompanion<WorkspaceSettingRow> {
       if (budgetAlertThresholdPercent != null)
         'budget_alert_threshold_percent': budgetAlertThresholdPercent,
       if (appLockEnabled != null) 'app_lock_enabled': appLockEnabled,
+      if (businessAddress != null) 'business_address': businessAddress,
+      if (businessPhone != null) 'business_phone': businessPhone,
+      if (businessEmail != null) 'business_email': businessEmail,
+      if (panNumber != null) 'pan_number': panNumber,
+      if (vatNumber != null) 'vat_number': vatNumber,
+      if (defaultTaxRateBps != null) 'default_tax_rate_bps': defaultTaxRateBps,
+      if (isTaxInclusive != null) 'is_tax_inclusive': isTaxInclusive,
+      if (allowNegativeStock != null)
+        'allow_negative_stock': allowNegativeStock,
+      if (businessLogoPath != null) 'business_logo_path': businessLogoPath,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (revision != null) 'revision': revision,
@@ -2673,6 +3100,15 @@ class WorkspaceSettingsCompanion extends UpdateCompanion<WorkspaceSettingRow> {
     Value<String>? dateCalendar,
     Value<int>? budgetAlertThresholdPercent,
     Value<bool>? appLockEnabled,
+    Value<String?>? businessAddress,
+    Value<String?>? businessPhone,
+    Value<String?>? businessEmail,
+    Value<String?>? panNumber,
+    Value<String?>? vatNumber,
+    Value<int>? defaultTaxRateBps,
+    Value<bool>? isTaxInclusive,
+    Value<bool>? allowNegativeStock,
+    Value<String?>? businessLogoPath,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<int>? revision,
@@ -2688,6 +3124,15 @@ class WorkspaceSettingsCompanion extends UpdateCompanion<WorkspaceSettingRow> {
       budgetAlertThresholdPercent:
           budgetAlertThresholdPercent ?? this.budgetAlertThresholdPercent,
       appLockEnabled: appLockEnabled ?? this.appLockEnabled,
+      businessAddress: businessAddress ?? this.businessAddress,
+      businessPhone: businessPhone ?? this.businessPhone,
+      businessEmail: businessEmail ?? this.businessEmail,
+      panNumber: panNumber ?? this.panNumber,
+      vatNumber: vatNumber ?? this.vatNumber,
+      defaultTaxRateBps: defaultTaxRateBps ?? this.defaultTaxRateBps,
+      isTaxInclusive: isTaxInclusive ?? this.isTaxInclusive,
+      allowNegativeStock: allowNegativeStock ?? this.allowNegativeStock,
+      businessLogoPath: businessLogoPath ?? this.businessLogoPath,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       revision: revision ?? this.revision,
@@ -2722,6 +3167,33 @@ class WorkspaceSettingsCompanion extends UpdateCompanion<WorkspaceSettingRow> {
     if (appLockEnabled.present) {
       map['app_lock_enabled'] = Variable<bool>(appLockEnabled.value);
     }
+    if (businessAddress.present) {
+      map['business_address'] = Variable<String>(businessAddress.value);
+    }
+    if (businessPhone.present) {
+      map['business_phone'] = Variable<String>(businessPhone.value);
+    }
+    if (businessEmail.present) {
+      map['business_email'] = Variable<String>(businessEmail.value);
+    }
+    if (panNumber.present) {
+      map['pan_number'] = Variable<String>(panNumber.value);
+    }
+    if (vatNumber.present) {
+      map['vat_number'] = Variable<String>(vatNumber.value);
+    }
+    if (defaultTaxRateBps.present) {
+      map['default_tax_rate_bps'] = Variable<int>(defaultTaxRateBps.value);
+    }
+    if (isTaxInclusive.present) {
+      map['is_tax_inclusive'] = Variable<bool>(isTaxInclusive.value);
+    }
+    if (allowNegativeStock.present) {
+      map['allow_negative_stock'] = Variable<bool>(allowNegativeStock.value);
+    }
+    if (businessLogoPath.present) {
+      map['business_logo_path'] = Variable<String>(businessLogoPath.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -2752,6 +3224,15 @@ class WorkspaceSettingsCompanion extends UpdateCompanion<WorkspaceSettingRow> {
           ..write('dateCalendar: $dateCalendar, ')
           ..write('budgetAlertThresholdPercent: $budgetAlertThresholdPercent, ')
           ..write('appLockEnabled: $appLockEnabled, ')
+          ..write('businessAddress: $businessAddress, ')
+          ..write('businessPhone: $businessPhone, ')
+          ..write('businessEmail: $businessEmail, ')
+          ..write('panNumber: $panNumber, ')
+          ..write('vatNumber: $vatNumber, ')
+          ..write('defaultTaxRateBps: $defaultTaxRateBps, ')
+          ..write('isTaxInclusive: $isTaxInclusive, ')
+          ..write('allowNegativeStock: $allowNegativeStock, ')
+          ..write('businessLogoPath: $businessLogoPath, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('revision: $revision, ')
@@ -4488,6 +4969,40 @@ class $TransactionsTable extends Transactions
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _destinationAccountIdMeta =
+      const VerificationMeta('destinationAccountId');
+  @override
+  late final GeneratedColumn<String> destinationAccountId =
+      GeneratedColumn<String>(
+        'destination_account_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES accounts (id)',
+        ),
+      );
+  static const VerificationMeta _transferGroupIdMeta = const VerificationMeta(
+    'transferGroupId',
+  );
+  @override
+  late final GeneratedColumn<String> transferGroupId = GeneratedColumn<String>(
+    'transfer_group_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _transactionDateMeta = const VerificationMeta(
     'transactionDate',
   );
@@ -4610,6 +5125,9 @@ class $TransactionsTable extends Transactions
     transactionType,
     amountPaisa,
     description,
+    notes,
+    destinationAccountId,
+    transferGroupId,
     transactionDate,
     status,
     reversedTransactionId,
@@ -4695,6 +5213,30 @@ class $TransactionsTable extends Transactions
       );
     } else if (isInserting) {
       context.missing(_descriptionMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('destination_account_id')) {
+      context.handle(
+        _destinationAccountIdMeta,
+        destinationAccountId.isAcceptableOrUnknown(
+          data['destination_account_id']!,
+          _destinationAccountIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('transfer_group_id')) {
+      context.handle(
+        _transferGroupIdMeta,
+        transferGroupId.isAcceptableOrUnknown(
+          data['transfer_group_id']!,
+          _transferGroupIdMeta,
+        ),
+      );
     }
     if (data.containsKey('transaction_date')) {
       context.handle(
@@ -4817,6 +5359,18 @@ class $TransactionsTable extends Transactions
         DriftSqlType.string,
         data['${effectivePrefix}description'],
       )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      destinationAccountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}destination_account_id'],
+      ),
+      transferGroupId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}transfer_group_id'],
+      ),
       transactionDate: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}transaction_date'],
@@ -4874,6 +5428,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
   final String transactionType;
   final int amountPaisa;
   final String description;
+  final String? notes;
+  final String? destinationAccountId;
+  final String? transferGroupId;
   final DateTime transactionDate;
   final String status;
   final String? reversedTransactionId;
@@ -4892,6 +5449,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     required this.transactionType,
     required this.amountPaisa,
     required this.description,
+    this.notes,
+    this.destinationAccountId,
+    this.transferGroupId,
     required this.transactionDate,
     required this.status,
     this.reversedTransactionId,
@@ -4915,6 +5475,15 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     map['transaction_type'] = Variable<String>(transactionType);
     map['amount_paisa'] = Variable<int>(amountPaisa);
     map['description'] = Variable<String>(description);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    if (!nullToAbsent || destinationAccountId != null) {
+      map['destination_account_id'] = Variable<String>(destinationAccountId);
+    }
+    if (!nullToAbsent || transferGroupId != null) {
+      map['transfer_group_id'] = Variable<String>(transferGroupId);
+    }
     map['transaction_date'] = Variable<DateTime>(transactionDate);
     map['status'] = Variable<String>(status);
     if (!nullToAbsent || reversedTransactionId != null) {
@@ -4943,6 +5512,15 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       transactionType: Value(transactionType),
       amountPaisa: Value(amountPaisa),
       description: Value(description),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      destinationAccountId: destinationAccountId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(destinationAccountId),
+      transferGroupId: transferGroupId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(transferGroupId),
       transactionDate: Value(transactionDate),
       status: Value(status),
       reversedTransactionId: reversedTransactionId == null && nullToAbsent
@@ -4973,6 +5551,11 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       transactionType: serializer.fromJson<String>(json['transactionType']),
       amountPaisa: serializer.fromJson<int>(json['amountPaisa']),
       description: serializer.fromJson<String>(json['description']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      destinationAccountId: serializer.fromJson<String?>(
+        json['destinationAccountId'],
+      ),
+      transferGroupId: serializer.fromJson<String?>(json['transferGroupId']),
       transactionDate: serializer.fromJson<DateTime>(json['transactionDate']),
       status: serializer.fromJson<String>(json['status']),
       reversedTransactionId: serializer.fromJson<String?>(
@@ -4998,6 +5581,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       'transactionType': serializer.toJson<String>(transactionType),
       'amountPaisa': serializer.toJson<int>(amountPaisa),
       'description': serializer.toJson<String>(description),
+      'notes': serializer.toJson<String?>(notes),
+      'destinationAccountId': serializer.toJson<String?>(destinationAccountId),
+      'transferGroupId': serializer.toJson<String?>(transferGroupId),
       'transactionDate': serializer.toJson<DateTime>(transactionDate),
       'status': serializer.toJson<String>(status),
       'reversedTransactionId': serializer.toJson<String?>(
@@ -5021,6 +5607,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     String? transactionType,
     int? amountPaisa,
     String? description,
+    Value<String?> notes = const Value.absent(),
+    Value<String?> destinationAccountId = const Value.absent(),
+    Value<String?> transferGroupId = const Value.absent(),
     DateTime? transactionDate,
     String? status,
     Value<String?> reversedTransactionId = const Value.absent(),
@@ -5039,6 +5628,13 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     transactionType: transactionType ?? this.transactionType,
     amountPaisa: amountPaisa ?? this.amountPaisa,
     description: description ?? this.description,
+    notes: notes.present ? notes.value : this.notes,
+    destinationAccountId: destinationAccountId.present
+        ? destinationAccountId.value
+        : this.destinationAccountId,
+    transferGroupId: transferGroupId.present
+        ? transferGroupId.value
+        : this.transferGroupId,
     transactionDate: transactionDate ?? this.transactionDate,
     status: status ?? this.status,
     reversedTransactionId: reversedTransactionId.present
@@ -5071,6 +5667,13 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
       description: data.description.present
           ? data.description.value
           : this.description,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      destinationAccountId: data.destinationAccountId.present
+          ? data.destinationAccountId.value
+          : this.destinationAccountId,
+      transferGroupId: data.transferGroupId.present
+          ? data.transferGroupId.value
+          : this.transferGroupId,
       transactionDate: data.transactionDate.present
           ? data.transactionDate.value
           : this.transactionDate,
@@ -5104,6 +5707,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
           ..write('transactionType: $transactionType, ')
           ..write('amountPaisa: $amountPaisa, ')
           ..write('description: $description, ')
+          ..write('notes: $notes, ')
+          ..write('destinationAccountId: $destinationAccountId, ')
+          ..write('transferGroupId: $transferGroupId, ')
           ..write('transactionDate: $transactionDate, ')
           ..write('status: $status, ')
           ..write('reversedTransactionId: $reversedTransactionId, ')
@@ -5127,6 +5733,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
     transactionType,
     amountPaisa,
     description,
+    notes,
+    destinationAccountId,
+    transferGroupId,
     transactionDate,
     status,
     reversedTransactionId,
@@ -5149,6 +5758,9 @@ class TransactionRow extends DataClass implements Insertable<TransactionRow> {
           other.transactionType == this.transactionType &&
           other.amountPaisa == this.amountPaisa &&
           other.description == this.description &&
+          other.notes == this.notes &&
+          other.destinationAccountId == this.destinationAccountId &&
+          other.transferGroupId == this.transferGroupId &&
           other.transactionDate == this.transactionDate &&
           other.status == this.status &&
           other.reversedTransactionId == this.reversedTransactionId &&
@@ -5169,6 +5781,9 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
   final Value<String> transactionType;
   final Value<int> amountPaisa;
   final Value<String> description;
+  final Value<String?> notes;
+  final Value<String?> destinationAccountId;
+  final Value<String?> transferGroupId;
   final Value<DateTime> transactionDate;
   final Value<String> status;
   final Value<String?> reversedTransactionId;
@@ -5188,6 +5803,9 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     this.transactionType = const Value.absent(),
     this.amountPaisa = const Value.absent(),
     this.description = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.destinationAccountId = const Value.absent(),
+    this.transferGroupId = const Value.absent(),
     this.transactionDate = const Value.absent(),
     this.status = const Value.absent(),
     this.reversedTransactionId = const Value.absent(),
@@ -5208,6 +5826,9 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     required String transactionType,
     required int amountPaisa,
     required String description,
+    this.notes = const Value.absent(),
+    this.destinationAccountId = const Value.absent(),
+    this.transferGroupId = const Value.absent(),
     required DateTime transactionDate,
     this.status = const Value.absent(),
     this.reversedTransactionId = const Value.absent(),
@@ -5237,6 +5858,9 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     Expression<String>? transactionType,
     Expression<int>? amountPaisa,
     Expression<String>? description,
+    Expression<String>? notes,
+    Expression<String>? destinationAccountId,
+    Expression<String>? transferGroupId,
     Expression<DateTime>? transactionDate,
     Expression<String>? status,
     Expression<String>? reversedTransactionId,
@@ -5257,6 +5881,10 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
       if (transactionType != null) 'transaction_type': transactionType,
       if (amountPaisa != null) 'amount_paisa': amountPaisa,
       if (description != null) 'description': description,
+      if (notes != null) 'notes': notes,
+      if (destinationAccountId != null)
+        'destination_account_id': destinationAccountId,
+      if (transferGroupId != null) 'transfer_group_id': transferGroupId,
       if (transactionDate != null) 'transaction_date': transactionDate,
       if (status != null) 'status': status,
       if (reversedTransactionId != null)
@@ -5280,6 +5908,9 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     Value<String>? transactionType,
     Value<int>? amountPaisa,
     Value<String>? description,
+    Value<String?>? notes,
+    Value<String?>? destinationAccountId,
+    Value<String?>? transferGroupId,
     Value<DateTime>? transactionDate,
     Value<String>? status,
     Value<String?>? reversedTransactionId,
@@ -5300,6 +5931,9 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
       transactionType: transactionType ?? this.transactionType,
       amountPaisa: amountPaisa ?? this.amountPaisa,
       description: description ?? this.description,
+      notes: notes ?? this.notes,
+      destinationAccountId: destinationAccountId ?? this.destinationAccountId,
+      transferGroupId: transferGroupId ?? this.transferGroupId,
       transactionDate: transactionDate ?? this.transactionDate,
       status: status ?? this.status,
       reversedTransactionId:
@@ -5338,6 +5972,17 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
     }
     if (description.present) {
       map['description'] = Variable<String>(description.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (destinationAccountId.present) {
+      map['destination_account_id'] = Variable<String>(
+        destinationAccountId.value,
+      );
+    }
+    if (transferGroupId.present) {
+      map['transfer_group_id'] = Variable<String>(transferGroupId.value);
     }
     if (transactionDate.present) {
       map['transaction_date'] = Variable<DateTime>(transactionDate.value);
@@ -5387,6 +6032,9 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
           ..write('transactionType: $transactionType, ')
           ..write('amountPaisa: $amountPaisa, ')
           ..write('description: $description, ')
+          ..write('notes: $notes, ')
+          ..write('destinationAccountId: $destinationAccountId, ')
+          ..write('transferGroupId: $transferGroupId, ')
           ..write('transactionDate: $transactionDate, ')
           ..write('status: $status, ')
           ..write('reversedTransactionId: $reversedTransactionId, ')
@@ -5504,7 +6152,18 @@ class $BudgetsTable extends Budgets with TableInfo<$BudgetsTable, BudgetRow> {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultValue: const Constant(70),
+    defaultValue: const Constant(80),
+  );
+  static const VerificationMeta _dangerThresholdPercentMeta =
+      const VerificationMeta('dangerThresholdPercent');
+  @override
+  late final GeneratedColumn<int> dangerThresholdPercent = GeneratedColumn<int>(
+    'danger_threshold_percent',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(100),
   );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
@@ -5574,6 +6233,7 @@ class $BudgetsTable extends Budgets with TableInfo<$BudgetsTable, BudgetRow> {
     year,
     month,
     alertThresholdPercent,
+    dangerThresholdPercent,
     createdAt,
     updatedAt,
     revision,
@@ -5661,6 +6321,15 @@ class $BudgetsTable extends Budgets with TableInfo<$BudgetsTable, BudgetRow> {
         ),
       );
     }
+    if (data.containsKey('danger_threshold_percent')) {
+      context.handle(
+        _dangerThresholdPercentMeta,
+        dangerThresholdPercent.isAcceptableOrUnknown(
+          data['danger_threshold_percent']!,
+          _dangerThresholdPercentMeta,
+        ),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -5740,6 +6409,10 @@ class $BudgetsTable extends Budgets with TableInfo<$BudgetsTable, BudgetRow> {
         DriftSqlType.int,
         data['${effectivePrefix}alert_threshold_percent'],
       )!,
+      dangerThresholdPercent: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}danger_threshold_percent'],
+      )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -5779,6 +6452,7 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
   final int year;
   final int month;
   final int alertThresholdPercent;
+  final int dangerThresholdPercent;
   final DateTime createdAt;
   final DateTime updatedAt;
   final int revision;
@@ -5794,6 +6468,7 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
     required this.year,
     required this.month,
     required this.alertThresholdPercent,
+    required this.dangerThresholdPercent,
     required this.createdAt,
     required this.updatedAt,
     required this.revision,
@@ -5814,6 +6489,7 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
     map['year'] = Variable<int>(year);
     map['month'] = Variable<int>(month);
     map['alert_threshold_percent'] = Variable<int>(alertThresholdPercent);
+    map['danger_threshold_percent'] = Variable<int>(dangerThresholdPercent);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     map['revision'] = Variable<int>(revision);
@@ -5837,6 +6513,7 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
       year: Value(year),
       month: Value(month),
       alertThresholdPercent: Value(alertThresholdPercent),
+      dangerThresholdPercent: Value(dangerThresholdPercent),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       revision: Value(revision),
@@ -5864,6 +6541,9 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
       alertThresholdPercent: serializer.fromJson<int>(
         json['alertThresholdPercent'],
       ),
+      dangerThresholdPercent: serializer.fromJson<int>(
+        json['dangerThresholdPercent'],
+      ),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       revision: serializer.fromJson<int>(json['revision']),
@@ -5884,6 +6564,7 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
       'year': serializer.toJson<int>(year),
       'month': serializer.toJson<int>(month),
       'alertThresholdPercent': serializer.toJson<int>(alertThresholdPercent),
+      'dangerThresholdPercent': serializer.toJson<int>(dangerThresholdPercent),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'revision': serializer.toJson<int>(revision),
@@ -5902,6 +6583,7 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
     int? year,
     int? month,
     int? alertThresholdPercent,
+    int? dangerThresholdPercent,
     DateTime? createdAt,
     DateTime? updatedAt,
     int? revision,
@@ -5917,6 +6599,8 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
     year: year ?? this.year,
     month: month ?? this.month,
     alertThresholdPercent: alertThresholdPercent ?? this.alertThresholdPercent,
+    dangerThresholdPercent:
+        dangerThresholdPercent ?? this.dangerThresholdPercent,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     revision: revision ?? this.revision,
@@ -5944,6 +6628,9 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
       alertThresholdPercent: data.alertThresholdPercent.present
           ? data.alertThresholdPercent.value
           : this.alertThresholdPercent,
+      dangerThresholdPercent: data.dangerThresholdPercent.present
+          ? data.dangerThresholdPercent.value
+          : this.dangerThresholdPercent,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       revision: data.revision.present ? data.revision.value : this.revision,
@@ -5966,6 +6653,7 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
           ..write('year: $year, ')
           ..write('month: $month, ')
           ..write('alertThresholdPercent: $alertThresholdPercent, ')
+          ..write('dangerThresholdPercent: $dangerThresholdPercent, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('revision: $revision, ')
@@ -5986,6 +6674,7 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
     year,
     month,
     alertThresholdPercent,
+    dangerThresholdPercent,
     createdAt,
     updatedAt,
     revision,
@@ -6005,6 +6694,7 @@ class BudgetRow extends DataClass implements Insertable<BudgetRow> {
           other.year == this.year &&
           other.month == this.month &&
           other.alertThresholdPercent == this.alertThresholdPercent &&
+          other.dangerThresholdPercent == this.dangerThresholdPercent &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.revision == this.revision &&
@@ -6022,6 +6712,7 @@ class BudgetsCompanion extends UpdateCompanion<BudgetRow> {
   final Value<int> year;
   final Value<int> month;
   final Value<int> alertThresholdPercent;
+  final Value<int> dangerThresholdPercent;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> revision;
@@ -6038,6 +6729,7 @@ class BudgetsCompanion extends UpdateCompanion<BudgetRow> {
     this.year = const Value.absent(),
     this.month = const Value.absent(),
     this.alertThresholdPercent = const Value.absent(),
+    this.dangerThresholdPercent = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.revision = const Value.absent(),
@@ -6055,6 +6747,7 @@ class BudgetsCompanion extends UpdateCompanion<BudgetRow> {
     required int year,
     required int month,
     this.alertThresholdPercent = const Value.absent(),
+    this.dangerThresholdPercent = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
     this.revision = const Value.absent(),
@@ -6079,6 +6772,7 @@ class BudgetsCompanion extends UpdateCompanion<BudgetRow> {
     Expression<int>? year,
     Expression<int>? month,
     Expression<int>? alertThresholdPercent,
+    Expression<int>? dangerThresholdPercent,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? revision,
@@ -6097,6 +6791,8 @@ class BudgetsCompanion extends UpdateCompanion<BudgetRow> {
       if (month != null) 'month': month,
       if (alertThresholdPercent != null)
         'alert_threshold_percent': alertThresholdPercent,
+      if (dangerThresholdPercent != null)
+        'danger_threshold_percent': dangerThresholdPercent,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (revision != null) 'revision': revision,
@@ -6116,6 +6812,7 @@ class BudgetsCompanion extends UpdateCompanion<BudgetRow> {
     Value<int>? year,
     Value<int>? month,
     Value<int>? alertThresholdPercent,
+    Value<int>? dangerThresholdPercent,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<int>? revision,
@@ -6134,6 +6831,8 @@ class BudgetsCompanion extends UpdateCompanion<BudgetRow> {
       month: month ?? this.month,
       alertThresholdPercent:
           alertThresholdPercent ?? this.alertThresholdPercent,
+      dangerThresholdPercent:
+          dangerThresholdPercent ?? this.dangerThresholdPercent,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       revision: revision ?? this.revision,
@@ -6175,6 +6874,11 @@ class BudgetsCompanion extends UpdateCompanion<BudgetRow> {
         alertThresholdPercent.value,
       );
     }
+    if (dangerThresholdPercent.present) {
+      map['danger_threshold_percent'] = Variable<int>(
+        dangerThresholdPercent.value,
+      );
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -6208,6 +6912,7 @@ class BudgetsCompanion extends UpdateCompanion<BudgetRow> {
           ..write('year: $year, ')
           ..write('month: $month, ')
           ..write('alertThresholdPercent: $alertThresholdPercent, ')
+          ..write('dangerThresholdPercent: $dangerThresholdPercent, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('revision: $revision, ')
@@ -7003,6 +7708,17 @@ class $RecurringTransactionsTable extends RecurringTransactions
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _lastGeneratedDueDateMeta =
+      const VerificationMeta('lastGeneratedDueDate');
+  @override
+  late final GeneratedColumn<DateTime> lastGeneratedDueDate =
+      GeneratedColumn<DateTime>(
+        'last_generated_due_date',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
   static const VerificationMeta _isActiveMeta = const VerificationMeta(
     'isActive',
   );
@@ -7086,6 +7802,7 @@ class $RecurringTransactionsTable extends RecurringTransactions
     description,
     frequency,
     nextDueDate,
+    lastGeneratedDueDate,
     isActive,
     createdAt,
     updatedAt,
@@ -7187,6 +7904,15 @@ class $RecurringTransactionsTable extends RecurringTransactions
     } else if (isInserting) {
       context.missing(_nextDueDateMeta);
     }
+    if (data.containsKey('last_generated_due_date')) {
+      context.handle(
+        _lastGeneratedDueDateMeta,
+        lastGeneratedDueDate.isAcceptableOrUnknown(
+          data['last_generated_due_date']!,
+          _lastGeneratedDueDateMeta,
+        ),
+      );
+    }
     if (data.containsKey('is_active')) {
       context.handle(
         _isActiveMeta,
@@ -7275,6 +8001,10 @@ class $RecurringTransactionsTable extends RecurringTransactions
         DriftSqlType.dateTime,
         data['${effectivePrefix}next_due_date'],
       )!,
+      lastGeneratedDueDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_generated_due_date'],
+      ),
       isActive: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}is_active'],
@@ -7319,6 +8049,7 @@ class RecurringTransactionRow extends DataClass
   final String description;
   final String frequency;
   final DateTime nextDueDate;
+  final DateTime? lastGeneratedDueDate;
   final bool isActive;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -7335,6 +8066,7 @@ class RecurringTransactionRow extends DataClass
     required this.description,
     required this.frequency,
     required this.nextDueDate,
+    this.lastGeneratedDueDate,
     required this.isActive,
     required this.createdAt,
     required this.updatedAt,
@@ -7356,6 +8088,9 @@ class RecurringTransactionRow extends DataClass
     map['description'] = Variable<String>(description);
     map['frequency'] = Variable<String>(frequency);
     map['next_due_date'] = Variable<DateTime>(nextDueDate);
+    if (!nullToAbsent || lastGeneratedDueDate != null) {
+      map['last_generated_due_date'] = Variable<DateTime>(lastGeneratedDueDate);
+    }
     map['is_active'] = Variable<bool>(isActive);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
@@ -7380,6 +8115,9 @@ class RecurringTransactionRow extends DataClass
       description: Value(description),
       frequency: Value(frequency),
       nextDueDate: Value(nextDueDate),
+      lastGeneratedDueDate: lastGeneratedDueDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastGeneratedDueDate),
       isActive: Value(isActive),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
@@ -7406,6 +8144,9 @@ class RecurringTransactionRow extends DataClass
       description: serializer.fromJson<String>(json['description']),
       frequency: serializer.fromJson<String>(json['frequency']),
       nextDueDate: serializer.fromJson<DateTime>(json['nextDueDate']),
+      lastGeneratedDueDate: serializer.fromJson<DateTime?>(
+        json['lastGeneratedDueDate'],
+      ),
       isActive: serializer.fromJson<bool>(json['isActive']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
@@ -7427,6 +8168,9 @@ class RecurringTransactionRow extends DataClass
       'description': serializer.toJson<String>(description),
       'frequency': serializer.toJson<String>(frequency),
       'nextDueDate': serializer.toJson<DateTime>(nextDueDate),
+      'lastGeneratedDueDate': serializer.toJson<DateTime?>(
+        lastGeneratedDueDate,
+      ),
       'isActive': serializer.toJson<bool>(isActive),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
@@ -7446,6 +8190,7 @@ class RecurringTransactionRow extends DataClass
     String? description,
     String? frequency,
     DateTime? nextDueDate,
+    Value<DateTime?> lastGeneratedDueDate = const Value.absent(),
     bool? isActive,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -7462,6 +8207,9 @@ class RecurringTransactionRow extends DataClass
     description: description ?? this.description,
     frequency: frequency ?? this.frequency,
     nextDueDate: nextDueDate ?? this.nextDueDate,
+    lastGeneratedDueDate: lastGeneratedDueDate.present
+        ? lastGeneratedDueDate.value
+        : this.lastGeneratedDueDate,
     isActive: isActive ?? this.isActive,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -7494,6 +8242,9 @@ class RecurringTransactionRow extends DataClass
       nextDueDate: data.nextDueDate.present
           ? data.nextDueDate.value
           : this.nextDueDate,
+      lastGeneratedDueDate: data.lastGeneratedDueDate.present
+          ? data.lastGeneratedDueDate.value
+          : this.lastGeneratedDueDate,
       isActive: data.isActive.present ? data.isActive.value : this.isActive,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
@@ -7517,6 +8268,7 @@ class RecurringTransactionRow extends DataClass
           ..write('description: $description, ')
           ..write('frequency: $frequency, ')
           ..write('nextDueDate: $nextDueDate, ')
+          ..write('lastGeneratedDueDate: $lastGeneratedDueDate, ')
           ..write('isActive: $isActive, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -7538,6 +8290,7 @@ class RecurringTransactionRow extends DataClass
     description,
     frequency,
     nextDueDate,
+    lastGeneratedDueDate,
     isActive,
     createdAt,
     updatedAt,
@@ -7558,6 +8311,7 @@ class RecurringTransactionRow extends DataClass
           other.description == this.description &&
           other.frequency == this.frequency &&
           other.nextDueDate == this.nextDueDate &&
+          other.lastGeneratedDueDate == this.lastGeneratedDueDate &&
           other.isActive == this.isActive &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
@@ -7577,6 +8331,7 @@ class RecurringTransactionsCompanion
   final Value<String> description;
   final Value<String> frequency;
   final Value<DateTime> nextDueDate;
+  final Value<DateTime?> lastGeneratedDueDate;
   final Value<bool> isActive;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
@@ -7594,6 +8349,7 @@ class RecurringTransactionsCompanion
     this.description = const Value.absent(),
     this.frequency = const Value.absent(),
     this.nextDueDate = const Value.absent(),
+    this.lastGeneratedDueDate = const Value.absent(),
     this.isActive = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -7612,6 +8368,7 @@ class RecurringTransactionsCompanion
     required String description,
     required String frequency,
     required DateTime nextDueDate,
+    this.lastGeneratedDueDate = const Value.absent(),
     this.isActive = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
@@ -7639,6 +8396,7 @@ class RecurringTransactionsCompanion
     Expression<String>? description,
     Expression<String>? frequency,
     Expression<DateTime>? nextDueDate,
+    Expression<DateTime>? lastGeneratedDueDate,
     Expression<bool>? isActive,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
@@ -7657,6 +8415,8 @@ class RecurringTransactionsCompanion
       if (description != null) 'description': description,
       if (frequency != null) 'frequency': frequency,
       if (nextDueDate != null) 'next_due_date': nextDueDate,
+      if (lastGeneratedDueDate != null)
+        'last_generated_due_date': lastGeneratedDueDate,
       if (isActive != null) 'is_active': isActive,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -7677,6 +8437,7 @@ class RecurringTransactionsCompanion
     Value<String>? description,
     Value<String>? frequency,
     Value<DateTime>? nextDueDate,
+    Value<DateTime?>? lastGeneratedDueDate,
     Value<bool>? isActive,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
@@ -7695,6 +8456,7 @@ class RecurringTransactionsCompanion
       description: description ?? this.description,
       frequency: frequency ?? this.frequency,
       nextDueDate: nextDueDate ?? this.nextDueDate,
+      lastGeneratedDueDate: lastGeneratedDueDate ?? this.lastGeneratedDueDate,
       isActive: isActive ?? this.isActive,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -7735,6 +8497,11 @@ class RecurringTransactionsCompanion
     if (nextDueDate.present) {
       map['next_due_date'] = Variable<DateTime>(nextDueDate.value);
     }
+    if (lastGeneratedDueDate.present) {
+      map['last_generated_due_date'] = Variable<DateTime>(
+        lastGeneratedDueDate.value,
+      );
+    }
     if (isActive.present) {
       map['is_active'] = Variable<bool>(isActive.value);
     }
@@ -7771,6 +8538,7 @@ class RecurringTransactionsCompanion
           ..write('description: $description, ')
           ..write('frequency: $frequency, ')
           ..write('nextDueDate: $nextDueDate, ')
+          ..write('lastGeneratedDueDate: $lastGeneratedDueDate, ')
           ..write('isActive: $isActive, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -7841,6 +8609,15 @@ class $CustomersTable extends Customers
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _emailMeta = const VerificationMeta('email');
+  @override
+  late final GeneratedColumn<String> email = GeneratedColumn<String>(
+    'email',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _openingBalancePaisaMeta =
       const VerificationMeta('openingBalancePaisa');
   @override
@@ -7862,6 +8639,41 @@ class $CustomersTable extends Customers
     type: DriftSqlType.int,
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _creditLimitPaisaMeta = const VerificationMeta(
+    'creditLimitPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> creditLimitPaisa = GeneratedColumn<int>(
+    'credit_limit_paisa',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isArchivedMeta = const VerificationMeta(
+    'isArchived',
+  );
+  @override
+  late final GeneratedColumn<bool> isArchived = GeneratedColumn<bool>(
+    'is_archived',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_archived" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
@@ -7927,8 +8739,12 @@ class $CustomersTable extends Customers
     name,
     phone,
     address,
+    email,
     openingBalancePaisa,
     receivableBalancePaisa,
+    creditLimitPaisa,
+    isArchived,
+    notes,
     createdAt,
     updatedAt,
     revision,
@@ -7983,6 +8799,12 @@ class $CustomersTable extends Customers
         address.isAcceptableOrUnknown(data['address']!, _addressMeta),
       );
     }
+    if (data.containsKey('email')) {
+      context.handle(
+        _emailMeta,
+        email.isAcceptableOrUnknown(data['email']!, _emailMeta),
+      );
+    }
     if (data.containsKey('opening_balance_paisa')) {
       context.handle(
         _openingBalancePaisaMeta,
@@ -7999,6 +8821,27 @@ class $CustomersTable extends Customers
           data['receivable_balance_paisa']!,
           _receivableBalancePaisaMeta,
         ),
+      );
+    }
+    if (data.containsKey('credit_limit_paisa')) {
+      context.handle(
+        _creditLimitPaisaMeta,
+        creditLimitPaisa.isAcceptableOrUnknown(
+          data['credit_limit_paisa']!,
+          _creditLimitPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_archived')) {
+      context.handle(
+        _isArchivedMeta,
+        isArchived.isAcceptableOrUnknown(data['is_archived']!, _isArchivedMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
       );
     }
     if (data.containsKey('created_at')) {
@@ -8064,6 +8907,10 @@ class $CustomersTable extends Customers
         DriftSqlType.string,
         data['${effectivePrefix}address'],
       ),
+      email: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}email'],
+      ),
       openingBalancePaisa: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}opening_balance_paisa'],
@@ -8072,6 +8919,18 @@ class $CustomersTable extends Customers
         DriftSqlType.int,
         data['${effectivePrefix}receivable_balance_paisa'],
       )!,
+      creditLimitPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}credit_limit_paisa'],
+      ),
+      isArchived: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_archived'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -8107,8 +8966,12 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
   final String name;
   final String? phone;
   final String? address;
+  final String? email;
   final int openingBalancePaisa;
   final int receivableBalancePaisa;
+  final int? creditLimitPaisa;
+  final bool isArchived;
+  final String? notes;
   final DateTime createdAt;
   final DateTime updatedAt;
   final int revision;
@@ -8120,8 +8983,12 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
     required this.name,
     this.phone,
     this.address,
+    this.email,
     required this.openingBalancePaisa,
     required this.receivableBalancePaisa,
+    this.creditLimitPaisa,
+    required this.isArchived,
+    this.notes,
     required this.createdAt,
     required this.updatedAt,
     required this.revision,
@@ -8140,8 +9007,18 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
     if (!nullToAbsent || address != null) {
       map['address'] = Variable<String>(address);
     }
+    if (!nullToAbsent || email != null) {
+      map['email'] = Variable<String>(email);
+    }
     map['opening_balance_paisa'] = Variable<int>(openingBalancePaisa);
     map['receivable_balance_paisa'] = Variable<int>(receivableBalancePaisa);
+    if (!nullToAbsent || creditLimitPaisa != null) {
+      map['credit_limit_paisa'] = Variable<int>(creditLimitPaisa);
+    }
+    map['is_archived'] = Variable<bool>(isArchived);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     map['revision'] = Variable<int>(revision);
@@ -8163,8 +9040,18 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
       address: address == null && nullToAbsent
           ? const Value.absent()
           : Value(address),
+      email: email == null && nullToAbsent
+          ? const Value.absent()
+          : Value(email),
       openingBalancePaisa: Value(openingBalancePaisa),
       receivableBalancePaisa: Value(receivableBalancePaisa),
+      creditLimitPaisa: creditLimitPaisa == null && nullToAbsent
+          ? const Value.absent()
+          : Value(creditLimitPaisa),
+      isArchived: Value(isArchived),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       revision: Value(revision),
@@ -8186,12 +9073,16 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
       name: serializer.fromJson<String>(json['name']),
       phone: serializer.fromJson<String?>(json['phone']),
       address: serializer.fromJson<String?>(json['address']),
+      email: serializer.fromJson<String?>(json['email']),
       openingBalancePaisa: serializer.fromJson<int>(
         json['openingBalancePaisa'],
       ),
       receivableBalancePaisa: serializer.fromJson<int>(
         json['receivableBalancePaisa'],
       ),
+      creditLimitPaisa: serializer.fromJson<int?>(json['creditLimitPaisa']),
+      isArchived: serializer.fromJson<bool>(json['isArchived']),
+      notes: serializer.fromJson<String?>(json['notes']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       revision: serializer.fromJson<int>(json['revision']),
@@ -8208,8 +9099,12 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
       'name': serializer.toJson<String>(name),
       'phone': serializer.toJson<String?>(phone),
       'address': serializer.toJson<String?>(address),
+      'email': serializer.toJson<String?>(email),
       'openingBalancePaisa': serializer.toJson<int>(openingBalancePaisa),
       'receivableBalancePaisa': serializer.toJson<int>(receivableBalancePaisa),
+      'creditLimitPaisa': serializer.toJson<int?>(creditLimitPaisa),
+      'isArchived': serializer.toJson<bool>(isArchived),
+      'notes': serializer.toJson<String?>(notes),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'revision': serializer.toJson<int>(revision),
@@ -8224,8 +9119,12 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
     String? name,
     Value<String?> phone = const Value.absent(),
     Value<String?> address = const Value.absent(),
+    Value<String?> email = const Value.absent(),
     int? openingBalancePaisa,
     int? receivableBalancePaisa,
+    Value<int?> creditLimitPaisa = const Value.absent(),
+    bool? isArchived,
+    Value<String?> notes = const Value.absent(),
     DateTime? createdAt,
     DateTime? updatedAt,
     int? revision,
@@ -8237,9 +9136,15 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
     name: name ?? this.name,
     phone: phone.present ? phone.value : this.phone,
     address: address.present ? address.value : this.address,
+    email: email.present ? email.value : this.email,
     openingBalancePaisa: openingBalancePaisa ?? this.openingBalancePaisa,
     receivableBalancePaisa:
         receivableBalancePaisa ?? this.receivableBalancePaisa,
+    creditLimitPaisa: creditLimitPaisa.present
+        ? creditLimitPaisa.value
+        : this.creditLimitPaisa,
+    isArchived: isArchived ?? this.isArchived,
+    notes: notes.present ? notes.value : this.notes,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     revision: revision ?? this.revision,
@@ -8255,12 +9160,20 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
       name: data.name.present ? data.name.value : this.name,
       phone: data.phone.present ? data.phone.value : this.phone,
       address: data.address.present ? data.address.value : this.address,
+      email: data.email.present ? data.email.value : this.email,
       openingBalancePaisa: data.openingBalancePaisa.present
           ? data.openingBalancePaisa.value
           : this.openingBalancePaisa,
       receivableBalancePaisa: data.receivableBalancePaisa.present
           ? data.receivableBalancePaisa.value
           : this.receivableBalancePaisa,
+      creditLimitPaisa: data.creditLimitPaisa.present
+          ? data.creditLimitPaisa.value
+          : this.creditLimitPaisa,
+      isArchived: data.isArchived.present
+          ? data.isArchived.value
+          : this.isArchived,
+      notes: data.notes.present ? data.notes.value : this.notes,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       revision: data.revision.present ? data.revision.value : this.revision,
@@ -8279,8 +9192,12 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
           ..write('name: $name, ')
           ..write('phone: $phone, ')
           ..write('address: $address, ')
+          ..write('email: $email, ')
           ..write('openingBalancePaisa: $openingBalancePaisa, ')
           ..write('receivableBalancePaisa: $receivableBalancePaisa, ')
+          ..write('creditLimitPaisa: $creditLimitPaisa, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('notes: $notes, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('revision: $revision, ')
@@ -8297,8 +9214,12 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
     name,
     phone,
     address,
+    email,
     openingBalancePaisa,
     receivableBalancePaisa,
+    creditLimitPaisa,
+    isArchived,
+    notes,
     createdAt,
     updatedAt,
     revision,
@@ -8314,8 +9235,12 @@ class CustomerRow extends DataClass implements Insertable<CustomerRow> {
           other.name == this.name &&
           other.phone == this.phone &&
           other.address == this.address &&
+          other.email == this.email &&
           other.openingBalancePaisa == this.openingBalancePaisa &&
           other.receivableBalancePaisa == this.receivableBalancePaisa &&
+          other.creditLimitPaisa == this.creditLimitPaisa &&
+          other.isArchived == this.isArchived &&
+          other.notes == this.notes &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.revision == this.revision &&
@@ -8329,8 +9254,12 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
   final Value<String> name;
   final Value<String?> phone;
   final Value<String?> address;
+  final Value<String?> email;
   final Value<int> openingBalancePaisa;
   final Value<int> receivableBalancePaisa;
+  final Value<int?> creditLimitPaisa;
+  final Value<bool> isArchived;
+  final Value<String?> notes;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> revision;
@@ -8343,8 +9272,12 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     this.name = const Value.absent(),
     this.phone = const Value.absent(),
     this.address = const Value.absent(),
+    this.email = const Value.absent(),
     this.openingBalancePaisa = const Value.absent(),
     this.receivableBalancePaisa = const Value.absent(),
+    this.creditLimitPaisa = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.notes = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.revision = const Value.absent(),
@@ -8358,8 +9291,12 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     required String name,
     this.phone = const Value.absent(),
     this.address = const Value.absent(),
+    this.email = const Value.absent(),
     this.openingBalancePaisa = const Value.absent(),
     this.receivableBalancePaisa = const Value.absent(),
+    this.creditLimitPaisa = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.notes = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
     this.revision = const Value.absent(),
@@ -8377,8 +9314,12 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     Expression<String>? name,
     Expression<String>? phone,
     Expression<String>? address,
+    Expression<String>? email,
     Expression<int>? openingBalancePaisa,
     Expression<int>? receivableBalancePaisa,
+    Expression<int>? creditLimitPaisa,
+    Expression<bool>? isArchived,
+    Expression<String>? notes,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? revision,
@@ -8392,10 +9333,14 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
       if (name != null) 'name': name,
       if (phone != null) 'phone': phone,
       if (address != null) 'address': address,
+      if (email != null) 'email': email,
       if (openingBalancePaisa != null)
         'opening_balance_paisa': openingBalancePaisa,
       if (receivableBalancePaisa != null)
         'receivable_balance_paisa': receivableBalancePaisa,
+      if (creditLimitPaisa != null) 'credit_limit_paisa': creditLimitPaisa,
+      if (isArchived != null) 'is_archived': isArchived,
+      if (notes != null) 'notes': notes,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (revision != null) 'revision': revision,
@@ -8411,8 +9356,12 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     Value<String>? name,
     Value<String?>? phone,
     Value<String?>? address,
+    Value<String?>? email,
     Value<int>? openingBalancePaisa,
     Value<int>? receivableBalancePaisa,
+    Value<int?>? creditLimitPaisa,
+    Value<bool>? isArchived,
+    Value<String?>? notes,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<int>? revision,
@@ -8426,9 +9375,13 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
       name: name ?? this.name,
       phone: phone ?? this.phone,
       address: address ?? this.address,
+      email: email ?? this.email,
       openingBalancePaisa: openingBalancePaisa ?? this.openingBalancePaisa,
       receivableBalancePaisa:
           receivableBalancePaisa ?? this.receivableBalancePaisa,
+      creditLimitPaisa: creditLimitPaisa ?? this.creditLimitPaisa,
+      isArchived: isArchived ?? this.isArchived,
+      notes: notes ?? this.notes,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       revision: revision ?? this.revision,
@@ -8456,6 +9409,9 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
     if (address.present) {
       map['address'] = Variable<String>(address.value);
     }
+    if (email.present) {
+      map['email'] = Variable<String>(email.value);
+    }
     if (openingBalancePaisa.present) {
       map['opening_balance_paisa'] = Variable<int>(openingBalancePaisa.value);
     }
@@ -8463,6 +9419,15 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
       map['receivable_balance_paisa'] = Variable<int>(
         receivableBalancePaisa.value,
       );
+    }
+    if (creditLimitPaisa.present) {
+      map['credit_limit_paisa'] = Variable<int>(creditLimitPaisa.value);
+    }
+    if (isArchived.present) {
+      map['is_archived'] = Variable<bool>(isArchived.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
     }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
@@ -8493,8 +9458,12 @@ class CustomersCompanion extends UpdateCompanion<CustomerRow> {
           ..write('name: $name, ')
           ..write('phone: $phone, ')
           ..write('address: $address, ')
+          ..write('email: $email, ')
           ..write('openingBalancePaisa: $openingBalancePaisa, ')
           ..write('receivableBalancePaisa: $receivableBalancePaisa, ')
+          ..write('creditLimitPaisa: $creditLimitPaisa, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('notes: $notes, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('revision: $revision, ')
@@ -8564,6 +9533,15 @@ class $SuppliersTable extends Suppliers
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _emailMeta = const VerificationMeta('email');
+  @override
+  late final GeneratedColumn<String> email = GeneratedColumn<String>(
+    'email',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _openingBalancePaisaMeta =
       const VerificationMeta('openingBalancePaisa');
   @override
@@ -8585,6 +9563,30 @@ class $SuppliersTable extends Suppliers
     type: DriftSqlType.int,
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _isArchivedMeta = const VerificationMeta(
+    'isArchived',
+  );
+  @override
+  late final GeneratedColumn<bool> isArchived = GeneratedColumn<bool>(
+    'is_archived',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_archived" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
@@ -8650,8 +9652,11 @@ class $SuppliersTable extends Suppliers
     name,
     phone,
     address,
+    email,
     openingBalancePaisa,
     payableBalancePaisa,
+    isArchived,
+    notes,
     createdAt,
     updatedAt,
     revision,
@@ -8706,6 +9711,12 @@ class $SuppliersTable extends Suppliers
         address.isAcceptableOrUnknown(data['address']!, _addressMeta),
       );
     }
+    if (data.containsKey('email')) {
+      context.handle(
+        _emailMeta,
+        email.isAcceptableOrUnknown(data['email']!, _emailMeta),
+      );
+    }
     if (data.containsKey('opening_balance_paisa')) {
       context.handle(
         _openingBalancePaisaMeta,
@@ -8722,6 +9733,18 @@ class $SuppliersTable extends Suppliers
           data['payable_balance_paisa']!,
           _payableBalancePaisaMeta,
         ),
+      );
+    }
+    if (data.containsKey('is_archived')) {
+      context.handle(
+        _isArchivedMeta,
+        isArchived.isAcceptableOrUnknown(data['is_archived']!, _isArchivedMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
       );
     }
     if (data.containsKey('created_at')) {
@@ -8787,6 +9810,10 @@ class $SuppliersTable extends Suppliers
         DriftSqlType.string,
         data['${effectivePrefix}address'],
       ),
+      email: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}email'],
+      ),
       openingBalancePaisa: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}opening_balance_paisa'],
@@ -8795,6 +9822,14 @@ class $SuppliersTable extends Suppliers
         DriftSqlType.int,
         data['${effectivePrefix}payable_balance_paisa'],
       )!,
+      isArchived: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_archived'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -8830,8 +9865,11 @@ class SupplierRow extends DataClass implements Insertable<SupplierRow> {
   final String name;
   final String? phone;
   final String? address;
+  final String? email;
   final int openingBalancePaisa;
   final int payableBalancePaisa;
+  final bool isArchived;
+  final String? notes;
   final DateTime createdAt;
   final DateTime updatedAt;
   final int revision;
@@ -8843,8 +9881,11 @@ class SupplierRow extends DataClass implements Insertable<SupplierRow> {
     required this.name,
     this.phone,
     this.address,
+    this.email,
     required this.openingBalancePaisa,
     required this.payableBalancePaisa,
+    required this.isArchived,
+    this.notes,
     required this.createdAt,
     required this.updatedAt,
     required this.revision,
@@ -8863,8 +9904,15 @@ class SupplierRow extends DataClass implements Insertable<SupplierRow> {
     if (!nullToAbsent || address != null) {
       map['address'] = Variable<String>(address);
     }
+    if (!nullToAbsent || email != null) {
+      map['email'] = Variable<String>(email);
+    }
     map['opening_balance_paisa'] = Variable<int>(openingBalancePaisa);
     map['payable_balance_paisa'] = Variable<int>(payableBalancePaisa);
+    map['is_archived'] = Variable<bool>(isArchived);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     map['revision'] = Variable<int>(revision);
@@ -8886,8 +9934,15 @@ class SupplierRow extends DataClass implements Insertable<SupplierRow> {
       address: address == null && nullToAbsent
           ? const Value.absent()
           : Value(address),
+      email: email == null && nullToAbsent
+          ? const Value.absent()
+          : Value(email),
       openingBalancePaisa: Value(openingBalancePaisa),
       payableBalancePaisa: Value(payableBalancePaisa),
+      isArchived: Value(isArchived),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       revision: Value(revision),
@@ -8909,12 +9964,15 @@ class SupplierRow extends DataClass implements Insertable<SupplierRow> {
       name: serializer.fromJson<String>(json['name']),
       phone: serializer.fromJson<String?>(json['phone']),
       address: serializer.fromJson<String?>(json['address']),
+      email: serializer.fromJson<String?>(json['email']),
       openingBalancePaisa: serializer.fromJson<int>(
         json['openingBalancePaisa'],
       ),
       payableBalancePaisa: serializer.fromJson<int>(
         json['payableBalancePaisa'],
       ),
+      isArchived: serializer.fromJson<bool>(json['isArchived']),
+      notes: serializer.fromJson<String?>(json['notes']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       revision: serializer.fromJson<int>(json['revision']),
@@ -8931,8 +9989,11 @@ class SupplierRow extends DataClass implements Insertable<SupplierRow> {
       'name': serializer.toJson<String>(name),
       'phone': serializer.toJson<String?>(phone),
       'address': serializer.toJson<String?>(address),
+      'email': serializer.toJson<String?>(email),
       'openingBalancePaisa': serializer.toJson<int>(openingBalancePaisa),
       'payableBalancePaisa': serializer.toJson<int>(payableBalancePaisa),
+      'isArchived': serializer.toJson<bool>(isArchived),
+      'notes': serializer.toJson<String?>(notes),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'revision': serializer.toJson<int>(revision),
@@ -8947,8 +10008,11 @@ class SupplierRow extends DataClass implements Insertable<SupplierRow> {
     String? name,
     Value<String?> phone = const Value.absent(),
     Value<String?> address = const Value.absent(),
+    Value<String?> email = const Value.absent(),
     int? openingBalancePaisa,
     int? payableBalancePaisa,
+    bool? isArchived,
+    Value<String?> notes = const Value.absent(),
     DateTime? createdAt,
     DateTime? updatedAt,
     int? revision,
@@ -8960,8 +10024,11 @@ class SupplierRow extends DataClass implements Insertable<SupplierRow> {
     name: name ?? this.name,
     phone: phone.present ? phone.value : this.phone,
     address: address.present ? address.value : this.address,
+    email: email.present ? email.value : this.email,
     openingBalancePaisa: openingBalancePaisa ?? this.openingBalancePaisa,
     payableBalancePaisa: payableBalancePaisa ?? this.payableBalancePaisa,
+    isArchived: isArchived ?? this.isArchived,
+    notes: notes.present ? notes.value : this.notes,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     revision: revision ?? this.revision,
@@ -8977,12 +10044,17 @@ class SupplierRow extends DataClass implements Insertable<SupplierRow> {
       name: data.name.present ? data.name.value : this.name,
       phone: data.phone.present ? data.phone.value : this.phone,
       address: data.address.present ? data.address.value : this.address,
+      email: data.email.present ? data.email.value : this.email,
       openingBalancePaisa: data.openingBalancePaisa.present
           ? data.openingBalancePaisa.value
           : this.openingBalancePaisa,
       payableBalancePaisa: data.payableBalancePaisa.present
           ? data.payableBalancePaisa.value
           : this.payableBalancePaisa,
+      isArchived: data.isArchived.present
+          ? data.isArchived.value
+          : this.isArchived,
+      notes: data.notes.present ? data.notes.value : this.notes,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       revision: data.revision.present ? data.revision.value : this.revision,
@@ -9001,8 +10073,11 @@ class SupplierRow extends DataClass implements Insertable<SupplierRow> {
           ..write('name: $name, ')
           ..write('phone: $phone, ')
           ..write('address: $address, ')
+          ..write('email: $email, ')
           ..write('openingBalancePaisa: $openingBalancePaisa, ')
           ..write('payableBalancePaisa: $payableBalancePaisa, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('notes: $notes, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('revision: $revision, ')
@@ -9019,8 +10094,11 @@ class SupplierRow extends DataClass implements Insertable<SupplierRow> {
     name,
     phone,
     address,
+    email,
     openingBalancePaisa,
     payableBalancePaisa,
+    isArchived,
+    notes,
     createdAt,
     updatedAt,
     revision,
@@ -9036,8 +10114,11 @@ class SupplierRow extends DataClass implements Insertable<SupplierRow> {
           other.name == this.name &&
           other.phone == this.phone &&
           other.address == this.address &&
+          other.email == this.email &&
           other.openingBalancePaisa == this.openingBalancePaisa &&
           other.payableBalancePaisa == this.payableBalancePaisa &&
+          other.isArchived == this.isArchived &&
+          other.notes == this.notes &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.revision == this.revision &&
@@ -9051,8 +10132,11 @@ class SuppliersCompanion extends UpdateCompanion<SupplierRow> {
   final Value<String> name;
   final Value<String?> phone;
   final Value<String?> address;
+  final Value<String?> email;
   final Value<int> openingBalancePaisa;
   final Value<int> payableBalancePaisa;
+  final Value<bool> isArchived;
+  final Value<String?> notes;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> revision;
@@ -9065,8 +10149,11 @@ class SuppliersCompanion extends UpdateCompanion<SupplierRow> {
     this.name = const Value.absent(),
     this.phone = const Value.absent(),
     this.address = const Value.absent(),
+    this.email = const Value.absent(),
     this.openingBalancePaisa = const Value.absent(),
     this.payableBalancePaisa = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.notes = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.revision = const Value.absent(),
@@ -9080,8 +10167,11 @@ class SuppliersCompanion extends UpdateCompanion<SupplierRow> {
     required String name,
     this.phone = const Value.absent(),
     this.address = const Value.absent(),
+    this.email = const Value.absent(),
     this.openingBalancePaisa = const Value.absent(),
     this.payableBalancePaisa = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.notes = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
     this.revision = const Value.absent(),
@@ -9099,8 +10189,11 @@ class SuppliersCompanion extends UpdateCompanion<SupplierRow> {
     Expression<String>? name,
     Expression<String>? phone,
     Expression<String>? address,
+    Expression<String>? email,
     Expression<int>? openingBalancePaisa,
     Expression<int>? payableBalancePaisa,
+    Expression<bool>? isArchived,
+    Expression<String>? notes,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? revision,
@@ -9114,10 +10207,13 @@ class SuppliersCompanion extends UpdateCompanion<SupplierRow> {
       if (name != null) 'name': name,
       if (phone != null) 'phone': phone,
       if (address != null) 'address': address,
+      if (email != null) 'email': email,
       if (openingBalancePaisa != null)
         'opening_balance_paisa': openingBalancePaisa,
       if (payableBalancePaisa != null)
         'payable_balance_paisa': payableBalancePaisa,
+      if (isArchived != null) 'is_archived': isArchived,
+      if (notes != null) 'notes': notes,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (revision != null) 'revision': revision,
@@ -9133,8 +10229,11 @@ class SuppliersCompanion extends UpdateCompanion<SupplierRow> {
     Value<String>? name,
     Value<String?>? phone,
     Value<String?>? address,
+    Value<String?>? email,
     Value<int>? openingBalancePaisa,
     Value<int>? payableBalancePaisa,
+    Value<bool>? isArchived,
+    Value<String?>? notes,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<int>? revision,
@@ -9148,8 +10247,11 @@ class SuppliersCompanion extends UpdateCompanion<SupplierRow> {
       name: name ?? this.name,
       phone: phone ?? this.phone,
       address: address ?? this.address,
+      email: email ?? this.email,
       openingBalancePaisa: openingBalancePaisa ?? this.openingBalancePaisa,
       payableBalancePaisa: payableBalancePaisa ?? this.payableBalancePaisa,
+      isArchived: isArchived ?? this.isArchived,
+      notes: notes ?? this.notes,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       revision: revision ?? this.revision,
@@ -9177,11 +10279,20 @@ class SuppliersCompanion extends UpdateCompanion<SupplierRow> {
     if (address.present) {
       map['address'] = Variable<String>(address.value);
     }
+    if (email.present) {
+      map['email'] = Variable<String>(email.value);
+    }
     if (openingBalancePaisa.present) {
       map['opening_balance_paisa'] = Variable<int>(openingBalancePaisa.value);
     }
     if (payableBalancePaisa.present) {
       map['payable_balance_paisa'] = Variable<int>(payableBalancePaisa.value);
+    }
+    if (isArchived.present) {
+      map['is_archived'] = Variable<bool>(isArchived.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
     }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
@@ -9212,8 +10323,11 @@ class SuppliersCompanion extends UpdateCompanion<SupplierRow> {
           ..write('name: $name, ')
           ..write('phone: $phone, ')
           ..write('address: $address, ')
+          ..write('email: $email, ')
           ..write('openingBalancePaisa: $openingBalancePaisa, ')
           ..write('payableBalancePaisa: $payableBalancePaisa, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('notes: $notes, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('revision: $revision, ')
@@ -9258,6 +10372,28 @@ class $ProductsTable extends Products
   @override
   late final GeneratedColumn<String> sku = GeneratedColumn<String>(
     'sku',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _barcodeMeta = const VerificationMeta(
+    'barcode',
+  );
+  @override
+  late final GeneratedColumn<String> barcode = GeneratedColumn<String>(
+    'barcode',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _categoryNameMeta = const VerificationMeta(
+    'categoryName',
+  );
+  @override
+  late final GeneratedColumn<String> categoryName = GeneratedColumn<String>(
+    'category_name',
     aliasedName,
     true,
     type: DriftSqlType.string,
@@ -9317,6 +10453,58 @@ class $ProductsTable extends Products
     type: DriftSqlType.int,
     requiredDuringInsert: false,
     defaultValue: const Constant(5),
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _imagePathMeta = const VerificationMeta(
+    'imagePath',
+  );
+  @override
+  late final GeneratedColumn<String> imagePath = GeneratedColumn<String>(
+    'image_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isTaxableMeta = const VerificationMeta(
+    'isTaxable',
+  );
+  @override
+  late final GeneratedColumn<bool> isTaxable = GeneratedColumn<bool>(
+    'is_taxable',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_taxable" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _isArchivedMeta = const VerificationMeta(
+    'isArchived',
+  );
+  @override
+  late final GeneratedColumn<bool> isArchived = GeneratedColumn<bool>(
+    'is_archived',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_archived" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
   );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
@@ -9380,11 +10568,17 @@ class $ProductsTable extends Products
     id,
     workspaceId,
     sku,
+    barcode,
+    categoryName,
     name,
     unit,
     costPricePaisa,
     sellingPricePaisa,
     reorderLevel,
+    description,
+    imagePath,
+    isTaxable,
+    isArchived,
     createdAt,
     updatedAt,
     revision,
@@ -9423,6 +10617,21 @@ class $ProductsTable extends Products
       context.handle(
         _skuMeta,
         sku.isAcceptableOrUnknown(data['sku']!, _skuMeta),
+      );
+    }
+    if (data.containsKey('barcode')) {
+      context.handle(
+        _barcodeMeta,
+        barcode.isAcceptableOrUnknown(data['barcode']!, _barcodeMeta),
+      );
+    }
+    if (data.containsKey('category_name')) {
+      context.handle(
+        _categoryNameMeta,
+        categoryName.isAcceptableOrUnknown(
+          data['category_name']!,
+          _categoryNameMeta,
+        ),
       );
     }
     if (data.containsKey('name')) {
@@ -9464,6 +10673,33 @@ class $ProductsTable extends Products
           data['reorder_level']!,
           _reorderLevelMeta,
         ),
+      );
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('image_path')) {
+      context.handle(
+        _imagePathMeta,
+        imagePath.isAcceptableOrUnknown(data['image_path']!, _imagePathMeta),
+      );
+    }
+    if (data.containsKey('is_taxable')) {
+      context.handle(
+        _isTaxableMeta,
+        isTaxable.isAcceptableOrUnknown(data['is_taxable']!, _isTaxableMeta),
+      );
+    }
+    if (data.containsKey('is_archived')) {
+      context.handle(
+        _isArchivedMeta,
+        isArchived.isAcceptableOrUnknown(data['is_archived']!, _isArchivedMeta),
       );
     }
     if (data.containsKey('created_at')) {
@@ -9521,6 +10757,14 @@ class $ProductsTable extends Products
         DriftSqlType.string,
         data['${effectivePrefix}sku'],
       ),
+      barcode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}barcode'],
+      ),
+      categoryName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_name'],
+      ),
       name: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}name'],
@@ -9540,6 +10784,22 @@ class $ProductsTable extends Products
       reorderLevel: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}reorder_level'],
+      )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      ),
+      imagePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}image_path'],
+      ),
+      isTaxable: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_taxable'],
+      )!,
+      isArchived: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_archived'],
       )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
@@ -9574,11 +10834,17 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
   final String id;
   final String workspaceId;
   final String? sku;
+  final String? barcode;
+  final String? categoryName;
   final String name;
   final String unit;
   final int costPricePaisa;
   final int sellingPricePaisa;
   final int reorderLevel;
+  final String? description;
+  final String? imagePath;
+  final bool isTaxable;
+  final bool isArchived;
   final DateTime createdAt;
   final DateTime updatedAt;
   final int revision;
@@ -9588,11 +10854,17 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     required this.id,
     required this.workspaceId,
     this.sku,
+    this.barcode,
+    this.categoryName,
     required this.name,
     required this.unit,
     required this.costPricePaisa,
     required this.sellingPricePaisa,
     required this.reorderLevel,
+    this.description,
+    this.imagePath,
+    required this.isTaxable,
+    required this.isArchived,
     required this.createdAt,
     required this.updatedAt,
     required this.revision,
@@ -9607,11 +10879,25 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     if (!nullToAbsent || sku != null) {
       map['sku'] = Variable<String>(sku);
     }
+    if (!nullToAbsent || barcode != null) {
+      map['barcode'] = Variable<String>(barcode);
+    }
+    if (!nullToAbsent || categoryName != null) {
+      map['category_name'] = Variable<String>(categoryName);
+    }
     map['name'] = Variable<String>(name);
     map['unit'] = Variable<String>(unit);
     map['cost_price_paisa'] = Variable<int>(costPricePaisa);
     map['selling_price_paisa'] = Variable<int>(sellingPricePaisa);
     map['reorder_level'] = Variable<int>(reorderLevel);
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    if (!nullToAbsent || imagePath != null) {
+      map['image_path'] = Variable<String>(imagePath);
+    }
+    map['is_taxable'] = Variable<bool>(isTaxable);
+    map['is_archived'] = Variable<bool>(isArchived);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     map['revision'] = Variable<int>(revision);
@@ -9627,11 +10913,25 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       id: Value(id),
       workspaceId: Value(workspaceId),
       sku: sku == null && nullToAbsent ? const Value.absent() : Value(sku),
+      barcode: barcode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(barcode),
+      categoryName: categoryName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(categoryName),
       name: Value(name),
       unit: Value(unit),
       costPricePaisa: Value(costPricePaisa),
       sellingPricePaisa: Value(sellingPricePaisa),
       reorderLevel: Value(reorderLevel),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+      imagePath: imagePath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(imagePath),
+      isTaxable: Value(isTaxable),
+      isArchived: Value(isArchived),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       revision: Value(revision),
@@ -9651,11 +10951,17 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       id: serializer.fromJson<String>(json['id']),
       workspaceId: serializer.fromJson<String>(json['workspaceId']),
       sku: serializer.fromJson<String?>(json['sku']),
+      barcode: serializer.fromJson<String?>(json['barcode']),
+      categoryName: serializer.fromJson<String?>(json['categoryName']),
       name: serializer.fromJson<String>(json['name']),
       unit: serializer.fromJson<String>(json['unit']),
       costPricePaisa: serializer.fromJson<int>(json['costPricePaisa']),
       sellingPricePaisa: serializer.fromJson<int>(json['sellingPricePaisa']),
       reorderLevel: serializer.fromJson<int>(json['reorderLevel']),
+      description: serializer.fromJson<String?>(json['description']),
+      imagePath: serializer.fromJson<String?>(json['imagePath']),
+      isTaxable: serializer.fromJson<bool>(json['isTaxable']),
+      isArchived: serializer.fromJson<bool>(json['isArchived']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       revision: serializer.fromJson<int>(json['revision']),
@@ -9670,11 +10976,17 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       'id': serializer.toJson<String>(id),
       'workspaceId': serializer.toJson<String>(workspaceId),
       'sku': serializer.toJson<String?>(sku),
+      'barcode': serializer.toJson<String?>(barcode),
+      'categoryName': serializer.toJson<String?>(categoryName),
       'name': serializer.toJson<String>(name),
       'unit': serializer.toJson<String>(unit),
       'costPricePaisa': serializer.toJson<int>(costPricePaisa),
       'sellingPricePaisa': serializer.toJson<int>(sellingPricePaisa),
       'reorderLevel': serializer.toJson<int>(reorderLevel),
+      'description': serializer.toJson<String?>(description),
+      'imagePath': serializer.toJson<String?>(imagePath),
+      'isTaxable': serializer.toJson<bool>(isTaxable),
+      'isArchived': serializer.toJson<bool>(isArchived),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'revision': serializer.toJson<int>(revision),
@@ -9687,11 +10999,17 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     String? id,
     String? workspaceId,
     Value<String?> sku = const Value.absent(),
+    Value<String?> barcode = const Value.absent(),
+    Value<String?> categoryName = const Value.absent(),
     String? name,
     String? unit,
     int? costPricePaisa,
     int? sellingPricePaisa,
     int? reorderLevel,
+    Value<String?> description = const Value.absent(),
+    Value<String?> imagePath = const Value.absent(),
+    bool? isTaxable,
+    bool? isArchived,
     DateTime? createdAt,
     DateTime? updatedAt,
     int? revision,
@@ -9701,11 +11019,17 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     id: id ?? this.id,
     workspaceId: workspaceId ?? this.workspaceId,
     sku: sku.present ? sku.value : this.sku,
+    barcode: barcode.present ? barcode.value : this.barcode,
+    categoryName: categoryName.present ? categoryName.value : this.categoryName,
     name: name ?? this.name,
     unit: unit ?? this.unit,
     costPricePaisa: costPricePaisa ?? this.costPricePaisa,
     sellingPricePaisa: sellingPricePaisa ?? this.sellingPricePaisa,
     reorderLevel: reorderLevel ?? this.reorderLevel,
+    description: description.present ? description.value : this.description,
+    imagePath: imagePath.present ? imagePath.value : this.imagePath,
+    isTaxable: isTaxable ?? this.isTaxable,
+    isArchived: isArchived ?? this.isArchived,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     revision: revision ?? this.revision,
@@ -9719,6 +11043,10 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           ? data.workspaceId.value
           : this.workspaceId,
       sku: data.sku.present ? data.sku.value : this.sku,
+      barcode: data.barcode.present ? data.barcode.value : this.barcode,
+      categoryName: data.categoryName.present
+          ? data.categoryName.value
+          : this.categoryName,
       name: data.name.present ? data.name.value : this.name,
       unit: data.unit.present ? data.unit.value : this.unit,
       costPricePaisa: data.costPricePaisa.present
@@ -9730,6 +11058,14 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
       reorderLevel: data.reorderLevel.present
           ? data.reorderLevel.value
           : this.reorderLevel,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      imagePath: data.imagePath.present ? data.imagePath.value : this.imagePath,
+      isTaxable: data.isTaxable.present ? data.isTaxable.value : this.isTaxable,
+      isArchived: data.isArchived.present
+          ? data.isArchived.value
+          : this.isArchived,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       revision: data.revision.present ? data.revision.value : this.revision,
@@ -9746,11 +11082,17 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           ..write('id: $id, ')
           ..write('workspaceId: $workspaceId, ')
           ..write('sku: $sku, ')
+          ..write('barcode: $barcode, ')
+          ..write('categoryName: $categoryName, ')
           ..write('name: $name, ')
           ..write('unit: $unit, ')
           ..write('costPricePaisa: $costPricePaisa, ')
           ..write('sellingPricePaisa: $sellingPricePaisa, ')
           ..write('reorderLevel: $reorderLevel, ')
+          ..write('description: $description, ')
+          ..write('imagePath: $imagePath, ')
+          ..write('isTaxable: $isTaxable, ')
+          ..write('isArchived: $isArchived, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('revision: $revision, ')
@@ -9765,11 +11107,17 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
     id,
     workspaceId,
     sku,
+    barcode,
+    categoryName,
     name,
     unit,
     costPricePaisa,
     sellingPricePaisa,
     reorderLevel,
+    description,
+    imagePath,
+    isTaxable,
+    isArchived,
     createdAt,
     updatedAt,
     revision,
@@ -9783,11 +11131,17 @@ class ProductRow extends DataClass implements Insertable<ProductRow> {
           other.id == this.id &&
           other.workspaceId == this.workspaceId &&
           other.sku == this.sku &&
+          other.barcode == this.barcode &&
+          other.categoryName == this.categoryName &&
           other.name == this.name &&
           other.unit == this.unit &&
           other.costPricePaisa == this.costPricePaisa &&
           other.sellingPricePaisa == this.sellingPricePaisa &&
           other.reorderLevel == this.reorderLevel &&
+          other.description == this.description &&
+          other.imagePath == this.imagePath &&
+          other.isTaxable == this.isTaxable &&
+          other.isArchived == this.isArchived &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.revision == this.revision &&
@@ -9799,11 +11153,17 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
   final Value<String> id;
   final Value<String> workspaceId;
   final Value<String?> sku;
+  final Value<String?> barcode;
+  final Value<String?> categoryName;
   final Value<String> name;
   final Value<String> unit;
   final Value<int> costPricePaisa;
   final Value<int> sellingPricePaisa;
   final Value<int> reorderLevel;
+  final Value<String?> description;
+  final Value<String?> imagePath;
+  final Value<bool> isTaxable;
+  final Value<bool> isArchived;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> revision;
@@ -9814,11 +11174,17 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     this.id = const Value.absent(),
     this.workspaceId = const Value.absent(),
     this.sku = const Value.absent(),
+    this.barcode = const Value.absent(),
+    this.categoryName = const Value.absent(),
     this.name = const Value.absent(),
     this.unit = const Value.absent(),
     this.costPricePaisa = const Value.absent(),
     this.sellingPricePaisa = const Value.absent(),
     this.reorderLevel = const Value.absent(),
+    this.description = const Value.absent(),
+    this.imagePath = const Value.absent(),
+    this.isTaxable = const Value.absent(),
+    this.isArchived = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.revision = const Value.absent(),
@@ -9830,11 +11196,17 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     required String id,
     required String workspaceId,
     this.sku = const Value.absent(),
+    this.barcode = const Value.absent(),
+    this.categoryName = const Value.absent(),
     required String name,
     this.unit = const Value.absent(),
     this.costPricePaisa = const Value.absent(),
     this.sellingPricePaisa = const Value.absent(),
     this.reorderLevel = const Value.absent(),
+    this.description = const Value.absent(),
+    this.imagePath = const Value.absent(),
+    this.isTaxable = const Value.absent(),
+    this.isArchived = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
     this.revision = const Value.absent(),
@@ -9850,11 +11222,17 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     Expression<String>? id,
     Expression<String>? workspaceId,
     Expression<String>? sku,
+    Expression<String>? barcode,
+    Expression<String>? categoryName,
     Expression<String>? name,
     Expression<String>? unit,
     Expression<int>? costPricePaisa,
     Expression<int>? sellingPricePaisa,
     Expression<int>? reorderLevel,
+    Expression<String>? description,
+    Expression<String>? imagePath,
+    Expression<bool>? isTaxable,
+    Expression<bool>? isArchived,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? revision,
@@ -9866,11 +11244,17 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
       if (id != null) 'id': id,
       if (workspaceId != null) 'workspace_id': workspaceId,
       if (sku != null) 'sku': sku,
+      if (barcode != null) 'barcode': barcode,
+      if (categoryName != null) 'category_name': categoryName,
       if (name != null) 'name': name,
       if (unit != null) 'unit': unit,
       if (costPricePaisa != null) 'cost_price_paisa': costPricePaisa,
       if (sellingPricePaisa != null) 'selling_price_paisa': sellingPricePaisa,
       if (reorderLevel != null) 'reorder_level': reorderLevel,
+      if (description != null) 'description': description,
+      if (imagePath != null) 'image_path': imagePath,
+      if (isTaxable != null) 'is_taxable': isTaxable,
+      if (isArchived != null) 'is_archived': isArchived,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (revision != null) 'revision': revision,
@@ -9884,11 +11268,17 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     Value<String>? id,
     Value<String>? workspaceId,
     Value<String?>? sku,
+    Value<String?>? barcode,
+    Value<String?>? categoryName,
     Value<String>? name,
     Value<String>? unit,
     Value<int>? costPricePaisa,
     Value<int>? sellingPricePaisa,
     Value<int>? reorderLevel,
+    Value<String?>? description,
+    Value<String?>? imagePath,
+    Value<bool>? isTaxable,
+    Value<bool>? isArchived,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<int>? revision,
@@ -9900,11 +11290,17 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
       id: id ?? this.id,
       workspaceId: workspaceId ?? this.workspaceId,
       sku: sku ?? this.sku,
+      barcode: barcode ?? this.barcode,
+      categoryName: categoryName ?? this.categoryName,
       name: name ?? this.name,
       unit: unit ?? this.unit,
       costPricePaisa: costPricePaisa ?? this.costPricePaisa,
       sellingPricePaisa: sellingPricePaisa ?? this.sellingPricePaisa,
       reorderLevel: reorderLevel ?? this.reorderLevel,
+      description: description ?? this.description,
+      imagePath: imagePath ?? this.imagePath,
+      isTaxable: isTaxable ?? this.isTaxable,
+      isArchived: isArchived ?? this.isArchived,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       revision: revision ?? this.revision,
@@ -9926,6 +11322,12 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     if (sku.present) {
       map['sku'] = Variable<String>(sku.value);
     }
+    if (barcode.present) {
+      map['barcode'] = Variable<String>(barcode.value);
+    }
+    if (categoryName.present) {
+      map['category_name'] = Variable<String>(categoryName.value);
+    }
     if (name.present) {
       map['name'] = Variable<String>(name.value);
     }
@@ -9940,6 +11342,18 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
     }
     if (reorderLevel.present) {
       map['reorder_level'] = Variable<int>(reorderLevel.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (imagePath.present) {
+      map['image_path'] = Variable<String>(imagePath.value);
+    }
+    if (isTaxable.present) {
+      map['is_taxable'] = Variable<bool>(isTaxable.value);
+    }
+    if (isArchived.present) {
+      map['is_archived'] = Variable<bool>(isArchived.value);
     }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
@@ -9968,11 +11382,17 @@ class ProductsCompanion extends UpdateCompanion<ProductRow> {
           ..write('id: $id, ')
           ..write('workspaceId: $workspaceId, ')
           ..write('sku: $sku, ')
+          ..write('barcode: $barcode, ')
+          ..write('categoryName: $categoryName, ')
           ..write('name: $name, ')
           ..write('unit: $unit, ')
           ..write('costPricePaisa: $costPricePaisa, ')
           ..write('sellingPricePaisa: $sellingPricePaisa, ')
           ..write('reorderLevel: $reorderLevel, ')
+          ..write('description: $description, ')
+          ..write('imagePath: $imagePath, ')
+          ..write('isTaxable: $isTaxable, ')
+          ..write('isArchived: $isArchived, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('revision: $revision, ')
@@ -10039,6 +11459,17 @@ class $InventoryTable extends Inventory
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _weightedAvgCostPaisaMeta =
+      const VerificationMeta('weightedAvgCostPaisa');
+  @override
+  late final GeneratedColumn<int> weightedAvgCostPaisa = GeneratedColumn<int>(
+    'weighted_avg_cost_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -10102,6 +11533,7 @@ class $InventoryTable extends Inventory
     workspaceId,
     productId,
     quantityOnHand,
+    weightedAvgCostPaisa,
     createdAt,
     updatedAt,
     revision,
@@ -10150,6 +11582,15 @@ class $InventoryTable extends Inventory
         quantityOnHand.isAcceptableOrUnknown(
           data['quantity_on_hand']!,
           _quantityOnHandMeta,
+        ),
+      );
+    }
+    if (data.containsKey('weighted_avg_cost_paisa')) {
+      context.handle(
+        _weightedAvgCostPaisaMeta,
+        weightedAvgCostPaisa.isAcceptableOrUnknown(
+          data['weighted_avg_cost_paisa']!,
+          _weightedAvgCostPaisaMeta,
         ),
       );
     }
@@ -10216,6 +11657,10 @@ class $InventoryTable extends Inventory
         DriftSqlType.int,
         data['${effectivePrefix}quantity_on_hand'],
       )!,
+      weightedAvgCostPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weighted_avg_cost_paisa'],
+      )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -10250,6 +11695,7 @@ class InventoryRow extends DataClass implements Insertable<InventoryRow> {
   final String workspaceId;
   final String productId;
   final int quantityOnHand;
+  final int weightedAvgCostPaisa;
   final DateTime createdAt;
   final DateTime updatedAt;
   final int revision;
@@ -10260,6 +11706,7 @@ class InventoryRow extends DataClass implements Insertable<InventoryRow> {
     required this.workspaceId,
     required this.productId,
     required this.quantityOnHand,
+    required this.weightedAvgCostPaisa,
     required this.createdAt,
     required this.updatedAt,
     required this.revision,
@@ -10273,6 +11720,7 @@ class InventoryRow extends DataClass implements Insertable<InventoryRow> {
     map['workspace_id'] = Variable<String>(workspaceId);
     map['product_id'] = Variable<String>(productId);
     map['quantity_on_hand'] = Variable<int>(quantityOnHand);
+    map['weighted_avg_cost_paisa'] = Variable<int>(weightedAvgCostPaisa);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     map['revision'] = Variable<int>(revision);
@@ -10289,6 +11737,7 @@ class InventoryRow extends DataClass implements Insertable<InventoryRow> {
       workspaceId: Value(workspaceId),
       productId: Value(productId),
       quantityOnHand: Value(quantityOnHand),
+      weightedAvgCostPaisa: Value(weightedAvgCostPaisa),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       revision: Value(revision),
@@ -10309,6 +11758,9 @@ class InventoryRow extends DataClass implements Insertable<InventoryRow> {
       workspaceId: serializer.fromJson<String>(json['workspaceId']),
       productId: serializer.fromJson<String>(json['productId']),
       quantityOnHand: serializer.fromJson<int>(json['quantityOnHand']),
+      weightedAvgCostPaisa: serializer.fromJson<int>(
+        json['weightedAvgCostPaisa'],
+      ),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       revision: serializer.fromJson<int>(json['revision']),
@@ -10324,6 +11776,7 @@ class InventoryRow extends DataClass implements Insertable<InventoryRow> {
       'workspaceId': serializer.toJson<String>(workspaceId),
       'productId': serializer.toJson<String>(productId),
       'quantityOnHand': serializer.toJson<int>(quantityOnHand),
+      'weightedAvgCostPaisa': serializer.toJson<int>(weightedAvgCostPaisa),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'revision': serializer.toJson<int>(revision),
@@ -10337,6 +11790,7 @@ class InventoryRow extends DataClass implements Insertable<InventoryRow> {
     String? workspaceId,
     String? productId,
     int? quantityOnHand,
+    int? weightedAvgCostPaisa,
     DateTime? createdAt,
     DateTime? updatedAt,
     int? revision,
@@ -10347,6 +11801,7 @@ class InventoryRow extends DataClass implements Insertable<InventoryRow> {
     workspaceId: workspaceId ?? this.workspaceId,
     productId: productId ?? this.productId,
     quantityOnHand: quantityOnHand ?? this.quantityOnHand,
+    weightedAvgCostPaisa: weightedAvgCostPaisa ?? this.weightedAvgCostPaisa,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     revision: revision ?? this.revision,
@@ -10363,6 +11818,9 @@ class InventoryRow extends DataClass implements Insertable<InventoryRow> {
       quantityOnHand: data.quantityOnHand.present
           ? data.quantityOnHand.value
           : this.quantityOnHand,
+      weightedAvgCostPaisa: data.weightedAvgCostPaisa.present
+          ? data.weightedAvgCostPaisa.value
+          : this.weightedAvgCostPaisa,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       revision: data.revision.present ? data.revision.value : this.revision,
@@ -10380,6 +11838,7 @@ class InventoryRow extends DataClass implements Insertable<InventoryRow> {
           ..write('workspaceId: $workspaceId, ')
           ..write('productId: $productId, ')
           ..write('quantityOnHand: $quantityOnHand, ')
+          ..write('weightedAvgCostPaisa: $weightedAvgCostPaisa, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('revision: $revision, ')
@@ -10395,6 +11854,7 @@ class InventoryRow extends DataClass implements Insertable<InventoryRow> {
     workspaceId,
     productId,
     quantityOnHand,
+    weightedAvgCostPaisa,
     createdAt,
     updatedAt,
     revision,
@@ -10409,6 +11869,7 @@ class InventoryRow extends DataClass implements Insertable<InventoryRow> {
           other.workspaceId == this.workspaceId &&
           other.productId == this.productId &&
           other.quantityOnHand == this.quantityOnHand &&
+          other.weightedAvgCostPaisa == this.weightedAvgCostPaisa &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.revision == this.revision &&
@@ -10421,6 +11882,7 @@ class InventoryCompanion extends UpdateCompanion<InventoryRow> {
   final Value<String> workspaceId;
   final Value<String> productId;
   final Value<int> quantityOnHand;
+  final Value<int> weightedAvgCostPaisa;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> revision;
@@ -10432,6 +11894,7 @@ class InventoryCompanion extends UpdateCompanion<InventoryRow> {
     this.workspaceId = const Value.absent(),
     this.productId = const Value.absent(),
     this.quantityOnHand = const Value.absent(),
+    this.weightedAvgCostPaisa = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.revision = const Value.absent(),
@@ -10444,6 +11907,7 @@ class InventoryCompanion extends UpdateCompanion<InventoryRow> {
     required String workspaceId,
     required String productId,
     this.quantityOnHand = const Value.absent(),
+    this.weightedAvgCostPaisa = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
     this.revision = const Value.absent(),
@@ -10460,6 +11924,7 @@ class InventoryCompanion extends UpdateCompanion<InventoryRow> {
     Expression<String>? workspaceId,
     Expression<String>? productId,
     Expression<int>? quantityOnHand,
+    Expression<int>? weightedAvgCostPaisa,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? revision,
@@ -10472,6 +11937,8 @@ class InventoryCompanion extends UpdateCompanion<InventoryRow> {
       if (workspaceId != null) 'workspace_id': workspaceId,
       if (productId != null) 'product_id': productId,
       if (quantityOnHand != null) 'quantity_on_hand': quantityOnHand,
+      if (weightedAvgCostPaisa != null)
+        'weighted_avg_cost_paisa': weightedAvgCostPaisa,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (revision != null) 'revision': revision,
@@ -10486,6 +11953,7 @@ class InventoryCompanion extends UpdateCompanion<InventoryRow> {
     Value<String>? workspaceId,
     Value<String>? productId,
     Value<int>? quantityOnHand,
+    Value<int>? weightedAvgCostPaisa,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<int>? revision,
@@ -10498,6 +11966,7 @@ class InventoryCompanion extends UpdateCompanion<InventoryRow> {
       workspaceId: workspaceId ?? this.workspaceId,
       productId: productId ?? this.productId,
       quantityOnHand: quantityOnHand ?? this.quantityOnHand,
+      weightedAvgCostPaisa: weightedAvgCostPaisa ?? this.weightedAvgCostPaisa,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       revision: revision ?? this.revision,
@@ -10521,6 +11990,11 @@ class InventoryCompanion extends UpdateCompanion<InventoryRow> {
     }
     if (quantityOnHand.present) {
       map['quantity_on_hand'] = Variable<int>(quantityOnHand.value);
+    }
+    if (weightedAvgCostPaisa.present) {
+      map['weighted_avg_cost_paisa'] = Variable<int>(
+        weightedAvgCostPaisa.value,
+      );
     }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
@@ -10550,6 +12024,7 @@ class InventoryCompanion extends UpdateCompanion<InventoryRow> {
           ..write('workspaceId: $workspaceId, ')
           ..write('productId: $productId, ')
           ..write('quantityOnHand: $quantityOnHand, ')
+          ..write('weightedAvgCostPaisa: $weightedAvgCostPaisa, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('revision: $revision, ')
@@ -10626,6 +12101,18 @@ class $StockMovementsTable extends StockMovements
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _unitCostPaisaMeta = const VerificationMeta(
+    'unitCostPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> unitCostPaisa = GeneratedColumn<int>(
+    'unit_cost_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   static const VerificationMeta _referenceTypeMeta = const VerificationMeta(
     'referenceType',
   );
@@ -10643,6 +12130,15 @@ class $StockMovementsTable extends StockMovements
   @override
   late final GeneratedColumn<String> referenceId = GeneratedColumn<String>(
     'reference_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
     aliasedName,
     true,
     type: DriftSqlType.string,
@@ -10723,8 +12219,10 @@ class $StockMovementsTable extends StockMovements
     productId,
     movementType,
     quantityDelta,
+    unitCostPaisa,
     referenceType,
     referenceId,
+    notes,
     occurredAt,
     createdAt,
     updatedAt,
@@ -10790,6 +12288,15 @@ class $StockMovementsTable extends StockMovements
     } else if (isInserting) {
       context.missing(_quantityDeltaMeta);
     }
+    if (data.containsKey('unit_cost_paisa')) {
+      context.handle(
+        _unitCostPaisaMeta,
+        unitCostPaisa.isAcceptableOrUnknown(
+          data['unit_cost_paisa']!,
+          _unitCostPaisaMeta,
+        ),
+      );
+    }
     if (data.containsKey('reference_type')) {
       context.handle(
         _referenceTypeMeta,
@@ -10806,6 +12313,12 @@ class $StockMovementsTable extends StockMovements
           data['reference_id']!,
           _referenceIdMeta,
         ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
       );
     }
     if (data.containsKey('occurred_at')) {
@@ -10879,6 +12392,10 @@ class $StockMovementsTable extends StockMovements
         DriftSqlType.int,
         data['${effectivePrefix}quantity_delta'],
       )!,
+      unitCostPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unit_cost_paisa'],
+      )!,
       referenceType: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}reference_type'],
@@ -10886,6 +12403,10 @@ class $StockMovementsTable extends StockMovements
       referenceId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}reference_id'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
       ),
       occurredAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
@@ -10927,8 +12448,10 @@ class StockMovementRow extends DataClass
   final String productId;
   final String movementType;
   final int quantityDelta;
+  final int unitCostPaisa;
   final String? referenceType;
   final String? referenceId;
+  final String? notes;
   final DateTime occurredAt;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -10941,8 +12464,10 @@ class StockMovementRow extends DataClass
     required this.productId,
     required this.movementType,
     required this.quantityDelta,
+    required this.unitCostPaisa,
     this.referenceType,
     this.referenceId,
+    this.notes,
     required this.occurredAt,
     required this.createdAt,
     required this.updatedAt,
@@ -10958,11 +12483,15 @@ class StockMovementRow extends DataClass
     map['product_id'] = Variable<String>(productId);
     map['movement_type'] = Variable<String>(movementType);
     map['quantity_delta'] = Variable<int>(quantityDelta);
+    map['unit_cost_paisa'] = Variable<int>(unitCostPaisa);
     if (!nullToAbsent || referenceType != null) {
       map['reference_type'] = Variable<String>(referenceType);
     }
     if (!nullToAbsent || referenceId != null) {
       map['reference_id'] = Variable<String>(referenceId);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
     }
     map['occurred_at'] = Variable<DateTime>(occurredAt);
     map['created_at'] = Variable<DateTime>(createdAt);
@@ -10982,12 +12511,16 @@ class StockMovementRow extends DataClass
       productId: Value(productId),
       movementType: Value(movementType),
       quantityDelta: Value(quantityDelta),
+      unitCostPaisa: Value(unitCostPaisa),
       referenceType: referenceType == null && nullToAbsent
           ? const Value.absent()
           : Value(referenceType),
       referenceId: referenceId == null && nullToAbsent
           ? const Value.absent()
           : Value(referenceId),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
       occurredAt: Value(occurredAt),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
@@ -11010,8 +12543,10 @@ class StockMovementRow extends DataClass
       productId: serializer.fromJson<String>(json['productId']),
       movementType: serializer.fromJson<String>(json['movementType']),
       quantityDelta: serializer.fromJson<int>(json['quantityDelta']),
+      unitCostPaisa: serializer.fromJson<int>(json['unitCostPaisa']),
       referenceType: serializer.fromJson<String?>(json['referenceType']),
       referenceId: serializer.fromJson<String?>(json['referenceId']),
+      notes: serializer.fromJson<String?>(json['notes']),
       occurredAt: serializer.fromJson<DateTime>(json['occurredAt']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
@@ -11029,8 +12564,10 @@ class StockMovementRow extends DataClass
       'productId': serializer.toJson<String>(productId),
       'movementType': serializer.toJson<String>(movementType),
       'quantityDelta': serializer.toJson<int>(quantityDelta),
+      'unitCostPaisa': serializer.toJson<int>(unitCostPaisa),
       'referenceType': serializer.toJson<String?>(referenceType),
       'referenceId': serializer.toJson<String?>(referenceId),
+      'notes': serializer.toJson<String?>(notes),
       'occurredAt': serializer.toJson<DateTime>(occurredAt),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
@@ -11046,8 +12583,10 @@ class StockMovementRow extends DataClass
     String? productId,
     String? movementType,
     int? quantityDelta,
+    int? unitCostPaisa,
     Value<String?> referenceType = const Value.absent(),
     Value<String?> referenceId = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
     DateTime? occurredAt,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -11060,10 +12599,12 @@ class StockMovementRow extends DataClass
     productId: productId ?? this.productId,
     movementType: movementType ?? this.movementType,
     quantityDelta: quantityDelta ?? this.quantityDelta,
+    unitCostPaisa: unitCostPaisa ?? this.unitCostPaisa,
     referenceType: referenceType.present
         ? referenceType.value
         : this.referenceType,
     referenceId: referenceId.present ? referenceId.value : this.referenceId,
+    notes: notes.present ? notes.value : this.notes,
     occurredAt: occurredAt ?? this.occurredAt,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -11084,12 +12625,16 @@ class StockMovementRow extends DataClass
       quantityDelta: data.quantityDelta.present
           ? data.quantityDelta.value
           : this.quantityDelta,
+      unitCostPaisa: data.unitCostPaisa.present
+          ? data.unitCostPaisa.value
+          : this.unitCostPaisa,
       referenceType: data.referenceType.present
           ? data.referenceType.value
           : this.referenceType,
       referenceId: data.referenceId.present
           ? data.referenceId.value
           : this.referenceId,
+      notes: data.notes.present ? data.notes.value : this.notes,
       occurredAt: data.occurredAt.present
           ? data.occurredAt.value
           : this.occurredAt,
@@ -11111,8 +12656,10 @@ class StockMovementRow extends DataClass
           ..write('productId: $productId, ')
           ..write('movementType: $movementType, ')
           ..write('quantityDelta: $quantityDelta, ')
+          ..write('unitCostPaisa: $unitCostPaisa, ')
           ..write('referenceType: $referenceType, ')
           ..write('referenceId: $referenceId, ')
+          ..write('notes: $notes, ')
           ..write('occurredAt: $occurredAt, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -11130,8 +12677,10 @@ class StockMovementRow extends DataClass
     productId,
     movementType,
     quantityDelta,
+    unitCostPaisa,
     referenceType,
     referenceId,
+    notes,
     occurredAt,
     createdAt,
     updatedAt,
@@ -11148,8 +12697,10 @@ class StockMovementRow extends DataClass
           other.productId == this.productId &&
           other.movementType == this.movementType &&
           other.quantityDelta == this.quantityDelta &&
+          other.unitCostPaisa == this.unitCostPaisa &&
           other.referenceType == this.referenceType &&
           other.referenceId == this.referenceId &&
+          other.notes == this.notes &&
           other.occurredAt == this.occurredAt &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
@@ -11164,8 +12715,10 @@ class StockMovementsCompanion extends UpdateCompanion<StockMovementRow> {
   final Value<String> productId;
   final Value<String> movementType;
   final Value<int> quantityDelta;
+  final Value<int> unitCostPaisa;
   final Value<String?> referenceType;
   final Value<String?> referenceId;
+  final Value<String?> notes;
   final Value<DateTime> occurredAt;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
@@ -11179,8 +12732,10 @@ class StockMovementsCompanion extends UpdateCompanion<StockMovementRow> {
     this.productId = const Value.absent(),
     this.movementType = const Value.absent(),
     this.quantityDelta = const Value.absent(),
+    this.unitCostPaisa = const Value.absent(),
     this.referenceType = const Value.absent(),
     this.referenceId = const Value.absent(),
+    this.notes = const Value.absent(),
     this.occurredAt = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -11195,8 +12750,10 @@ class StockMovementsCompanion extends UpdateCompanion<StockMovementRow> {
     required String productId,
     required String movementType,
     required int quantityDelta,
+    this.unitCostPaisa = const Value.absent(),
     this.referenceType = const Value.absent(),
     this.referenceId = const Value.absent(),
+    this.notes = const Value.absent(),
     required DateTime occurredAt,
     required DateTime createdAt,
     required DateTime updatedAt,
@@ -11218,8 +12775,10 @@ class StockMovementsCompanion extends UpdateCompanion<StockMovementRow> {
     Expression<String>? productId,
     Expression<String>? movementType,
     Expression<int>? quantityDelta,
+    Expression<int>? unitCostPaisa,
     Expression<String>? referenceType,
     Expression<String>? referenceId,
+    Expression<String>? notes,
     Expression<DateTime>? occurredAt,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
@@ -11234,8 +12793,10 @@ class StockMovementsCompanion extends UpdateCompanion<StockMovementRow> {
       if (productId != null) 'product_id': productId,
       if (movementType != null) 'movement_type': movementType,
       if (quantityDelta != null) 'quantity_delta': quantityDelta,
+      if (unitCostPaisa != null) 'unit_cost_paisa': unitCostPaisa,
       if (referenceType != null) 'reference_type': referenceType,
       if (referenceId != null) 'reference_id': referenceId,
+      if (notes != null) 'notes': notes,
       if (occurredAt != null) 'occurred_at': occurredAt,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -11252,8 +12813,10 @@ class StockMovementsCompanion extends UpdateCompanion<StockMovementRow> {
     Value<String>? productId,
     Value<String>? movementType,
     Value<int>? quantityDelta,
+    Value<int>? unitCostPaisa,
     Value<String?>? referenceType,
     Value<String?>? referenceId,
+    Value<String?>? notes,
     Value<DateTime>? occurredAt,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
@@ -11268,8 +12831,10 @@ class StockMovementsCompanion extends UpdateCompanion<StockMovementRow> {
       productId: productId ?? this.productId,
       movementType: movementType ?? this.movementType,
       quantityDelta: quantityDelta ?? this.quantityDelta,
+      unitCostPaisa: unitCostPaisa ?? this.unitCostPaisa,
       referenceType: referenceType ?? this.referenceType,
       referenceId: referenceId ?? this.referenceId,
+      notes: notes ?? this.notes,
       occurredAt: occurredAt ?? this.occurredAt,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -11298,11 +12863,17 @@ class StockMovementsCompanion extends UpdateCompanion<StockMovementRow> {
     if (quantityDelta.present) {
       map['quantity_delta'] = Variable<int>(quantityDelta.value);
     }
+    if (unitCostPaisa.present) {
+      map['unit_cost_paisa'] = Variable<int>(unitCostPaisa.value);
+    }
     if (referenceType.present) {
       map['reference_type'] = Variable<String>(referenceType.value);
     }
     if (referenceId.present) {
       map['reference_id'] = Variable<String>(referenceId.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
     }
     if (occurredAt.present) {
       map['occurred_at'] = Variable<DateTime>(occurredAt.value);
@@ -11336,8 +12907,10 @@ class StockMovementsCompanion extends UpdateCompanion<StockMovementRow> {
           ..write('productId: $productId, ')
           ..write('movementType: $movementType, ')
           ..write('quantityDelta: $quantityDelta, ')
+          ..write('unitCostPaisa: $unitCostPaisa, ')
           ..write('referenceType: $referenceType, ')
           ..write('referenceId: $referenceId, ')
+          ..write('notes: $notes, ')
           ..write('occurredAt: $occurredAt, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -11429,6 +13002,68 @@ class $InvoicesTable extends Invoices
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _subtotalPaisaMeta = const VerificationMeta(
+    'subtotalPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> subtotalPaisa = GeneratedColumn<int>(
+    'subtotal_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _discountPaisaMeta = const VerificationMeta(
+    'discountPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> discountPaisa = GeneratedColumn<int>(
+    'discount_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _taxAmountPaisaMeta = const VerificationMeta(
+    'taxAmountPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> taxAmountPaisa = GeneratedColumn<int>(
+    'tax_amount_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _taxRateBasisPointsMeta =
+      const VerificationMeta('taxRateBasisPoints');
+  @override
+  late final GeneratedColumn<int> taxRateBasisPoints = GeneratedColumn<int>(
+    'tax_rate_basis_points',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _isTaxInclusiveMeta = const VerificationMeta(
+    'isTaxInclusive',
+  );
+  @override
+  late final GeneratedColumn<bool> isTaxInclusive = GeneratedColumn<bool>(
+    'is_tax_inclusive',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_tax_inclusive" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _totalAmountPaisaMeta = const VerificationMeta(
     'totalAmountPaisa',
   );
@@ -11472,6 +13107,37 @@ class $InvoicesTable extends Invoices
     type: DriftSqlType.string,
     requiredDuringInsert: false,
     defaultValue: const Constant('posted'),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _paymentTermsMeta = const VerificationMeta(
+    'paymentTerms',
+  );
+  @override
+  late final GeneratedColumn<String> paymentTerms = GeneratedColumn<String>(
+    'payment_terms',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _parentInvoiceIdMeta = const VerificationMeta(
+    'parentInvoiceId',
+  );
+  @override
+  late final GeneratedColumn<String> parentInvoiceId = GeneratedColumn<String>(
+    'parent_invoice_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _issuedAtMeta = const VerificationMeta(
     'issuedAt',
@@ -11569,10 +13235,18 @@ class $InvoicesTable extends Invoices
     supplierId,
     invoiceNumber,
     invoiceType,
+    subtotalPaisa,
+    discountPaisa,
+    taxAmountPaisa,
+    taxRateBasisPoints,
+    isTaxInclusive,
     totalAmountPaisa,
     paidAmountPaisa,
     outstandingAmountPaisa,
     status,
+    notes,
+    paymentTerms,
+    parentInvoiceId,
     issuedAt,
     dueAt,
     idempotencyKey,
@@ -11644,6 +13318,51 @@ class $InvoicesTable extends Invoices
     } else if (isInserting) {
       context.missing(_invoiceTypeMeta);
     }
+    if (data.containsKey('subtotal_paisa')) {
+      context.handle(
+        _subtotalPaisaMeta,
+        subtotalPaisa.isAcceptableOrUnknown(
+          data['subtotal_paisa']!,
+          _subtotalPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('discount_paisa')) {
+      context.handle(
+        _discountPaisaMeta,
+        discountPaisa.isAcceptableOrUnknown(
+          data['discount_paisa']!,
+          _discountPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('tax_amount_paisa')) {
+      context.handle(
+        _taxAmountPaisaMeta,
+        taxAmountPaisa.isAcceptableOrUnknown(
+          data['tax_amount_paisa']!,
+          _taxAmountPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('tax_rate_basis_points')) {
+      context.handle(
+        _taxRateBasisPointsMeta,
+        taxRateBasisPoints.isAcceptableOrUnknown(
+          data['tax_rate_basis_points']!,
+          _taxRateBasisPointsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_tax_inclusive')) {
+      context.handle(
+        _isTaxInclusiveMeta,
+        isTaxInclusive.isAcceptableOrUnknown(
+          data['is_tax_inclusive']!,
+          _isTaxInclusiveMeta,
+        ),
+      );
+    }
     if (data.containsKey('total_amount_paisa')) {
       context.handle(
         _totalAmountPaisaMeta,
@@ -11677,6 +13396,30 @@ class $InvoicesTable extends Invoices
       context.handle(
         _statusMeta,
         status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('payment_terms')) {
+      context.handle(
+        _paymentTermsMeta,
+        paymentTerms.isAcceptableOrUnknown(
+          data['payment_terms']!,
+          _paymentTermsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('parent_invoice_id')) {
+      context.handle(
+        _parentInvoiceIdMeta,
+        parentInvoiceId.isAcceptableOrUnknown(
+          data['parent_invoice_id']!,
+          _parentInvoiceIdMeta,
+        ),
       );
     }
     if (data.containsKey('issued_at')) {
@@ -11776,6 +13519,26 @@ class $InvoicesTable extends Invoices
         DriftSqlType.string,
         data['${effectivePrefix}invoice_type'],
       )!,
+      subtotalPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}subtotal_paisa'],
+      )!,
+      discountPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}discount_paisa'],
+      )!,
+      taxAmountPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tax_amount_paisa'],
+      )!,
+      taxRateBasisPoints: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tax_rate_basis_points'],
+      )!,
+      isTaxInclusive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_tax_inclusive'],
+      )!,
       totalAmountPaisa: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}total_amount_paisa'],
@@ -11792,6 +13555,18 @@ class $InvoicesTable extends Invoices
         DriftSqlType.string,
         data['${effectivePrefix}status'],
       )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      paymentTerms: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_terms'],
+      ),
+      parentInvoiceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}parent_invoice_id'],
+      ),
       issuedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}issued_at'],
@@ -11840,10 +13615,18 @@ class InvoiceRow extends DataClass implements Insertable<InvoiceRow> {
   final String? supplierId;
   final String invoiceNumber;
   final String invoiceType;
+  final int subtotalPaisa;
+  final int discountPaisa;
+  final int taxAmountPaisa;
+  final int taxRateBasisPoints;
+  final bool isTaxInclusive;
   final int totalAmountPaisa;
   final int paidAmountPaisa;
   final int outstandingAmountPaisa;
   final String status;
+  final String? notes;
+  final String? paymentTerms;
+  final String? parentInvoiceId;
   final DateTime issuedAt;
   final DateTime? dueAt;
   final String idempotencyKey;
@@ -11859,10 +13642,18 @@ class InvoiceRow extends DataClass implements Insertable<InvoiceRow> {
     this.supplierId,
     required this.invoiceNumber,
     required this.invoiceType,
+    required this.subtotalPaisa,
+    required this.discountPaisa,
+    required this.taxAmountPaisa,
+    required this.taxRateBasisPoints,
+    required this.isTaxInclusive,
     required this.totalAmountPaisa,
     required this.paidAmountPaisa,
     required this.outstandingAmountPaisa,
     required this.status,
+    this.notes,
+    this.paymentTerms,
+    this.parentInvoiceId,
     required this.issuedAt,
     this.dueAt,
     required this.idempotencyKey,
@@ -11885,10 +13676,24 @@ class InvoiceRow extends DataClass implements Insertable<InvoiceRow> {
     }
     map['invoice_number'] = Variable<String>(invoiceNumber);
     map['invoice_type'] = Variable<String>(invoiceType);
+    map['subtotal_paisa'] = Variable<int>(subtotalPaisa);
+    map['discount_paisa'] = Variable<int>(discountPaisa);
+    map['tax_amount_paisa'] = Variable<int>(taxAmountPaisa);
+    map['tax_rate_basis_points'] = Variable<int>(taxRateBasisPoints);
+    map['is_tax_inclusive'] = Variable<bool>(isTaxInclusive);
     map['total_amount_paisa'] = Variable<int>(totalAmountPaisa);
     map['paid_amount_paisa'] = Variable<int>(paidAmountPaisa);
     map['outstanding_amount_paisa'] = Variable<int>(outstandingAmountPaisa);
     map['status'] = Variable<String>(status);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    if (!nullToAbsent || paymentTerms != null) {
+      map['payment_terms'] = Variable<String>(paymentTerms);
+    }
+    if (!nullToAbsent || parentInvoiceId != null) {
+      map['parent_invoice_id'] = Variable<String>(parentInvoiceId);
+    }
     map['issued_at'] = Variable<DateTime>(issuedAt);
     if (!nullToAbsent || dueAt != null) {
       map['due_at'] = Variable<DateTime>(dueAt);
@@ -11916,10 +13721,24 @@ class InvoiceRow extends DataClass implements Insertable<InvoiceRow> {
           : Value(supplierId),
       invoiceNumber: Value(invoiceNumber),
       invoiceType: Value(invoiceType),
+      subtotalPaisa: Value(subtotalPaisa),
+      discountPaisa: Value(discountPaisa),
+      taxAmountPaisa: Value(taxAmountPaisa),
+      taxRateBasisPoints: Value(taxRateBasisPoints),
+      isTaxInclusive: Value(isTaxInclusive),
       totalAmountPaisa: Value(totalAmountPaisa),
       paidAmountPaisa: Value(paidAmountPaisa),
       outstandingAmountPaisa: Value(outstandingAmountPaisa),
       status: Value(status),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      paymentTerms: paymentTerms == null && nullToAbsent
+          ? const Value.absent()
+          : Value(paymentTerms),
+      parentInvoiceId: parentInvoiceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(parentInvoiceId),
       issuedAt: Value(issuedAt),
       dueAt: dueAt == null && nullToAbsent
           ? const Value.absent()
@@ -11947,12 +13766,20 @@ class InvoiceRow extends DataClass implements Insertable<InvoiceRow> {
       supplierId: serializer.fromJson<String?>(json['supplierId']),
       invoiceNumber: serializer.fromJson<String>(json['invoiceNumber']),
       invoiceType: serializer.fromJson<String>(json['invoiceType']),
+      subtotalPaisa: serializer.fromJson<int>(json['subtotalPaisa']),
+      discountPaisa: serializer.fromJson<int>(json['discountPaisa']),
+      taxAmountPaisa: serializer.fromJson<int>(json['taxAmountPaisa']),
+      taxRateBasisPoints: serializer.fromJson<int>(json['taxRateBasisPoints']),
+      isTaxInclusive: serializer.fromJson<bool>(json['isTaxInclusive']),
       totalAmountPaisa: serializer.fromJson<int>(json['totalAmountPaisa']),
       paidAmountPaisa: serializer.fromJson<int>(json['paidAmountPaisa']),
       outstandingAmountPaisa: serializer.fromJson<int>(
         json['outstandingAmountPaisa'],
       ),
       status: serializer.fromJson<String>(json['status']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      paymentTerms: serializer.fromJson<String?>(json['paymentTerms']),
+      parentInvoiceId: serializer.fromJson<String?>(json['parentInvoiceId']),
       issuedAt: serializer.fromJson<DateTime>(json['issuedAt']),
       dueAt: serializer.fromJson<DateTime?>(json['dueAt']),
       idempotencyKey: serializer.fromJson<String>(json['idempotencyKey']),
@@ -11973,10 +13800,18 @@ class InvoiceRow extends DataClass implements Insertable<InvoiceRow> {
       'supplierId': serializer.toJson<String?>(supplierId),
       'invoiceNumber': serializer.toJson<String>(invoiceNumber),
       'invoiceType': serializer.toJson<String>(invoiceType),
+      'subtotalPaisa': serializer.toJson<int>(subtotalPaisa),
+      'discountPaisa': serializer.toJson<int>(discountPaisa),
+      'taxAmountPaisa': serializer.toJson<int>(taxAmountPaisa),
+      'taxRateBasisPoints': serializer.toJson<int>(taxRateBasisPoints),
+      'isTaxInclusive': serializer.toJson<bool>(isTaxInclusive),
       'totalAmountPaisa': serializer.toJson<int>(totalAmountPaisa),
       'paidAmountPaisa': serializer.toJson<int>(paidAmountPaisa),
       'outstandingAmountPaisa': serializer.toJson<int>(outstandingAmountPaisa),
       'status': serializer.toJson<String>(status),
+      'notes': serializer.toJson<String?>(notes),
+      'paymentTerms': serializer.toJson<String?>(paymentTerms),
+      'parentInvoiceId': serializer.toJson<String?>(parentInvoiceId),
       'issuedAt': serializer.toJson<DateTime>(issuedAt),
       'dueAt': serializer.toJson<DateTime?>(dueAt),
       'idempotencyKey': serializer.toJson<String>(idempotencyKey),
@@ -11995,10 +13830,18 @@ class InvoiceRow extends DataClass implements Insertable<InvoiceRow> {
     Value<String?> supplierId = const Value.absent(),
     String? invoiceNumber,
     String? invoiceType,
+    int? subtotalPaisa,
+    int? discountPaisa,
+    int? taxAmountPaisa,
+    int? taxRateBasisPoints,
+    bool? isTaxInclusive,
     int? totalAmountPaisa,
     int? paidAmountPaisa,
     int? outstandingAmountPaisa,
     String? status,
+    Value<String?> notes = const Value.absent(),
+    Value<String?> paymentTerms = const Value.absent(),
+    Value<String?> parentInvoiceId = const Value.absent(),
     DateTime? issuedAt,
     Value<DateTime?> dueAt = const Value.absent(),
     String? idempotencyKey,
@@ -12014,11 +13857,21 @@ class InvoiceRow extends DataClass implements Insertable<InvoiceRow> {
     supplierId: supplierId.present ? supplierId.value : this.supplierId,
     invoiceNumber: invoiceNumber ?? this.invoiceNumber,
     invoiceType: invoiceType ?? this.invoiceType,
+    subtotalPaisa: subtotalPaisa ?? this.subtotalPaisa,
+    discountPaisa: discountPaisa ?? this.discountPaisa,
+    taxAmountPaisa: taxAmountPaisa ?? this.taxAmountPaisa,
+    taxRateBasisPoints: taxRateBasisPoints ?? this.taxRateBasisPoints,
+    isTaxInclusive: isTaxInclusive ?? this.isTaxInclusive,
     totalAmountPaisa: totalAmountPaisa ?? this.totalAmountPaisa,
     paidAmountPaisa: paidAmountPaisa ?? this.paidAmountPaisa,
     outstandingAmountPaisa:
         outstandingAmountPaisa ?? this.outstandingAmountPaisa,
     status: status ?? this.status,
+    notes: notes.present ? notes.value : this.notes,
+    paymentTerms: paymentTerms.present ? paymentTerms.value : this.paymentTerms,
+    parentInvoiceId: parentInvoiceId.present
+        ? parentInvoiceId.value
+        : this.parentInvoiceId,
     issuedAt: issuedAt ?? this.issuedAt,
     dueAt: dueAt.present ? dueAt.value : this.dueAt,
     idempotencyKey: idempotencyKey ?? this.idempotencyKey,
@@ -12046,6 +13899,21 @@ class InvoiceRow extends DataClass implements Insertable<InvoiceRow> {
       invoiceType: data.invoiceType.present
           ? data.invoiceType.value
           : this.invoiceType,
+      subtotalPaisa: data.subtotalPaisa.present
+          ? data.subtotalPaisa.value
+          : this.subtotalPaisa,
+      discountPaisa: data.discountPaisa.present
+          ? data.discountPaisa.value
+          : this.discountPaisa,
+      taxAmountPaisa: data.taxAmountPaisa.present
+          ? data.taxAmountPaisa.value
+          : this.taxAmountPaisa,
+      taxRateBasisPoints: data.taxRateBasisPoints.present
+          ? data.taxRateBasisPoints.value
+          : this.taxRateBasisPoints,
+      isTaxInclusive: data.isTaxInclusive.present
+          ? data.isTaxInclusive.value
+          : this.isTaxInclusive,
       totalAmountPaisa: data.totalAmountPaisa.present
           ? data.totalAmountPaisa.value
           : this.totalAmountPaisa,
@@ -12056,6 +13924,13 @@ class InvoiceRow extends DataClass implements Insertable<InvoiceRow> {
           ? data.outstandingAmountPaisa.value
           : this.outstandingAmountPaisa,
       status: data.status.present ? data.status.value : this.status,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      paymentTerms: data.paymentTerms.present
+          ? data.paymentTerms.value
+          : this.paymentTerms,
+      parentInvoiceId: data.parentInvoiceId.present
+          ? data.parentInvoiceId.value
+          : this.parentInvoiceId,
       issuedAt: data.issuedAt.present ? data.issuedAt.value : this.issuedAt,
       dueAt: data.dueAt.present ? data.dueAt.value : this.dueAt,
       idempotencyKey: data.idempotencyKey.present
@@ -12080,10 +13955,18 @@ class InvoiceRow extends DataClass implements Insertable<InvoiceRow> {
           ..write('supplierId: $supplierId, ')
           ..write('invoiceNumber: $invoiceNumber, ')
           ..write('invoiceType: $invoiceType, ')
+          ..write('subtotalPaisa: $subtotalPaisa, ')
+          ..write('discountPaisa: $discountPaisa, ')
+          ..write('taxAmountPaisa: $taxAmountPaisa, ')
+          ..write('taxRateBasisPoints: $taxRateBasisPoints, ')
+          ..write('isTaxInclusive: $isTaxInclusive, ')
           ..write('totalAmountPaisa: $totalAmountPaisa, ')
           ..write('paidAmountPaisa: $paidAmountPaisa, ')
           ..write('outstandingAmountPaisa: $outstandingAmountPaisa, ')
           ..write('status: $status, ')
+          ..write('notes: $notes, ')
+          ..write('paymentTerms: $paymentTerms, ')
+          ..write('parentInvoiceId: $parentInvoiceId, ')
           ..write('issuedAt: $issuedAt, ')
           ..write('dueAt: $dueAt, ')
           ..write('idempotencyKey: $idempotencyKey, ')
@@ -12097,17 +13980,25 @@ class InvoiceRow extends DataClass implements Insertable<InvoiceRow> {
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     workspaceId,
     customerId,
     supplierId,
     invoiceNumber,
     invoiceType,
+    subtotalPaisa,
+    discountPaisa,
+    taxAmountPaisa,
+    taxRateBasisPoints,
+    isTaxInclusive,
     totalAmountPaisa,
     paidAmountPaisa,
     outstandingAmountPaisa,
     status,
+    notes,
+    paymentTerms,
+    parentInvoiceId,
     issuedAt,
     dueAt,
     idempotencyKey,
@@ -12116,7 +14007,7 @@ class InvoiceRow extends DataClass implements Insertable<InvoiceRow> {
     revision,
     syncStatus,
     deletedAt,
-  );
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -12127,10 +14018,18 @@ class InvoiceRow extends DataClass implements Insertable<InvoiceRow> {
           other.supplierId == this.supplierId &&
           other.invoiceNumber == this.invoiceNumber &&
           other.invoiceType == this.invoiceType &&
+          other.subtotalPaisa == this.subtotalPaisa &&
+          other.discountPaisa == this.discountPaisa &&
+          other.taxAmountPaisa == this.taxAmountPaisa &&
+          other.taxRateBasisPoints == this.taxRateBasisPoints &&
+          other.isTaxInclusive == this.isTaxInclusive &&
           other.totalAmountPaisa == this.totalAmountPaisa &&
           other.paidAmountPaisa == this.paidAmountPaisa &&
           other.outstandingAmountPaisa == this.outstandingAmountPaisa &&
           other.status == this.status &&
+          other.notes == this.notes &&
+          other.paymentTerms == this.paymentTerms &&
+          other.parentInvoiceId == this.parentInvoiceId &&
           other.issuedAt == this.issuedAt &&
           other.dueAt == this.dueAt &&
           other.idempotencyKey == this.idempotencyKey &&
@@ -12148,10 +14047,18 @@ class InvoicesCompanion extends UpdateCompanion<InvoiceRow> {
   final Value<String?> supplierId;
   final Value<String> invoiceNumber;
   final Value<String> invoiceType;
+  final Value<int> subtotalPaisa;
+  final Value<int> discountPaisa;
+  final Value<int> taxAmountPaisa;
+  final Value<int> taxRateBasisPoints;
+  final Value<bool> isTaxInclusive;
   final Value<int> totalAmountPaisa;
   final Value<int> paidAmountPaisa;
   final Value<int> outstandingAmountPaisa;
   final Value<String> status;
+  final Value<String?> notes;
+  final Value<String?> paymentTerms;
+  final Value<String?> parentInvoiceId;
   final Value<DateTime> issuedAt;
   final Value<DateTime?> dueAt;
   final Value<String> idempotencyKey;
@@ -12168,10 +14075,18 @@ class InvoicesCompanion extends UpdateCompanion<InvoiceRow> {
     this.supplierId = const Value.absent(),
     this.invoiceNumber = const Value.absent(),
     this.invoiceType = const Value.absent(),
+    this.subtotalPaisa = const Value.absent(),
+    this.discountPaisa = const Value.absent(),
+    this.taxAmountPaisa = const Value.absent(),
+    this.taxRateBasisPoints = const Value.absent(),
+    this.isTaxInclusive = const Value.absent(),
     this.totalAmountPaisa = const Value.absent(),
     this.paidAmountPaisa = const Value.absent(),
     this.outstandingAmountPaisa = const Value.absent(),
     this.status = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.paymentTerms = const Value.absent(),
+    this.parentInvoiceId = const Value.absent(),
     this.issuedAt = const Value.absent(),
     this.dueAt = const Value.absent(),
     this.idempotencyKey = const Value.absent(),
@@ -12189,10 +14104,18 @@ class InvoicesCompanion extends UpdateCompanion<InvoiceRow> {
     this.supplierId = const Value.absent(),
     required String invoiceNumber,
     required String invoiceType,
+    this.subtotalPaisa = const Value.absent(),
+    this.discountPaisa = const Value.absent(),
+    this.taxAmountPaisa = const Value.absent(),
+    this.taxRateBasisPoints = const Value.absent(),
+    this.isTaxInclusive = const Value.absent(),
     required int totalAmountPaisa,
     this.paidAmountPaisa = const Value.absent(),
     this.outstandingAmountPaisa = const Value.absent(),
     this.status = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.paymentTerms = const Value.absent(),
+    this.parentInvoiceId = const Value.absent(),
     required DateTime issuedAt,
     this.dueAt = const Value.absent(),
     required String idempotencyKey,
@@ -12218,10 +14141,18 @@ class InvoicesCompanion extends UpdateCompanion<InvoiceRow> {
     Expression<String>? supplierId,
     Expression<String>? invoiceNumber,
     Expression<String>? invoiceType,
+    Expression<int>? subtotalPaisa,
+    Expression<int>? discountPaisa,
+    Expression<int>? taxAmountPaisa,
+    Expression<int>? taxRateBasisPoints,
+    Expression<bool>? isTaxInclusive,
     Expression<int>? totalAmountPaisa,
     Expression<int>? paidAmountPaisa,
     Expression<int>? outstandingAmountPaisa,
     Expression<String>? status,
+    Expression<String>? notes,
+    Expression<String>? paymentTerms,
+    Expression<String>? parentInvoiceId,
     Expression<DateTime>? issuedAt,
     Expression<DateTime>? dueAt,
     Expression<String>? idempotencyKey,
@@ -12239,11 +14170,20 @@ class InvoicesCompanion extends UpdateCompanion<InvoiceRow> {
       if (supplierId != null) 'supplier_id': supplierId,
       if (invoiceNumber != null) 'invoice_number': invoiceNumber,
       if (invoiceType != null) 'invoice_type': invoiceType,
+      if (subtotalPaisa != null) 'subtotal_paisa': subtotalPaisa,
+      if (discountPaisa != null) 'discount_paisa': discountPaisa,
+      if (taxAmountPaisa != null) 'tax_amount_paisa': taxAmountPaisa,
+      if (taxRateBasisPoints != null)
+        'tax_rate_basis_points': taxRateBasisPoints,
+      if (isTaxInclusive != null) 'is_tax_inclusive': isTaxInclusive,
       if (totalAmountPaisa != null) 'total_amount_paisa': totalAmountPaisa,
       if (paidAmountPaisa != null) 'paid_amount_paisa': paidAmountPaisa,
       if (outstandingAmountPaisa != null)
         'outstanding_amount_paisa': outstandingAmountPaisa,
       if (status != null) 'status': status,
+      if (notes != null) 'notes': notes,
+      if (paymentTerms != null) 'payment_terms': paymentTerms,
+      if (parentInvoiceId != null) 'parent_invoice_id': parentInvoiceId,
       if (issuedAt != null) 'issued_at': issuedAt,
       if (dueAt != null) 'due_at': dueAt,
       if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
@@ -12263,10 +14203,18 @@ class InvoicesCompanion extends UpdateCompanion<InvoiceRow> {
     Value<String?>? supplierId,
     Value<String>? invoiceNumber,
     Value<String>? invoiceType,
+    Value<int>? subtotalPaisa,
+    Value<int>? discountPaisa,
+    Value<int>? taxAmountPaisa,
+    Value<int>? taxRateBasisPoints,
+    Value<bool>? isTaxInclusive,
     Value<int>? totalAmountPaisa,
     Value<int>? paidAmountPaisa,
     Value<int>? outstandingAmountPaisa,
     Value<String>? status,
+    Value<String?>? notes,
+    Value<String?>? paymentTerms,
+    Value<String?>? parentInvoiceId,
     Value<DateTime>? issuedAt,
     Value<DateTime?>? dueAt,
     Value<String>? idempotencyKey,
@@ -12284,11 +14232,19 @@ class InvoicesCompanion extends UpdateCompanion<InvoiceRow> {
       supplierId: supplierId ?? this.supplierId,
       invoiceNumber: invoiceNumber ?? this.invoiceNumber,
       invoiceType: invoiceType ?? this.invoiceType,
+      subtotalPaisa: subtotalPaisa ?? this.subtotalPaisa,
+      discountPaisa: discountPaisa ?? this.discountPaisa,
+      taxAmountPaisa: taxAmountPaisa ?? this.taxAmountPaisa,
+      taxRateBasisPoints: taxRateBasisPoints ?? this.taxRateBasisPoints,
+      isTaxInclusive: isTaxInclusive ?? this.isTaxInclusive,
       totalAmountPaisa: totalAmountPaisa ?? this.totalAmountPaisa,
       paidAmountPaisa: paidAmountPaisa ?? this.paidAmountPaisa,
       outstandingAmountPaisa:
           outstandingAmountPaisa ?? this.outstandingAmountPaisa,
       status: status ?? this.status,
+      notes: notes ?? this.notes,
+      paymentTerms: paymentTerms ?? this.paymentTerms,
+      parentInvoiceId: parentInvoiceId ?? this.parentInvoiceId,
       issuedAt: issuedAt ?? this.issuedAt,
       dueAt: dueAt ?? this.dueAt,
       idempotencyKey: idempotencyKey ?? this.idempotencyKey,
@@ -12322,6 +14278,21 @@ class InvoicesCompanion extends UpdateCompanion<InvoiceRow> {
     if (invoiceType.present) {
       map['invoice_type'] = Variable<String>(invoiceType.value);
     }
+    if (subtotalPaisa.present) {
+      map['subtotal_paisa'] = Variable<int>(subtotalPaisa.value);
+    }
+    if (discountPaisa.present) {
+      map['discount_paisa'] = Variable<int>(discountPaisa.value);
+    }
+    if (taxAmountPaisa.present) {
+      map['tax_amount_paisa'] = Variable<int>(taxAmountPaisa.value);
+    }
+    if (taxRateBasisPoints.present) {
+      map['tax_rate_basis_points'] = Variable<int>(taxRateBasisPoints.value);
+    }
+    if (isTaxInclusive.present) {
+      map['is_tax_inclusive'] = Variable<bool>(isTaxInclusive.value);
+    }
     if (totalAmountPaisa.present) {
       map['total_amount_paisa'] = Variable<int>(totalAmountPaisa.value);
     }
@@ -12335,6 +14306,15 @@ class InvoicesCompanion extends UpdateCompanion<InvoiceRow> {
     }
     if (status.present) {
       map['status'] = Variable<String>(status.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (paymentTerms.present) {
+      map['payment_terms'] = Variable<String>(paymentTerms.value);
+    }
+    if (parentInvoiceId.present) {
+      map['parent_invoice_id'] = Variable<String>(parentInvoiceId.value);
     }
     if (issuedAt.present) {
       map['issued_at'] = Variable<DateTime>(issuedAt.value);
@@ -12375,10 +14355,18 @@ class InvoicesCompanion extends UpdateCompanion<InvoiceRow> {
           ..write('supplierId: $supplierId, ')
           ..write('invoiceNumber: $invoiceNumber, ')
           ..write('invoiceType: $invoiceType, ')
+          ..write('subtotalPaisa: $subtotalPaisa, ')
+          ..write('discountPaisa: $discountPaisa, ')
+          ..write('taxAmountPaisa: $taxAmountPaisa, ')
+          ..write('taxRateBasisPoints: $taxRateBasisPoints, ')
+          ..write('isTaxInclusive: $isTaxInclusive, ')
           ..write('totalAmountPaisa: $totalAmountPaisa, ')
           ..write('paidAmountPaisa: $paidAmountPaisa, ')
           ..write('outstandingAmountPaisa: $outstandingAmountPaisa, ')
           ..write('status: $status, ')
+          ..write('notes: $notes, ')
+          ..write('paymentTerms: $paymentTerms, ')
+          ..write('parentInvoiceId: $parentInvoiceId, ')
           ..write('issuedAt: $issuedAt, ')
           ..write('dueAt: $dueAt, ')
           ..write('idempotencyKey: $idempotencyKey, ')
@@ -12483,6 +14471,56 @@ class $InvoiceItemsTable extends InvoiceItems
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _discountPaisaMeta = const VerificationMeta(
+    'discountPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> discountPaisa = GeneratedColumn<int>(
+    'discount_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _taxAmountPaisaMeta = const VerificationMeta(
+    'taxAmountPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> taxAmountPaisa = GeneratedColumn<int>(
+    'tax_amount_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _isTaxableMeta = const VerificationMeta(
+    'isTaxable',
+  );
+  @override
+  late final GeneratedColumn<bool> isTaxable = GeneratedColumn<bool>(
+    'is_taxable',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_taxable" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _costPriceAtSalePaisaMeta =
+      const VerificationMeta('costPriceAtSalePaisa');
+  @override
+  late final GeneratedColumn<int> costPriceAtSalePaisa = GeneratedColumn<int>(
+    'cost_price_at_sale_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   static const VerificationMeta _lineTotalPaisaMeta = const VerificationMeta(
     'lineTotalPaisa',
   );
@@ -12560,6 +14598,10 @@ class $InvoiceItemsTable extends InvoiceItems
     itemName,
     quantity,
     unitPricePaisa,
+    discountPaisa,
+    taxAmountPaisa,
+    isTaxable,
+    costPriceAtSalePaisa,
     lineTotalPaisa,
     createdAt,
     updatedAt,
@@ -12635,6 +14677,39 @@ class $InvoiceItemsTable extends InvoiceItems
       );
     } else if (isInserting) {
       context.missing(_unitPricePaisaMeta);
+    }
+    if (data.containsKey('discount_paisa')) {
+      context.handle(
+        _discountPaisaMeta,
+        discountPaisa.isAcceptableOrUnknown(
+          data['discount_paisa']!,
+          _discountPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('tax_amount_paisa')) {
+      context.handle(
+        _taxAmountPaisaMeta,
+        taxAmountPaisa.isAcceptableOrUnknown(
+          data['tax_amount_paisa']!,
+          _taxAmountPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_taxable')) {
+      context.handle(
+        _isTaxableMeta,
+        isTaxable.isAcceptableOrUnknown(data['is_taxable']!, _isTaxableMeta),
+      );
+    }
+    if (data.containsKey('cost_price_at_sale_paisa')) {
+      context.handle(
+        _costPriceAtSalePaisaMeta,
+        costPriceAtSalePaisa.isAcceptableOrUnknown(
+          data['cost_price_at_sale_paisa']!,
+          _costPriceAtSalePaisaMeta,
+        ),
+      );
     }
     if (data.containsKey('line_total_paisa')) {
       context.handle(
@@ -12718,6 +14793,22 @@ class $InvoiceItemsTable extends InvoiceItems
         DriftSqlType.int,
         data['${effectivePrefix}unit_price_paisa'],
       )!,
+      discountPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}discount_paisa'],
+      )!,
+      taxAmountPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tax_amount_paisa'],
+      )!,
+      isTaxable: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_taxable'],
+      )!,
+      costPriceAtSalePaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cost_price_at_sale_paisa'],
+      )!,
       lineTotalPaisa: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}line_total_paisa'],
@@ -12759,6 +14850,10 @@ class InvoiceItemRow extends DataClass implements Insertable<InvoiceItemRow> {
   final String itemName;
   final int quantity;
   final int unitPricePaisa;
+  final int discountPaisa;
+  final int taxAmountPaisa;
+  final bool isTaxable;
+  final int costPriceAtSalePaisa;
   final int lineTotalPaisa;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -12773,6 +14868,10 @@ class InvoiceItemRow extends DataClass implements Insertable<InvoiceItemRow> {
     required this.itemName,
     required this.quantity,
     required this.unitPricePaisa,
+    required this.discountPaisa,
+    required this.taxAmountPaisa,
+    required this.isTaxable,
+    required this.costPriceAtSalePaisa,
     required this.lineTotalPaisa,
     required this.createdAt,
     required this.updatedAt,
@@ -12792,6 +14891,10 @@ class InvoiceItemRow extends DataClass implements Insertable<InvoiceItemRow> {
     map['item_name'] = Variable<String>(itemName);
     map['quantity'] = Variable<int>(quantity);
     map['unit_price_paisa'] = Variable<int>(unitPricePaisa);
+    map['discount_paisa'] = Variable<int>(discountPaisa);
+    map['tax_amount_paisa'] = Variable<int>(taxAmountPaisa);
+    map['is_taxable'] = Variable<bool>(isTaxable);
+    map['cost_price_at_sale_paisa'] = Variable<int>(costPriceAtSalePaisa);
     map['line_total_paisa'] = Variable<int>(lineTotalPaisa);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
@@ -12814,6 +14917,10 @@ class InvoiceItemRow extends DataClass implements Insertable<InvoiceItemRow> {
       itemName: Value(itemName),
       quantity: Value(quantity),
       unitPricePaisa: Value(unitPricePaisa),
+      discountPaisa: Value(discountPaisa),
+      taxAmountPaisa: Value(taxAmountPaisa),
+      isTaxable: Value(isTaxable),
+      costPriceAtSalePaisa: Value(costPriceAtSalePaisa),
       lineTotalPaisa: Value(lineTotalPaisa),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
@@ -12838,6 +14945,12 @@ class InvoiceItemRow extends DataClass implements Insertable<InvoiceItemRow> {
       itemName: serializer.fromJson<String>(json['itemName']),
       quantity: serializer.fromJson<int>(json['quantity']),
       unitPricePaisa: serializer.fromJson<int>(json['unitPricePaisa']),
+      discountPaisa: serializer.fromJson<int>(json['discountPaisa']),
+      taxAmountPaisa: serializer.fromJson<int>(json['taxAmountPaisa']),
+      isTaxable: serializer.fromJson<bool>(json['isTaxable']),
+      costPriceAtSalePaisa: serializer.fromJson<int>(
+        json['costPriceAtSalePaisa'],
+      ),
       lineTotalPaisa: serializer.fromJson<int>(json['lineTotalPaisa']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
@@ -12857,6 +14970,10 @@ class InvoiceItemRow extends DataClass implements Insertable<InvoiceItemRow> {
       'itemName': serializer.toJson<String>(itemName),
       'quantity': serializer.toJson<int>(quantity),
       'unitPricePaisa': serializer.toJson<int>(unitPricePaisa),
+      'discountPaisa': serializer.toJson<int>(discountPaisa),
+      'taxAmountPaisa': serializer.toJson<int>(taxAmountPaisa),
+      'isTaxable': serializer.toJson<bool>(isTaxable),
+      'costPriceAtSalePaisa': serializer.toJson<int>(costPriceAtSalePaisa),
       'lineTotalPaisa': serializer.toJson<int>(lineTotalPaisa),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
@@ -12874,6 +14991,10 @@ class InvoiceItemRow extends DataClass implements Insertable<InvoiceItemRow> {
     String? itemName,
     int? quantity,
     int? unitPricePaisa,
+    int? discountPaisa,
+    int? taxAmountPaisa,
+    bool? isTaxable,
+    int? costPriceAtSalePaisa,
     int? lineTotalPaisa,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -12888,6 +15009,10 @@ class InvoiceItemRow extends DataClass implements Insertable<InvoiceItemRow> {
     itemName: itemName ?? this.itemName,
     quantity: quantity ?? this.quantity,
     unitPricePaisa: unitPricePaisa ?? this.unitPricePaisa,
+    discountPaisa: discountPaisa ?? this.discountPaisa,
+    taxAmountPaisa: taxAmountPaisa ?? this.taxAmountPaisa,
+    isTaxable: isTaxable ?? this.isTaxable,
+    costPriceAtSalePaisa: costPriceAtSalePaisa ?? this.costPriceAtSalePaisa,
     lineTotalPaisa: lineTotalPaisa ?? this.lineTotalPaisa,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -12908,6 +15033,16 @@ class InvoiceItemRow extends DataClass implements Insertable<InvoiceItemRow> {
       unitPricePaisa: data.unitPricePaisa.present
           ? data.unitPricePaisa.value
           : this.unitPricePaisa,
+      discountPaisa: data.discountPaisa.present
+          ? data.discountPaisa.value
+          : this.discountPaisa,
+      taxAmountPaisa: data.taxAmountPaisa.present
+          ? data.taxAmountPaisa.value
+          : this.taxAmountPaisa,
+      isTaxable: data.isTaxable.present ? data.isTaxable.value : this.isTaxable,
+      costPriceAtSalePaisa: data.costPriceAtSalePaisa.present
+          ? data.costPriceAtSalePaisa.value
+          : this.costPriceAtSalePaisa,
       lineTotalPaisa: data.lineTotalPaisa.present
           ? data.lineTotalPaisa.value
           : this.lineTotalPaisa,
@@ -12931,6 +15066,10 @@ class InvoiceItemRow extends DataClass implements Insertable<InvoiceItemRow> {
           ..write('itemName: $itemName, ')
           ..write('quantity: $quantity, ')
           ..write('unitPricePaisa: $unitPricePaisa, ')
+          ..write('discountPaisa: $discountPaisa, ')
+          ..write('taxAmountPaisa: $taxAmountPaisa, ')
+          ..write('isTaxable: $isTaxable, ')
+          ..write('costPriceAtSalePaisa: $costPriceAtSalePaisa, ')
           ..write('lineTotalPaisa: $lineTotalPaisa, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -12950,6 +15089,10 @@ class InvoiceItemRow extends DataClass implements Insertable<InvoiceItemRow> {
     itemName,
     quantity,
     unitPricePaisa,
+    discountPaisa,
+    taxAmountPaisa,
+    isTaxable,
+    costPriceAtSalePaisa,
     lineTotalPaisa,
     createdAt,
     updatedAt,
@@ -12968,6 +15111,10 @@ class InvoiceItemRow extends DataClass implements Insertable<InvoiceItemRow> {
           other.itemName == this.itemName &&
           other.quantity == this.quantity &&
           other.unitPricePaisa == this.unitPricePaisa &&
+          other.discountPaisa == this.discountPaisa &&
+          other.taxAmountPaisa == this.taxAmountPaisa &&
+          other.isTaxable == this.isTaxable &&
+          other.costPriceAtSalePaisa == this.costPriceAtSalePaisa &&
           other.lineTotalPaisa == this.lineTotalPaisa &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
@@ -12984,6 +15131,10 @@ class InvoiceItemsCompanion extends UpdateCompanion<InvoiceItemRow> {
   final Value<String> itemName;
   final Value<int> quantity;
   final Value<int> unitPricePaisa;
+  final Value<int> discountPaisa;
+  final Value<int> taxAmountPaisa;
+  final Value<bool> isTaxable;
+  final Value<int> costPriceAtSalePaisa;
   final Value<int> lineTotalPaisa;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
@@ -12999,6 +15150,10 @@ class InvoiceItemsCompanion extends UpdateCompanion<InvoiceItemRow> {
     this.itemName = const Value.absent(),
     this.quantity = const Value.absent(),
     this.unitPricePaisa = const Value.absent(),
+    this.discountPaisa = const Value.absent(),
+    this.taxAmountPaisa = const Value.absent(),
+    this.isTaxable = const Value.absent(),
+    this.costPriceAtSalePaisa = const Value.absent(),
     this.lineTotalPaisa = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -13015,6 +15170,10 @@ class InvoiceItemsCompanion extends UpdateCompanion<InvoiceItemRow> {
     required String itemName,
     required int quantity,
     required int unitPricePaisa,
+    this.discountPaisa = const Value.absent(),
+    this.taxAmountPaisa = const Value.absent(),
+    this.isTaxable = const Value.absent(),
+    this.costPriceAtSalePaisa = const Value.absent(),
     required int lineTotalPaisa,
     required DateTime createdAt,
     required DateTime updatedAt,
@@ -13039,6 +15198,10 @@ class InvoiceItemsCompanion extends UpdateCompanion<InvoiceItemRow> {
     Expression<String>? itemName,
     Expression<int>? quantity,
     Expression<int>? unitPricePaisa,
+    Expression<int>? discountPaisa,
+    Expression<int>? taxAmountPaisa,
+    Expression<bool>? isTaxable,
+    Expression<int>? costPriceAtSalePaisa,
     Expression<int>? lineTotalPaisa,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
@@ -13055,6 +15218,11 @@ class InvoiceItemsCompanion extends UpdateCompanion<InvoiceItemRow> {
       if (itemName != null) 'item_name': itemName,
       if (quantity != null) 'quantity': quantity,
       if (unitPricePaisa != null) 'unit_price_paisa': unitPricePaisa,
+      if (discountPaisa != null) 'discount_paisa': discountPaisa,
+      if (taxAmountPaisa != null) 'tax_amount_paisa': taxAmountPaisa,
+      if (isTaxable != null) 'is_taxable': isTaxable,
+      if (costPriceAtSalePaisa != null)
+        'cost_price_at_sale_paisa': costPriceAtSalePaisa,
       if (lineTotalPaisa != null) 'line_total_paisa': lineTotalPaisa,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -13073,6 +15241,10 @@ class InvoiceItemsCompanion extends UpdateCompanion<InvoiceItemRow> {
     Value<String>? itemName,
     Value<int>? quantity,
     Value<int>? unitPricePaisa,
+    Value<int>? discountPaisa,
+    Value<int>? taxAmountPaisa,
+    Value<bool>? isTaxable,
+    Value<int>? costPriceAtSalePaisa,
     Value<int>? lineTotalPaisa,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
@@ -13089,6 +15261,10 @@ class InvoiceItemsCompanion extends UpdateCompanion<InvoiceItemRow> {
       itemName: itemName ?? this.itemName,
       quantity: quantity ?? this.quantity,
       unitPricePaisa: unitPricePaisa ?? this.unitPricePaisa,
+      discountPaisa: discountPaisa ?? this.discountPaisa,
+      taxAmountPaisa: taxAmountPaisa ?? this.taxAmountPaisa,
+      isTaxable: isTaxable ?? this.isTaxable,
+      costPriceAtSalePaisa: costPriceAtSalePaisa ?? this.costPriceAtSalePaisa,
       lineTotalPaisa: lineTotalPaisa ?? this.lineTotalPaisa,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -13122,6 +15298,20 @@ class InvoiceItemsCompanion extends UpdateCompanion<InvoiceItemRow> {
     }
     if (unitPricePaisa.present) {
       map['unit_price_paisa'] = Variable<int>(unitPricePaisa.value);
+    }
+    if (discountPaisa.present) {
+      map['discount_paisa'] = Variable<int>(discountPaisa.value);
+    }
+    if (taxAmountPaisa.present) {
+      map['tax_amount_paisa'] = Variable<int>(taxAmountPaisa.value);
+    }
+    if (isTaxable.present) {
+      map['is_taxable'] = Variable<bool>(isTaxable.value);
+    }
+    if (costPriceAtSalePaisa.present) {
+      map['cost_price_at_sale_paisa'] = Variable<int>(
+        costPriceAtSalePaisa.value,
+      );
     }
     if (lineTotalPaisa.present) {
       map['line_total_paisa'] = Variable<int>(lineTotalPaisa.value);
@@ -13157,6 +15347,10 @@ class InvoiceItemsCompanion extends UpdateCompanion<InvoiceItemRow> {
           ..write('itemName: $itemName, ')
           ..write('quantity: $quantity, ')
           ..write('unitPricePaisa: $unitPricePaisa, ')
+          ..write('discountPaisa: $discountPaisa, ')
+          ..write('taxAmountPaisa: $taxAmountPaisa, ')
+          ..write('isTaxable: $isTaxable, ')
+          ..write('costPriceAtSalePaisa: $costPriceAtSalePaisa, ')
           ..write('lineTotalPaisa: $lineTotalPaisa, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -13265,6 +15459,41 @@ class $PaymentsTable extends Payments
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _paymentMethodMeta = const VerificationMeta(
+    'paymentMethod',
+  );
+  @override
+  late final GeneratedColumn<String> paymentMethod = GeneratedColumn<String>(
+    'payment_method',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('cash'),
+  );
+  static const VerificationMeta _paymentCategoryMeta = const VerificationMeta(
+    'paymentCategory',
+  );
+  @override
+  late final GeneratedColumn<String> paymentCategory = GeneratedColumn<String>(
+    'payment_category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('customer_receipt'),
+  );
+  static const VerificationMeta _transactionIdMeta = const VerificationMeta(
+    'transactionId',
+  );
+  @override
+  late final GeneratedColumn<String> transactionId = GeneratedColumn<String>(
+    'transaction_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _amountPaisaMeta = const VerificationMeta(
     'amountPaisa',
   );
@@ -13371,6 +15600,9 @@ class $PaymentsTable extends Payments
     supplierId,
     accountId,
     paymentDirection,
+    paymentMethod,
+    paymentCategory,
+    transactionId,
     amountPaisa,
     paidAt,
     notes,
@@ -13445,6 +15677,33 @@ class $PaymentsTable extends Payments
       );
     } else if (isInserting) {
       context.missing(_paymentDirectionMeta);
+    }
+    if (data.containsKey('payment_method')) {
+      context.handle(
+        _paymentMethodMeta,
+        paymentMethod.isAcceptableOrUnknown(
+          data['payment_method']!,
+          _paymentMethodMeta,
+        ),
+      );
+    }
+    if (data.containsKey('payment_category')) {
+      context.handle(
+        _paymentCategoryMeta,
+        paymentCategory.isAcceptableOrUnknown(
+          data['payment_category']!,
+          _paymentCategoryMeta,
+        ),
+      );
+    }
+    if (data.containsKey('transaction_id')) {
+      context.handle(
+        _transactionIdMeta,
+        transactionId.isAcceptableOrUnknown(
+          data['transaction_id']!,
+          _transactionIdMeta,
+        ),
+      );
     }
     if (data.containsKey('amount_paisa')) {
       context.handle(
@@ -13557,6 +15816,18 @@ class $PaymentsTable extends Payments
         DriftSqlType.string,
         data['${effectivePrefix}payment_direction'],
       )!,
+      paymentMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_method'],
+      )!,
+      paymentCategory: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_category'],
+      )!,
+      transactionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}transaction_id'],
+      ),
       amountPaisa: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}amount_paisa'],
@@ -13610,6 +15881,9 @@ class PaymentRow extends DataClass implements Insertable<PaymentRow> {
   final String? supplierId;
   final String accountId;
   final String paymentDirection;
+  final String paymentMethod;
+  final String paymentCategory;
+  final String? transactionId;
   final int amountPaisa;
   final DateTime paidAt;
   final String? notes;
@@ -13627,6 +15901,9 @@ class PaymentRow extends DataClass implements Insertable<PaymentRow> {
     this.supplierId,
     required this.accountId,
     required this.paymentDirection,
+    required this.paymentMethod,
+    required this.paymentCategory,
+    this.transactionId,
     required this.amountPaisa,
     required this.paidAt,
     this.notes,
@@ -13653,6 +15930,11 @@ class PaymentRow extends DataClass implements Insertable<PaymentRow> {
     }
     map['account_id'] = Variable<String>(accountId);
     map['payment_direction'] = Variable<String>(paymentDirection);
+    map['payment_method'] = Variable<String>(paymentMethod);
+    map['payment_category'] = Variable<String>(paymentCategory);
+    if (!nullToAbsent || transactionId != null) {
+      map['transaction_id'] = Variable<String>(transactionId);
+    }
     map['amount_paisa'] = Variable<int>(amountPaisa);
     map['paid_at'] = Variable<DateTime>(paidAt);
     if (!nullToAbsent || notes != null) {
@@ -13684,6 +15966,11 @@ class PaymentRow extends DataClass implements Insertable<PaymentRow> {
           : Value(supplierId),
       accountId: Value(accountId),
       paymentDirection: Value(paymentDirection),
+      paymentMethod: Value(paymentMethod),
+      paymentCategory: Value(paymentCategory),
+      transactionId: transactionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(transactionId),
       amountPaisa: Value(amountPaisa),
       paidAt: Value(paidAt),
       notes: notes == null && nullToAbsent
@@ -13713,6 +16000,9 @@ class PaymentRow extends DataClass implements Insertable<PaymentRow> {
       supplierId: serializer.fromJson<String?>(json['supplierId']),
       accountId: serializer.fromJson<String>(json['accountId']),
       paymentDirection: serializer.fromJson<String>(json['paymentDirection']),
+      paymentMethod: serializer.fromJson<String>(json['paymentMethod']),
+      paymentCategory: serializer.fromJson<String>(json['paymentCategory']),
+      transactionId: serializer.fromJson<String?>(json['transactionId']),
       amountPaisa: serializer.fromJson<int>(json['amountPaisa']),
       paidAt: serializer.fromJson<DateTime>(json['paidAt']),
       notes: serializer.fromJson<String?>(json['notes']),
@@ -13735,6 +16025,9 @@ class PaymentRow extends DataClass implements Insertable<PaymentRow> {
       'supplierId': serializer.toJson<String?>(supplierId),
       'accountId': serializer.toJson<String>(accountId),
       'paymentDirection': serializer.toJson<String>(paymentDirection),
+      'paymentMethod': serializer.toJson<String>(paymentMethod),
+      'paymentCategory': serializer.toJson<String>(paymentCategory),
+      'transactionId': serializer.toJson<String?>(transactionId),
       'amountPaisa': serializer.toJson<int>(amountPaisa),
       'paidAt': serializer.toJson<DateTime>(paidAt),
       'notes': serializer.toJson<String?>(notes),
@@ -13755,6 +16048,9 @@ class PaymentRow extends DataClass implements Insertable<PaymentRow> {
     Value<String?> supplierId = const Value.absent(),
     String? accountId,
     String? paymentDirection,
+    String? paymentMethod,
+    String? paymentCategory,
+    Value<String?> transactionId = const Value.absent(),
     int? amountPaisa,
     DateTime? paidAt,
     Value<String?> notes = const Value.absent(),
@@ -13772,6 +16068,11 @@ class PaymentRow extends DataClass implements Insertable<PaymentRow> {
     supplierId: supplierId.present ? supplierId.value : this.supplierId,
     accountId: accountId ?? this.accountId,
     paymentDirection: paymentDirection ?? this.paymentDirection,
+    paymentMethod: paymentMethod ?? this.paymentMethod,
+    paymentCategory: paymentCategory ?? this.paymentCategory,
+    transactionId: transactionId.present
+        ? transactionId.value
+        : this.transactionId,
     amountPaisa: amountPaisa ?? this.amountPaisa,
     paidAt: paidAt ?? this.paidAt,
     notes: notes.present ? notes.value : this.notes,
@@ -13799,6 +16100,15 @@ class PaymentRow extends DataClass implements Insertable<PaymentRow> {
       paymentDirection: data.paymentDirection.present
           ? data.paymentDirection.value
           : this.paymentDirection,
+      paymentMethod: data.paymentMethod.present
+          ? data.paymentMethod.value
+          : this.paymentMethod,
+      paymentCategory: data.paymentCategory.present
+          ? data.paymentCategory.value
+          : this.paymentCategory,
+      transactionId: data.transactionId.present
+          ? data.transactionId.value
+          : this.transactionId,
       amountPaisa: data.amountPaisa.present
           ? data.amountPaisa.value
           : this.amountPaisa,
@@ -13827,6 +16137,9 @@ class PaymentRow extends DataClass implements Insertable<PaymentRow> {
           ..write('supplierId: $supplierId, ')
           ..write('accountId: $accountId, ')
           ..write('paymentDirection: $paymentDirection, ')
+          ..write('paymentMethod: $paymentMethod, ')
+          ..write('paymentCategory: $paymentCategory, ')
+          ..write('transactionId: $transactionId, ')
           ..write('amountPaisa: $amountPaisa, ')
           ..write('paidAt: $paidAt, ')
           ..write('notes: $notes, ')
@@ -13849,6 +16162,9 @@ class PaymentRow extends DataClass implements Insertable<PaymentRow> {
     supplierId,
     accountId,
     paymentDirection,
+    paymentMethod,
+    paymentCategory,
+    transactionId,
     amountPaisa,
     paidAt,
     notes,
@@ -13870,6 +16186,9 @@ class PaymentRow extends DataClass implements Insertable<PaymentRow> {
           other.supplierId == this.supplierId &&
           other.accountId == this.accountId &&
           other.paymentDirection == this.paymentDirection &&
+          other.paymentMethod == this.paymentMethod &&
+          other.paymentCategory == this.paymentCategory &&
+          other.transactionId == this.transactionId &&
           other.amountPaisa == this.amountPaisa &&
           other.paidAt == this.paidAt &&
           other.notes == this.notes &&
@@ -13889,6 +16208,9 @@ class PaymentsCompanion extends UpdateCompanion<PaymentRow> {
   final Value<String?> supplierId;
   final Value<String> accountId;
   final Value<String> paymentDirection;
+  final Value<String> paymentMethod;
+  final Value<String> paymentCategory;
+  final Value<String?> transactionId;
   final Value<int> amountPaisa;
   final Value<DateTime> paidAt;
   final Value<String?> notes;
@@ -13907,6 +16229,9 @@ class PaymentsCompanion extends UpdateCompanion<PaymentRow> {
     this.supplierId = const Value.absent(),
     this.accountId = const Value.absent(),
     this.paymentDirection = const Value.absent(),
+    this.paymentMethod = const Value.absent(),
+    this.paymentCategory = const Value.absent(),
+    this.transactionId = const Value.absent(),
     this.amountPaisa = const Value.absent(),
     this.paidAt = const Value.absent(),
     this.notes = const Value.absent(),
@@ -13926,6 +16251,9 @@ class PaymentsCompanion extends UpdateCompanion<PaymentRow> {
     this.supplierId = const Value.absent(),
     required String accountId,
     required String paymentDirection,
+    this.paymentMethod = const Value.absent(),
+    this.paymentCategory = const Value.absent(),
+    this.transactionId = const Value.absent(),
     required int amountPaisa,
     required DateTime paidAt,
     this.notes = const Value.absent(),
@@ -13953,6 +16281,9 @@ class PaymentsCompanion extends UpdateCompanion<PaymentRow> {
     Expression<String>? supplierId,
     Expression<String>? accountId,
     Expression<String>? paymentDirection,
+    Expression<String>? paymentMethod,
+    Expression<String>? paymentCategory,
+    Expression<String>? transactionId,
     Expression<int>? amountPaisa,
     Expression<DateTime>? paidAt,
     Expression<String>? notes,
@@ -13972,6 +16303,9 @@ class PaymentsCompanion extends UpdateCompanion<PaymentRow> {
       if (supplierId != null) 'supplier_id': supplierId,
       if (accountId != null) 'account_id': accountId,
       if (paymentDirection != null) 'payment_direction': paymentDirection,
+      if (paymentMethod != null) 'payment_method': paymentMethod,
+      if (paymentCategory != null) 'payment_category': paymentCategory,
+      if (transactionId != null) 'transaction_id': transactionId,
       if (amountPaisa != null) 'amount_paisa': amountPaisa,
       if (paidAt != null) 'paid_at': paidAt,
       if (notes != null) 'notes': notes,
@@ -13993,6 +16327,9 @@ class PaymentsCompanion extends UpdateCompanion<PaymentRow> {
     Value<String?>? supplierId,
     Value<String>? accountId,
     Value<String>? paymentDirection,
+    Value<String>? paymentMethod,
+    Value<String>? paymentCategory,
+    Value<String?>? transactionId,
     Value<int>? amountPaisa,
     Value<DateTime>? paidAt,
     Value<String?>? notes,
@@ -14012,6 +16349,9 @@ class PaymentsCompanion extends UpdateCompanion<PaymentRow> {
       supplierId: supplierId ?? this.supplierId,
       accountId: accountId ?? this.accountId,
       paymentDirection: paymentDirection ?? this.paymentDirection,
+      paymentMethod: paymentMethod ?? this.paymentMethod,
+      paymentCategory: paymentCategory ?? this.paymentCategory,
+      transactionId: transactionId ?? this.transactionId,
       amountPaisa: amountPaisa ?? this.amountPaisa,
       paidAt: paidAt ?? this.paidAt,
       notes: notes ?? this.notes,
@@ -14048,6 +16388,15 @@ class PaymentsCompanion extends UpdateCompanion<PaymentRow> {
     }
     if (paymentDirection.present) {
       map['payment_direction'] = Variable<String>(paymentDirection.value);
+    }
+    if (paymentMethod.present) {
+      map['payment_method'] = Variable<String>(paymentMethod.value);
+    }
+    if (paymentCategory.present) {
+      map['payment_category'] = Variable<String>(paymentCategory.value);
+    }
+    if (transactionId.present) {
+      map['transaction_id'] = Variable<String>(transactionId.value);
     }
     if (amountPaisa.present) {
       map['amount_paisa'] = Variable<int>(amountPaisa.value);
@@ -14092,6 +16441,9 @@ class PaymentsCompanion extends UpdateCompanion<PaymentRow> {
           ..write('supplierId: $supplierId, ')
           ..write('accountId: $accountId, ')
           ..write('paymentDirection: $paymentDirection, ')
+          ..write('paymentMethod: $paymentMethod, ')
+          ..write('paymentCategory: $paymentCategory, ')
+          ..write('transactionId: $transactionId, ')
           ..write('amountPaisa: $amountPaisa, ')
           ..write('paidAt: $paidAt, ')
           ..write('notes: $notes, ')
@@ -25340,6 +27692,15 @@ typedef $$WorkspaceSettingsTableCreateCompanionBuilder =
       Value<String> dateCalendar,
       Value<int> budgetAlertThresholdPercent,
       Value<bool> appLockEnabled,
+      Value<String?> businessAddress,
+      Value<String?> businessPhone,
+      Value<String?> businessEmail,
+      Value<String?> panNumber,
+      Value<String?> vatNumber,
+      Value<int> defaultTaxRateBps,
+      Value<bool> isTaxInclusive,
+      Value<bool> allowNegativeStock,
+      Value<String?> businessLogoPath,
       required DateTime createdAt,
       required DateTime updatedAt,
       Value<int> revision,
@@ -25355,6 +27716,15 @@ typedef $$WorkspaceSettingsTableUpdateCompanionBuilder =
       Value<String> dateCalendar,
       Value<int> budgetAlertThresholdPercent,
       Value<bool> appLockEnabled,
+      Value<String?> businessAddress,
+      Value<String?> businessPhone,
+      Value<String?> businessEmail,
+      Value<String?> panNumber,
+      Value<String?> vatNumber,
+      Value<int> defaultTaxRateBps,
+      Value<bool> isTaxInclusive,
+      Value<bool> allowNegativeStock,
+      Value<String?> businessLogoPath,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> revision,
@@ -25425,6 +27795,51 @@ class $$WorkspaceSettingsTableFilterComposer
 
   ColumnFilters<bool> get appLockEnabled => $composableBuilder(
     column: $table.appLockEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get businessAddress => $composableBuilder(
+    column: $table.businessAddress,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get businessPhone => $composableBuilder(
+    column: $table.businessPhone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get businessEmail => $composableBuilder(
+    column: $table.businessEmail,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get panNumber => $composableBuilder(
+    column: $table.panNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get vatNumber => $composableBuilder(
+    column: $table.vatNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get defaultTaxRateBps => $composableBuilder(
+    column: $table.defaultTaxRateBps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isTaxInclusive => $composableBuilder(
+    column: $table.isTaxInclusive,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get allowNegativeStock => $composableBuilder(
+    column: $table.allowNegativeStock,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get businessLogoPath => $composableBuilder(
+    column: $table.businessLogoPath,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -25511,6 +27926,51 @@ class $$WorkspaceSettingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get businessAddress => $composableBuilder(
+    column: $table.businessAddress,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get businessPhone => $composableBuilder(
+    column: $table.businessPhone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get businessEmail => $composableBuilder(
+    column: $table.businessEmail,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get panNumber => $composableBuilder(
+    column: $table.panNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get vatNumber => $composableBuilder(
+    column: $table.vatNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get defaultTaxRateBps => $composableBuilder(
+    column: $table.defaultTaxRateBps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isTaxInclusive => $composableBuilder(
+    column: $table.isTaxInclusive,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get allowNegativeStock => $composableBuilder(
+    column: $table.allowNegativeStock,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get businessLogoPath => $composableBuilder(
+    column: $table.businessLogoPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -25589,6 +28049,47 @@ class $$WorkspaceSettingsTableAnnotationComposer
 
   GeneratedColumn<bool> get appLockEnabled => $composableBuilder(
     column: $table.appLockEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get businessAddress => $composableBuilder(
+    column: $table.businessAddress,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get businessPhone => $composableBuilder(
+    column: $table.businessPhone,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get businessEmail => $composableBuilder(
+    column: $table.businessEmail,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get panNumber =>
+      $composableBuilder(column: $table.panNumber, builder: (column) => column);
+
+  GeneratedColumn<String> get vatNumber =>
+      $composableBuilder(column: $table.vatNumber, builder: (column) => column);
+
+  GeneratedColumn<int> get defaultTaxRateBps => $composableBuilder(
+    column: $table.defaultTaxRateBps,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isTaxInclusive => $composableBuilder(
+    column: $table.isTaxInclusive,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get allowNegativeStock => $composableBuilder(
+    column: $table.allowNegativeStock,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get businessLogoPath => $composableBuilder(
+    column: $table.businessLogoPath,
     builder: (column) => column,
   );
 
@@ -25672,6 +28173,15 @@ class $$WorkspaceSettingsTableTableManager
                 Value<String> dateCalendar = const Value.absent(),
                 Value<int> budgetAlertThresholdPercent = const Value.absent(),
                 Value<bool> appLockEnabled = const Value.absent(),
+                Value<String?> businessAddress = const Value.absent(),
+                Value<String?> businessPhone = const Value.absent(),
+                Value<String?> businessEmail = const Value.absent(),
+                Value<String?> panNumber = const Value.absent(),
+                Value<String?> vatNumber = const Value.absent(),
+                Value<int> defaultTaxRateBps = const Value.absent(),
+                Value<bool> isTaxInclusive = const Value.absent(),
+                Value<bool> allowNegativeStock = const Value.absent(),
+                Value<String?> businessLogoPath = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> revision = const Value.absent(),
@@ -25685,6 +28195,15 @@ class $$WorkspaceSettingsTableTableManager
                 dateCalendar: dateCalendar,
                 budgetAlertThresholdPercent: budgetAlertThresholdPercent,
                 appLockEnabled: appLockEnabled,
+                businessAddress: businessAddress,
+                businessPhone: businessPhone,
+                businessEmail: businessEmail,
+                panNumber: panNumber,
+                vatNumber: vatNumber,
+                defaultTaxRateBps: defaultTaxRateBps,
+                isTaxInclusive: isTaxInclusive,
+                allowNegativeStock: allowNegativeStock,
+                businessLogoPath: businessLogoPath,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 revision: revision,
@@ -25700,6 +28219,15 @@ class $$WorkspaceSettingsTableTableManager
                 Value<String> dateCalendar = const Value.absent(),
                 Value<int> budgetAlertThresholdPercent = const Value.absent(),
                 Value<bool> appLockEnabled = const Value.absent(),
+                Value<String?> businessAddress = const Value.absent(),
+                Value<String?> businessPhone = const Value.absent(),
+                Value<String?> businessEmail = const Value.absent(),
+                Value<String?> panNumber = const Value.absent(),
+                Value<String?> vatNumber = const Value.absent(),
+                Value<int> defaultTaxRateBps = const Value.absent(),
+                Value<bool> isTaxInclusive = const Value.absent(),
+                Value<bool> allowNegativeStock = const Value.absent(),
+                Value<String?> businessLogoPath = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
                 Value<int> revision = const Value.absent(),
@@ -25713,6 +28241,15 @@ class $$WorkspaceSettingsTableTableManager
                 dateCalendar: dateCalendar,
                 budgetAlertThresholdPercent: budgetAlertThresholdPercent,
                 appLockEnabled: appLockEnabled,
+                businessAddress: businessAddress,
+                businessPhone: businessPhone,
+                businessEmail: businessEmail,
+                panNumber: panNumber,
+                vatNumber: vatNumber,
+                defaultTaxRateBps: defaultTaxRateBps,
+                isTaxInclusive: isTaxInclusive,
+                allowNegativeStock: allowNegativeStock,
+                businessLogoPath: businessLogoPath,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 revision: revision,
@@ -25846,24 +28383,6 @@ final class $$AccountsTableReferences
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
-    );
-  }
-
-  static MultiTypedResultKey<$TransactionsTable, List<TransactionRow>>
-  _transactionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
-    db.transactions,
-    aliasName: 'accounts__id__transactions__account_id',
-  );
-
-  $$TransactionsTableProcessedTableManager get transactionsRefs {
-    final manager = $$TransactionsTableTableManager(
-      $_db,
-      $_db.transactions,
-    ).filter((f) => f.accountId.id.sqlEquals($_itemColumn<String>('id')!));
-
-    final cache = $_typedResult.readTableOrNull(_transactionsRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 
@@ -26029,31 +28548,6 @@ class $$AccountsTableFilterComposer
           ),
     );
     return composer;
-  }
-
-  Expression<bool> transactionsRefs(
-    Expression<bool> Function($$TransactionsTableFilterComposer f) f,
-  ) {
-    final $$TransactionsTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.transactions,
-      getReferencedColumn: (t) => t.accountId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$TransactionsTableFilterComposer(
-            $db: $db,
-            $table: $db.transactions,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
   }
 
   Expression<bool> recurringTransactionsRefs(
@@ -26324,31 +28818,6 @@ class $$AccountsTableAnnotationComposer
     return composer;
   }
 
-  Expression<T> transactionsRefs<T extends Object>(
-    Expression<T> Function($$TransactionsTableAnnotationComposer a) f,
-  ) {
-    final $$TransactionsTableAnnotationComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.transactions,
-      getReferencedColumn: (t) => t.accountId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$TransactionsTableAnnotationComposer(
-            $db: $db,
-            $table: $db.transactions,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-
   Expression<T> recurringTransactionsRefs<T extends Object>(
     Expression<T> Function($$RecurringTransactionsTableAnnotationComposer a) f,
   ) {
@@ -26441,7 +28910,6 @@ class $$AccountsTableTableManager
           AccountRow,
           PrefetchHooks Function({
             bool workspaceId,
-            bool transactionsRefs,
             bool recurringTransactionsRefs,
             bool paymentsRefs,
             bool journalLinesRefs,
@@ -26541,7 +29009,6 @@ class $$AccountsTableTableManager
           prefetchHooksCallback:
               ({
                 workspaceId = false,
-                transactionsRefs = false,
                 recurringTransactionsRefs = false,
                 paymentsRefs = false,
                 journalLinesRefs = false,
@@ -26549,7 +29016,6 @@ class $$AccountsTableTableManager
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
-                    if (transactionsRefs) db.transactions,
                     if (recurringTransactionsRefs) db.recurringTransactions,
                     if (paymentsRefs) db.payments,
                     if (journalLinesRefs) db.journalLines,
@@ -26588,27 +29054,6 @@ class $$AccountsTableTableManager
                       },
                   getPrefetchedDataCallback: (items) async {
                     return [
-                      if (transactionsRefs)
-                        await $_getPrefetchedData<
-                          AccountRow,
-                          $AccountsTable,
-                          TransactionRow
-                        >(
-                          currentTable: table,
-                          referencedTable: $$AccountsTableReferences
-                              ._transactionsRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$AccountsTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).transactionsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.accountId == item.id,
-                              ),
-                          typedResults: items,
-                        ),
                       if (recurringTransactionsRefs)
                         await $_getPrefetchedData<
                           AccountRow,
@@ -26694,7 +29139,6 @@ typedef $$AccountsTableProcessedTableManager =
       AccountRow,
       PrefetchHooks Function({
         bool workspaceId,
-        bool transactionsRefs,
         bool recurringTransactionsRefs,
         bool paymentsRefs,
         bool journalLinesRefs,
@@ -27481,6 +29925,9 @@ typedef $$TransactionsTableCreateCompanionBuilder =
       required String transactionType,
       required int amountPaisa,
       required String description,
+      Value<String?> notes,
+      Value<String?> destinationAccountId,
+      Value<String?> transferGroupId,
       required DateTime transactionDate,
       Value<String> status,
       Value<String?> reversedTransactionId,
@@ -27502,6 +29949,9 @@ typedef $$TransactionsTableUpdateCompanionBuilder =
       Value<String> transactionType,
       Value<int> amountPaisa,
       Value<String> description,
+      Value<String?> notes,
+      Value<String?> destinationAccountId,
+      Value<String?> transferGroupId,
       Value<DateTime> transactionDate,
       Value<String> status,
       Value<String?> reversedTransactionId,
@@ -27569,6 +30019,26 @@ final class $$TransactionsTableReferences
       manager.$state.copyWith(prefetchedData: [item]),
     );
   }
+
+  static $AccountsTable _destinationAccountIdTable(_$AppDatabase db) => db
+      .accounts
+      .createAlias('transactions__destination_account_id__accounts__id');
+
+  $$AccountsTableProcessedTableManager? get destinationAccountId {
+    final $_column = $_itemColumn<String>('destination_account_id');
+    if ($_column == null) return null;
+    final manager = $$AccountsTableTableManager(
+      $_db,
+      $_db.accounts,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(
+      _destinationAccountIdTable($_db),
+    );
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
 }
 
 class $$TransactionsTableFilterComposer
@@ -27597,6 +30067,16 @@ class $$TransactionsTableFilterComposer
 
   ColumnFilters<String> get description => $composableBuilder(
     column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get transferGroupId => $composableBuilder(
+    column: $table.transferGroupId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -27718,6 +30198,29 @@ class $$TransactionsTableFilterComposer
     );
     return composer;
   }
+
+  $$AccountsTableFilterComposer get destinationAccountId {
+    final $$AccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.destinationAccountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$TransactionsTableOrderingComposer
@@ -27746,6 +30249,16 @@ class $$TransactionsTableOrderingComposer
 
   ColumnOrderings<String> get description => $composableBuilder(
     column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get transferGroupId => $composableBuilder(
+    column: $table.transferGroupId,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -27867,6 +30380,29 @@ class $$TransactionsTableOrderingComposer
     );
     return composer;
   }
+
+  $$AccountsTableOrderingComposer get destinationAccountId {
+    final $$AccountsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.destinationAccountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableOrderingComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$TransactionsTableAnnotationComposer
@@ -27893,6 +30429,14 @@ class $$TransactionsTableAnnotationComposer
 
   GeneratedColumn<String> get description => $composableBuilder(
     column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get transferGroupId => $composableBuilder(
+    column: $table.transferGroupId,
     builder: (column) => column,
   );
 
@@ -28004,6 +30548,29 @@ class $$TransactionsTableAnnotationComposer
     );
     return composer;
   }
+
+  $$AccountsTableAnnotationComposer get destinationAccountId {
+    final $$AccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.destinationAccountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$TransactionsTableTableManager
@@ -28023,6 +30590,7 @@ class $$TransactionsTableTableManager
             bool workspaceId,
             bool accountId,
             bool categoryId,
+            bool destinationAccountId,
           })
         > {
   $$TransactionsTableTableManager(_$AppDatabase db, $TransactionsTable table)
@@ -28045,6 +30613,9 @@ class $$TransactionsTableTableManager
                 Value<String> transactionType = const Value.absent(),
                 Value<int> amountPaisa = const Value.absent(),
                 Value<String> description = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String?> destinationAccountId = const Value.absent(),
+                Value<String?> transferGroupId = const Value.absent(),
                 Value<DateTime> transactionDate = const Value.absent(),
                 Value<String> status = const Value.absent(),
                 Value<String?> reversedTransactionId = const Value.absent(),
@@ -28064,6 +30635,9 @@ class $$TransactionsTableTableManager
                 transactionType: transactionType,
                 amountPaisa: amountPaisa,
                 description: description,
+                notes: notes,
+                destinationAccountId: destinationAccountId,
+                transferGroupId: transferGroupId,
                 transactionDate: transactionDate,
                 status: status,
                 reversedTransactionId: reversedTransactionId,
@@ -28085,6 +30659,9 @@ class $$TransactionsTableTableManager
                 required String transactionType,
                 required int amountPaisa,
                 required String description,
+                Value<String?> notes = const Value.absent(),
+                Value<String?> destinationAccountId = const Value.absent(),
+                Value<String?> transferGroupId = const Value.absent(),
                 required DateTime transactionDate,
                 Value<String> status = const Value.absent(),
                 Value<String?> reversedTransactionId = const Value.absent(),
@@ -28104,6 +30681,9 @@ class $$TransactionsTableTableManager
                 transactionType: transactionType,
                 amountPaisa: amountPaisa,
                 description: description,
+                notes: notes,
+                destinationAccountId: destinationAccountId,
+                transferGroupId: transferGroupId,
                 transactionDate: transactionDate,
                 status: status,
                 reversedTransactionId: reversedTransactionId,
@@ -28125,7 +30705,12 @@ class $$TransactionsTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({workspaceId = false, accountId = false, categoryId = false}) {
+              ({
+                workspaceId = false,
+                accountId = false,
+                categoryId = false,
+                destinationAccountId = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [],
@@ -28190,6 +30775,21 @@ class $$TransactionsTableTableManager
                                   )
                                   as T;
                         }
+                        if (destinationAccountId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.destinationAccountId,
+                                    referencedTable:
+                                        $$TransactionsTableReferences
+                                            ._destinationAccountIdTable(db),
+                                    referencedColumn:
+                                        $$TransactionsTableReferences
+                                            ._destinationAccountIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
 
                         return state;
                       },
@@ -28218,6 +30818,7 @@ typedef $$TransactionsTableProcessedTableManager =
         bool workspaceId,
         bool accountId,
         bool categoryId,
+        bool destinationAccountId,
       })
     >;
 typedef $$BudgetsTableCreateCompanionBuilder =
@@ -28231,6 +30832,7 @@ typedef $$BudgetsTableCreateCompanionBuilder =
       required int year,
       required int month,
       Value<int> alertThresholdPercent,
+      Value<int> dangerThresholdPercent,
       required DateTime createdAt,
       required DateTime updatedAt,
       Value<int> revision,
@@ -28249,6 +30851,7 @@ typedef $$BudgetsTableUpdateCompanionBuilder =
       Value<int> year,
       Value<int> month,
       Value<int> alertThresholdPercent,
+      Value<int> dangerThresholdPercent,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> revision,
@@ -28337,6 +30940,11 @@ class $$BudgetsTableFilterComposer
 
   ColumnFilters<int> get alertThresholdPercent => $composableBuilder(
     column: $table.alertThresholdPercent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get dangerThresholdPercent => $composableBuilder(
+    column: $table.dangerThresholdPercent,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -28456,6 +31064,11 @@ class $$BudgetsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get dangerThresholdPercent => $composableBuilder(
+    column: $table.dangerThresholdPercent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -28564,6 +31177,11 @@ class $$BudgetsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<int> get dangerThresholdPercent => $composableBuilder(
+    column: $table.dangerThresholdPercent,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
@@ -28665,6 +31283,7 @@ class $$BudgetsTableTableManager
                 Value<int> year = const Value.absent(),
                 Value<int> month = const Value.absent(),
                 Value<int> alertThresholdPercent = const Value.absent(),
+                Value<int> dangerThresholdPercent = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> revision = const Value.absent(),
@@ -28681,6 +31300,7 @@ class $$BudgetsTableTableManager
                 year: year,
                 month: month,
                 alertThresholdPercent: alertThresholdPercent,
+                dangerThresholdPercent: dangerThresholdPercent,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 revision: revision,
@@ -28699,6 +31319,7 @@ class $$BudgetsTableTableManager
                 required int year,
                 required int month,
                 Value<int> alertThresholdPercent = const Value.absent(),
+                Value<int> dangerThresholdPercent = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
                 Value<int> revision = const Value.absent(),
@@ -28715,6 +31336,7 @@ class $$BudgetsTableTableManager
                 year: year,
                 month: month,
                 alertThresholdPercent: alertThresholdPercent,
+                dangerThresholdPercent: dangerThresholdPercent,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 revision: revision,
@@ -29252,6 +31874,7 @@ typedef $$RecurringTransactionsTableCreateCompanionBuilder =
       required String description,
       required String frequency,
       required DateTime nextDueDate,
+      Value<DateTime?> lastGeneratedDueDate,
       Value<bool> isActive,
       required DateTime createdAt,
       required DateTime updatedAt,
@@ -29271,6 +31894,7 @@ typedef $$RecurringTransactionsTableUpdateCompanionBuilder =
       Value<String> description,
       Value<String> frequency,
       Value<DateTime> nextDueDate,
+      Value<DateTime?> lastGeneratedDueDate,
       Value<bool> isActive,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
@@ -29381,6 +32005,11 @@ class $$RecurringTransactionsTableFilterComposer
 
   ColumnFilters<DateTime> get nextDueDate => $composableBuilder(
     column: $table.nextDueDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastGeneratedDueDate => $composableBuilder(
+    column: $table.lastGeneratedDueDate,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -29523,6 +32152,11 @@ class $$RecurringTransactionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<DateTime> get lastGeneratedDueDate => $composableBuilder(
+    column: $table.lastGeneratedDueDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get isActive => $composableBuilder(
     column: $table.isActive,
     builder: (column) => ColumnOrderings(column),
@@ -29655,6 +32289,11 @@ class $$RecurringTransactionsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get nextDueDate => $composableBuilder(
     column: $table.nextDueDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastGeneratedDueDate => $composableBuilder(
+    column: $table.lastGeneratedDueDate,
     builder: (column) => column,
   );
 
@@ -29800,6 +32439,7 @@ class $$RecurringTransactionsTableTableManager
                 Value<String> description = const Value.absent(),
                 Value<String> frequency = const Value.absent(),
                 Value<DateTime> nextDueDate = const Value.absent(),
+                Value<DateTime?> lastGeneratedDueDate = const Value.absent(),
                 Value<bool> isActive = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
@@ -29817,6 +32457,7 @@ class $$RecurringTransactionsTableTableManager
                 description: description,
                 frequency: frequency,
                 nextDueDate: nextDueDate,
+                lastGeneratedDueDate: lastGeneratedDueDate,
                 isActive: isActive,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -29836,6 +32477,7 @@ class $$RecurringTransactionsTableTableManager
                 required String description,
                 required String frequency,
                 required DateTime nextDueDate,
+                Value<DateTime?> lastGeneratedDueDate = const Value.absent(),
                 Value<bool> isActive = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
@@ -29853,6 +32495,7 @@ class $$RecurringTransactionsTableTableManager
                 description: description,
                 frequency: frequency,
                 nextDueDate: nextDueDate,
+                lastGeneratedDueDate: lastGeneratedDueDate,
                 isActive: isActive,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -29972,8 +32615,12 @@ typedef $$CustomersTableCreateCompanionBuilder =
       required String name,
       Value<String?> phone,
       Value<String?> address,
+      Value<String?> email,
       Value<int> openingBalancePaisa,
       Value<int> receivableBalancePaisa,
+      Value<int?> creditLimitPaisa,
+      Value<bool> isArchived,
+      Value<String?> notes,
       required DateTime createdAt,
       required DateTime updatedAt,
       Value<int> revision,
@@ -29988,8 +32635,12 @@ typedef $$CustomersTableUpdateCompanionBuilder =
       Value<String> name,
       Value<String?> phone,
       Value<String?> address,
+      Value<String?> email,
       Value<int> openingBalancePaisa,
       Value<int> receivableBalancePaisa,
+      Value<int?> creditLimitPaisa,
+      Value<bool> isArchived,
+      Value<String?> notes,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> revision,
@@ -30085,6 +32736,11 @@ class $$CustomersTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<int> get openingBalancePaisa => $composableBuilder(
     column: $table.openingBalancePaisa,
     builder: (column) => ColumnFilters(column),
@@ -30092,6 +32748,21 @@ class $$CustomersTableFilterComposer
 
   ColumnFilters<int> get receivableBalancePaisa => $composableBuilder(
     column: $table.receivableBalancePaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get creditLimitPaisa => $composableBuilder(
+    column: $table.creditLimitPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -30223,6 +32894,11 @@ class $$CustomersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get openingBalancePaisa => $composableBuilder(
     column: $table.openingBalancePaisa,
     builder: (column) => ColumnOrderings(column),
@@ -30230,6 +32906,21 @@ class $$CustomersTableOrderingComposer
 
   ColumnOrderings<int> get receivableBalancePaisa => $composableBuilder(
     column: $table.receivableBalancePaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get creditLimitPaisa => $composableBuilder(
+    column: $table.creditLimitPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -30303,6 +32994,9 @@ class $$CustomersTableAnnotationComposer
   GeneratedColumn<String> get address =>
       $composableBuilder(column: $table.address, builder: (column) => column);
 
+  GeneratedColumn<String> get email =>
+      $composableBuilder(column: $table.email, builder: (column) => column);
+
   GeneratedColumn<int> get openingBalancePaisa => $composableBuilder(
     column: $table.openingBalancePaisa,
     builder: (column) => column,
@@ -30312,6 +33006,19 @@ class $$CustomersTableAnnotationComposer
     column: $table.receivableBalancePaisa,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get creditLimitPaisa => $composableBuilder(
+    column: $table.creditLimitPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -30441,8 +33148,12 @@ class $$CustomersTableTableManager
                 Value<String> name = const Value.absent(),
                 Value<String?> phone = const Value.absent(),
                 Value<String?> address = const Value.absent(),
+                Value<String?> email = const Value.absent(),
                 Value<int> openingBalancePaisa = const Value.absent(),
                 Value<int> receivableBalancePaisa = const Value.absent(),
+                Value<int?> creditLimitPaisa = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> revision = const Value.absent(),
@@ -30455,8 +33166,12 @@ class $$CustomersTableTableManager
                 name: name,
                 phone: phone,
                 address: address,
+                email: email,
                 openingBalancePaisa: openingBalancePaisa,
                 receivableBalancePaisa: receivableBalancePaisa,
+                creditLimitPaisa: creditLimitPaisa,
+                isArchived: isArchived,
+                notes: notes,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 revision: revision,
@@ -30471,8 +33186,12 @@ class $$CustomersTableTableManager
                 required String name,
                 Value<String?> phone = const Value.absent(),
                 Value<String?> address = const Value.absent(),
+                Value<String?> email = const Value.absent(),
                 Value<int> openingBalancePaisa = const Value.absent(),
                 Value<int> receivableBalancePaisa = const Value.absent(),
+                Value<int?> creditLimitPaisa = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
                 Value<int> revision = const Value.absent(),
@@ -30485,8 +33204,12 @@ class $$CustomersTableTableManager
                 name: name,
                 phone: phone,
                 address: address,
+                email: email,
                 openingBalancePaisa: openingBalancePaisa,
                 receivableBalancePaisa: receivableBalancePaisa,
+                creditLimitPaisa: creditLimitPaisa,
+                isArchived: isArchived,
+                notes: notes,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 revision: revision,
@@ -30623,8 +33346,11 @@ typedef $$SuppliersTableCreateCompanionBuilder =
       required String name,
       Value<String?> phone,
       Value<String?> address,
+      Value<String?> email,
       Value<int> openingBalancePaisa,
       Value<int> payableBalancePaisa,
+      Value<bool> isArchived,
+      Value<String?> notes,
       required DateTime createdAt,
       required DateTime updatedAt,
       Value<int> revision,
@@ -30639,8 +33365,11 @@ typedef $$SuppliersTableUpdateCompanionBuilder =
       Value<String> name,
       Value<String?> phone,
       Value<String?> address,
+      Value<String?> email,
       Value<int> openingBalancePaisa,
       Value<int> payableBalancePaisa,
+      Value<bool> isArchived,
+      Value<String?> notes,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> revision,
@@ -30736,6 +33465,11 @@ class $$SuppliersTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<int> get openingBalancePaisa => $composableBuilder(
     column: $table.openingBalancePaisa,
     builder: (column) => ColumnFilters(column),
@@ -30743,6 +33477,16 @@ class $$SuppliersTableFilterComposer
 
   ColumnFilters<int> get payableBalancePaisa => $composableBuilder(
     column: $table.payableBalancePaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -30874,6 +33618,11 @@ class $$SuppliersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get openingBalancePaisa => $composableBuilder(
     column: $table.openingBalancePaisa,
     builder: (column) => ColumnOrderings(column),
@@ -30881,6 +33630,16 @@ class $$SuppliersTableOrderingComposer
 
   ColumnOrderings<int> get payableBalancePaisa => $composableBuilder(
     column: $table.payableBalancePaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -30954,6 +33713,9 @@ class $$SuppliersTableAnnotationComposer
   GeneratedColumn<String> get address =>
       $composableBuilder(column: $table.address, builder: (column) => column);
 
+  GeneratedColumn<String> get email =>
+      $composableBuilder(column: $table.email, builder: (column) => column);
+
   GeneratedColumn<int> get openingBalancePaisa => $composableBuilder(
     column: $table.openingBalancePaisa,
     builder: (column) => column,
@@ -30963,6 +33725,14 @@ class $$SuppliersTableAnnotationComposer
     column: $table.payableBalancePaisa,
     builder: (column) => column,
   );
+
+  GeneratedColumn<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -31092,8 +33862,11 @@ class $$SuppliersTableTableManager
                 Value<String> name = const Value.absent(),
                 Value<String?> phone = const Value.absent(),
                 Value<String?> address = const Value.absent(),
+                Value<String?> email = const Value.absent(),
                 Value<int> openingBalancePaisa = const Value.absent(),
                 Value<int> payableBalancePaisa = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> revision = const Value.absent(),
@@ -31106,8 +33879,11 @@ class $$SuppliersTableTableManager
                 name: name,
                 phone: phone,
                 address: address,
+                email: email,
                 openingBalancePaisa: openingBalancePaisa,
                 payableBalancePaisa: payableBalancePaisa,
+                isArchived: isArchived,
+                notes: notes,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 revision: revision,
@@ -31122,8 +33898,11 @@ class $$SuppliersTableTableManager
                 required String name,
                 Value<String?> phone = const Value.absent(),
                 Value<String?> address = const Value.absent(),
+                Value<String?> email = const Value.absent(),
                 Value<int> openingBalancePaisa = const Value.absent(),
                 Value<int> payableBalancePaisa = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
                 Value<int> revision = const Value.absent(),
@@ -31136,8 +33915,11 @@ class $$SuppliersTableTableManager
                 name: name,
                 phone: phone,
                 address: address,
+                email: email,
                 openingBalancePaisa: openingBalancePaisa,
                 payableBalancePaisa: payableBalancePaisa,
+                isArchived: isArchived,
+                notes: notes,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 revision: revision,
@@ -31272,11 +34054,17 @@ typedef $$ProductsTableCreateCompanionBuilder =
       required String id,
       required String workspaceId,
       Value<String?> sku,
+      Value<String?> barcode,
+      Value<String?> categoryName,
       required String name,
       Value<String> unit,
       Value<int> costPricePaisa,
       Value<int> sellingPricePaisa,
       Value<int> reorderLevel,
+      Value<String?> description,
+      Value<String?> imagePath,
+      Value<bool> isTaxable,
+      Value<bool> isArchived,
       required DateTime createdAt,
       required DateTime updatedAt,
       Value<int> revision,
@@ -31289,11 +34077,17 @@ typedef $$ProductsTableUpdateCompanionBuilder =
       Value<String> id,
       Value<String> workspaceId,
       Value<String?> sku,
+      Value<String?> barcode,
+      Value<String?> categoryName,
       Value<String> name,
       Value<String> unit,
       Value<int> costPricePaisa,
       Value<int> sellingPricePaisa,
       Value<int> reorderLevel,
+      Value<String?> description,
+      Value<String?> imagePath,
+      Value<bool> isTaxable,
+      Value<bool> isArchived,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> revision,
@@ -31397,6 +34191,16 @@ class $$ProductsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get barcode => $composableBuilder(
+    column: $table.barcode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categoryName => $composableBuilder(
+    column: $table.categoryName,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get name => $composableBuilder(
     column: $table.name,
     builder: (column) => ColumnFilters(column),
@@ -31419,6 +34223,26 @@ class $$ProductsTableFilterComposer
 
   ColumnFilters<int> get reorderLevel => $composableBuilder(
     column: $table.reorderLevel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get imagePath => $composableBuilder(
+    column: $table.imagePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isTaxable => $composableBuilder(
+    column: $table.isTaxable,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -31565,6 +34389,16 @@ class $$ProductsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get barcode => $composableBuilder(
+    column: $table.barcode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get categoryName => $composableBuilder(
+    column: $table.categoryName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get name => $composableBuilder(
     column: $table.name,
     builder: (column) => ColumnOrderings(column),
@@ -31587,6 +34421,26 @@ class $$ProductsTableOrderingComposer
 
   ColumnOrderings<int> get reorderLevel => $composableBuilder(
     column: $table.reorderLevel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get imagePath => $composableBuilder(
+    column: $table.imagePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isTaxable => $composableBuilder(
+    column: $table.isTaxable,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -31654,6 +34508,14 @@ class $$ProductsTableAnnotationComposer
   GeneratedColumn<String> get sku =>
       $composableBuilder(column: $table.sku, builder: (column) => column);
 
+  GeneratedColumn<String> get barcode =>
+      $composableBuilder(column: $table.barcode, builder: (column) => column);
+
+  GeneratedColumn<String> get categoryName => $composableBuilder(
+    column: $table.categoryName,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get name =>
       $composableBuilder(column: $table.name, builder: (column) => column);
 
@@ -31672,6 +34534,22 @@ class $$ProductsTableAnnotationComposer
 
   GeneratedColumn<int> get reorderLevel => $composableBuilder(
     column: $table.reorderLevel,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get imagePath =>
+      $composableBuilder(column: $table.imagePath, builder: (column) => column);
+
+  GeneratedColumn<bool> get isTaxable =>
+      $composableBuilder(column: $table.isTaxable, builder: (column) => column);
+
+  GeneratedColumn<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
     builder: (column) => column,
   );
 
@@ -31827,11 +34705,17 @@ class $$ProductsTableTableManager
                 Value<String> id = const Value.absent(),
                 Value<String> workspaceId = const Value.absent(),
                 Value<String?> sku = const Value.absent(),
+                Value<String?> barcode = const Value.absent(),
+                Value<String?> categoryName = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String> unit = const Value.absent(),
                 Value<int> costPricePaisa = const Value.absent(),
                 Value<int> sellingPricePaisa = const Value.absent(),
                 Value<int> reorderLevel = const Value.absent(),
+                Value<String?> description = const Value.absent(),
+                Value<String?> imagePath = const Value.absent(),
+                Value<bool> isTaxable = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> revision = const Value.absent(),
@@ -31842,11 +34726,17 @@ class $$ProductsTableTableManager
                 id: id,
                 workspaceId: workspaceId,
                 sku: sku,
+                barcode: barcode,
+                categoryName: categoryName,
                 name: name,
                 unit: unit,
                 costPricePaisa: costPricePaisa,
                 sellingPricePaisa: sellingPricePaisa,
                 reorderLevel: reorderLevel,
+                description: description,
+                imagePath: imagePath,
+                isTaxable: isTaxable,
+                isArchived: isArchived,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 revision: revision,
@@ -31859,11 +34749,17 @@ class $$ProductsTableTableManager
                 required String id,
                 required String workspaceId,
                 Value<String?> sku = const Value.absent(),
+                Value<String?> barcode = const Value.absent(),
+                Value<String?> categoryName = const Value.absent(),
                 required String name,
                 Value<String> unit = const Value.absent(),
                 Value<int> costPricePaisa = const Value.absent(),
                 Value<int> sellingPricePaisa = const Value.absent(),
                 Value<int> reorderLevel = const Value.absent(),
+                Value<String?> description = const Value.absent(),
+                Value<String?> imagePath = const Value.absent(),
+                Value<bool> isTaxable = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
                 Value<int> revision = const Value.absent(),
@@ -31874,11 +34770,17 @@ class $$ProductsTableTableManager
                 id: id,
                 workspaceId: workspaceId,
                 sku: sku,
+                barcode: barcode,
+                categoryName: categoryName,
                 name: name,
                 unit: unit,
                 costPricePaisa: costPricePaisa,
                 sellingPricePaisa: sellingPricePaisa,
                 reorderLevel: reorderLevel,
+                description: description,
+                imagePath: imagePath,
+                isTaxable: isTaxable,
+                isArchived: isArchived,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 revision: revision,
@@ -32038,6 +34940,7 @@ typedef $$InventoryTableCreateCompanionBuilder =
       required String workspaceId,
       required String productId,
       Value<int> quantityOnHand,
+      Value<int> weightedAvgCostPaisa,
       required DateTime createdAt,
       required DateTime updatedAt,
       Value<int> revision,
@@ -32051,6 +34954,7 @@ typedef $$InventoryTableUpdateCompanionBuilder =
       Value<String> workspaceId,
       Value<String> productId,
       Value<int> quantityOnHand,
+      Value<int> weightedAvgCostPaisa,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> revision,
@@ -32114,6 +35018,11 @@ class $$InventoryTableFilterComposer
 
   ColumnFilters<int> get quantityOnHand => $composableBuilder(
     column: $table.quantityOnHand,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weightedAvgCostPaisa => $composableBuilder(
+    column: $table.weightedAvgCostPaisa,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -32208,6 +35117,11 @@ class $$InventoryTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get weightedAvgCostPaisa => $composableBuilder(
+    column: $table.weightedAvgCostPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -32294,6 +35208,11 @@ class $$InventoryTableAnnotationComposer
 
   GeneratedColumn<int> get quantityOnHand => $composableBuilder(
     column: $table.quantityOnHand,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get weightedAvgCostPaisa => $composableBuilder(
+    column: $table.weightedAvgCostPaisa,
     builder: (column) => column,
   );
 
@@ -32393,6 +35312,7 @@ class $$InventoryTableTableManager
                 Value<String> workspaceId = const Value.absent(),
                 Value<String> productId = const Value.absent(),
                 Value<int> quantityOnHand = const Value.absent(),
+                Value<int> weightedAvgCostPaisa = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> revision = const Value.absent(),
@@ -32404,6 +35324,7 @@ class $$InventoryTableTableManager
                 workspaceId: workspaceId,
                 productId: productId,
                 quantityOnHand: quantityOnHand,
+                weightedAvgCostPaisa: weightedAvgCostPaisa,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 revision: revision,
@@ -32417,6 +35338,7 @@ class $$InventoryTableTableManager
                 required String workspaceId,
                 required String productId,
                 Value<int> quantityOnHand = const Value.absent(),
+                Value<int> weightedAvgCostPaisa = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
                 Value<int> revision = const Value.absent(),
@@ -32428,6 +35350,7 @@ class $$InventoryTableTableManager
                 workspaceId: workspaceId,
                 productId: productId,
                 quantityOnHand: quantityOnHand,
+                weightedAvgCostPaisa: weightedAvgCostPaisa,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 revision: revision,
@@ -32522,8 +35445,10 @@ typedef $$StockMovementsTableCreateCompanionBuilder =
       required String productId,
       required String movementType,
       required int quantityDelta,
+      Value<int> unitCostPaisa,
       Value<String?> referenceType,
       Value<String?> referenceId,
+      Value<String?> notes,
       required DateTime occurredAt,
       required DateTime createdAt,
       required DateTime updatedAt,
@@ -32539,8 +35464,10 @@ typedef $$StockMovementsTableUpdateCompanionBuilder =
       Value<String> productId,
       Value<String> movementType,
       Value<int> quantityDelta,
+      Value<int> unitCostPaisa,
       Value<String?> referenceType,
       Value<String?> referenceId,
+      Value<String?> notes,
       Value<DateTime> occurredAt,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
@@ -32618,6 +35545,11 @@ class $$StockMovementsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get unitCostPaisa => $composableBuilder(
+    column: $table.unitCostPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get referenceType => $composableBuilder(
     column: $table.referenceType,
     builder: (column) => ColumnFilters(column),
@@ -32625,6 +35557,11 @@ class $$StockMovementsTableFilterComposer
 
   ColumnFilters<String> get referenceId => $composableBuilder(
     column: $table.referenceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -32729,6 +35666,11 @@ class $$StockMovementsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get unitCostPaisa => $composableBuilder(
+    column: $table.unitCostPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get referenceType => $composableBuilder(
     column: $table.referenceType,
     builder: (column) => ColumnOrderings(column),
@@ -32736,6 +35678,11 @@ class $$StockMovementsTableOrderingComposer
 
   ColumnOrderings<String> get referenceId => $composableBuilder(
     column: $table.referenceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -32838,6 +35785,11 @@ class $$StockMovementsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<int> get unitCostPaisa => $composableBuilder(
+    column: $table.unitCostPaisa,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get referenceType => $composableBuilder(
     column: $table.referenceType,
     builder: (column) => column,
@@ -32847,6 +35799,9 @@ class $$StockMovementsTableAnnotationComposer
     column: $table.referenceId,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
 
   GeneratedColumn<DateTime> get occurredAt => $composableBuilder(
     column: $table.occurredAt,
@@ -32952,8 +35907,10 @@ class $$StockMovementsTableTableManager
                 Value<String> productId = const Value.absent(),
                 Value<String> movementType = const Value.absent(),
                 Value<int> quantityDelta = const Value.absent(),
+                Value<int> unitCostPaisa = const Value.absent(),
                 Value<String?> referenceType = const Value.absent(),
                 Value<String?> referenceId = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
                 Value<DateTime> occurredAt = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
@@ -32967,8 +35924,10 @@ class $$StockMovementsTableTableManager
                 productId: productId,
                 movementType: movementType,
                 quantityDelta: quantityDelta,
+                unitCostPaisa: unitCostPaisa,
                 referenceType: referenceType,
                 referenceId: referenceId,
+                notes: notes,
                 occurredAt: occurredAt,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -32984,8 +35943,10 @@ class $$StockMovementsTableTableManager
                 required String productId,
                 required String movementType,
                 required int quantityDelta,
+                Value<int> unitCostPaisa = const Value.absent(),
                 Value<String?> referenceType = const Value.absent(),
                 Value<String?> referenceId = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
                 required DateTime occurredAt,
                 required DateTime createdAt,
                 required DateTime updatedAt,
@@ -32999,8 +35960,10 @@ class $$StockMovementsTableTableManager
                 productId: productId,
                 movementType: movementType,
                 quantityDelta: quantityDelta,
+                unitCostPaisa: unitCostPaisa,
                 referenceType: referenceType,
                 referenceId: referenceId,
+                notes: notes,
                 occurredAt: occurredAt,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -33099,10 +36062,18 @@ typedef $$InvoicesTableCreateCompanionBuilder =
       Value<String?> supplierId,
       required String invoiceNumber,
       required String invoiceType,
+      Value<int> subtotalPaisa,
+      Value<int> discountPaisa,
+      Value<int> taxAmountPaisa,
+      Value<int> taxRateBasisPoints,
+      Value<bool> isTaxInclusive,
       required int totalAmountPaisa,
       Value<int> paidAmountPaisa,
       Value<int> outstandingAmountPaisa,
       Value<String> status,
+      Value<String?> notes,
+      Value<String?> paymentTerms,
+      Value<String?> parentInvoiceId,
       required DateTime issuedAt,
       Value<DateTime?> dueAt,
       required String idempotencyKey,
@@ -33121,10 +36092,18 @@ typedef $$InvoicesTableUpdateCompanionBuilder =
       Value<String?> supplierId,
       Value<String> invoiceNumber,
       Value<String> invoiceType,
+      Value<int> subtotalPaisa,
+      Value<int> discountPaisa,
+      Value<int> taxAmountPaisa,
+      Value<int> taxRateBasisPoints,
+      Value<bool> isTaxInclusive,
       Value<int> totalAmountPaisa,
       Value<int> paidAmountPaisa,
       Value<int> outstandingAmountPaisa,
       Value<String> status,
+      Value<String?> notes,
+      Value<String?> paymentTerms,
+      Value<String?> parentInvoiceId,
       Value<DateTime> issuedAt,
       Value<DateTime?> dueAt,
       Value<String> idempotencyKey,
@@ -33252,6 +36231,31 @@ class $$InvoicesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get subtotalPaisa => $composableBuilder(
+    column: $table.subtotalPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get taxAmountPaisa => $composableBuilder(
+    column: $table.taxAmountPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get taxRateBasisPoints => $composableBuilder(
+    column: $table.taxRateBasisPoints,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isTaxInclusive => $composableBuilder(
+    column: $table.isTaxInclusive,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<int> get totalAmountPaisa => $composableBuilder(
     column: $table.totalAmountPaisa,
     builder: (column) => ColumnFilters(column),
@@ -33269,6 +36273,21 @@ class $$InvoicesTableFilterComposer
 
   ColumnFilters<String> get status => $composableBuilder(
     column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentTerms => $composableBuilder(
+    column: $table.paymentTerms,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get parentInvoiceId => $composableBuilder(
+    column: $table.parentInvoiceId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -33456,6 +36475,31 @@ class $$InvoicesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get subtotalPaisa => $composableBuilder(
+    column: $table.subtotalPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get taxAmountPaisa => $composableBuilder(
+    column: $table.taxAmountPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get taxRateBasisPoints => $composableBuilder(
+    column: $table.taxRateBasisPoints,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isTaxInclusive => $composableBuilder(
+    column: $table.isTaxInclusive,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get totalAmountPaisa => $composableBuilder(
     column: $table.totalAmountPaisa,
     builder: (column) => ColumnOrderings(column),
@@ -33473,6 +36517,21 @@ class $$InvoicesTableOrderingComposer
 
   ColumnOrderings<String> get status => $composableBuilder(
     column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentTerms => $composableBuilder(
+    column: $table.paymentTerms,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get parentInvoiceId => $composableBuilder(
+    column: $table.parentInvoiceId,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -33608,6 +36667,31 @@ class $$InvoicesTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<int> get subtotalPaisa => $composableBuilder(
+    column: $table.subtotalPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get taxAmountPaisa => $composableBuilder(
+    column: $table.taxAmountPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get taxRateBasisPoints => $composableBuilder(
+    column: $table.taxRateBasisPoints,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isTaxInclusive => $composableBuilder(
+    column: $table.isTaxInclusive,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get totalAmountPaisa => $composableBuilder(
     column: $table.totalAmountPaisa,
     builder: (column) => column,
@@ -33625,6 +36709,19 @@ class $$InvoicesTableAnnotationComposer
 
   GeneratedColumn<String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get paymentTerms => $composableBuilder(
+    column: $table.paymentTerms,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get parentInvoiceId => $composableBuilder(
+    column: $table.parentInvoiceId,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get issuedAt =>
       $composableBuilder(column: $table.issuedAt, builder: (column) => column);
@@ -33814,10 +36911,18 @@ class $$InvoicesTableTableManager
                 Value<String?> supplierId = const Value.absent(),
                 Value<String> invoiceNumber = const Value.absent(),
                 Value<String> invoiceType = const Value.absent(),
+                Value<int> subtotalPaisa = const Value.absent(),
+                Value<int> discountPaisa = const Value.absent(),
+                Value<int> taxAmountPaisa = const Value.absent(),
+                Value<int> taxRateBasisPoints = const Value.absent(),
+                Value<bool> isTaxInclusive = const Value.absent(),
                 Value<int> totalAmountPaisa = const Value.absent(),
                 Value<int> paidAmountPaisa = const Value.absent(),
                 Value<int> outstandingAmountPaisa = const Value.absent(),
                 Value<String> status = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String?> paymentTerms = const Value.absent(),
+                Value<String?> parentInvoiceId = const Value.absent(),
                 Value<DateTime> issuedAt = const Value.absent(),
                 Value<DateTime?> dueAt = const Value.absent(),
                 Value<String> idempotencyKey = const Value.absent(),
@@ -33834,10 +36939,18 @@ class $$InvoicesTableTableManager
                 supplierId: supplierId,
                 invoiceNumber: invoiceNumber,
                 invoiceType: invoiceType,
+                subtotalPaisa: subtotalPaisa,
+                discountPaisa: discountPaisa,
+                taxAmountPaisa: taxAmountPaisa,
+                taxRateBasisPoints: taxRateBasisPoints,
+                isTaxInclusive: isTaxInclusive,
                 totalAmountPaisa: totalAmountPaisa,
                 paidAmountPaisa: paidAmountPaisa,
                 outstandingAmountPaisa: outstandingAmountPaisa,
                 status: status,
+                notes: notes,
+                paymentTerms: paymentTerms,
+                parentInvoiceId: parentInvoiceId,
                 issuedAt: issuedAt,
                 dueAt: dueAt,
                 idempotencyKey: idempotencyKey,
@@ -33856,10 +36969,18 @@ class $$InvoicesTableTableManager
                 Value<String?> supplierId = const Value.absent(),
                 required String invoiceNumber,
                 required String invoiceType,
+                Value<int> subtotalPaisa = const Value.absent(),
+                Value<int> discountPaisa = const Value.absent(),
+                Value<int> taxAmountPaisa = const Value.absent(),
+                Value<int> taxRateBasisPoints = const Value.absent(),
+                Value<bool> isTaxInclusive = const Value.absent(),
                 required int totalAmountPaisa,
                 Value<int> paidAmountPaisa = const Value.absent(),
                 Value<int> outstandingAmountPaisa = const Value.absent(),
                 Value<String> status = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String?> paymentTerms = const Value.absent(),
+                Value<String?> parentInvoiceId = const Value.absent(),
                 required DateTime issuedAt,
                 Value<DateTime?> dueAt = const Value.absent(),
                 required String idempotencyKey,
@@ -33876,10 +36997,18 @@ class $$InvoicesTableTableManager
                 supplierId: supplierId,
                 invoiceNumber: invoiceNumber,
                 invoiceType: invoiceType,
+                subtotalPaisa: subtotalPaisa,
+                discountPaisa: discountPaisa,
+                taxAmountPaisa: taxAmountPaisa,
+                taxRateBasisPoints: taxRateBasisPoints,
+                isTaxInclusive: isTaxInclusive,
                 totalAmountPaisa: totalAmountPaisa,
                 paidAmountPaisa: paidAmountPaisa,
                 outstandingAmountPaisa: outstandingAmountPaisa,
                 status: status,
+                notes: notes,
+                paymentTerms: paymentTerms,
+                parentInvoiceId: parentInvoiceId,
                 issuedAt: issuedAt,
                 dueAt: dueAt,
                 idempotencyKey: idempotencyKey,
@@ -34051,6 +37180,10 @@ typedef $$InvoiceItemsTableCreateCompanionBuilder =
       required String itemName,
       required int quantity,
       required int unitPricePaisa,
+      Value<int> discountPaisa,
+      Value<int> taxAmountPaisa,
+      Value<bool> isTaxable,
+      Value<int> costPriceAtSalePaisa,
       required int lineTotalPaisa,
       required DateTime createdAt,
       required DateTime updatedAt,
@@ -34068,6 +37201,10 @@ typedef $$InvoiceItemsTableUpdateCompanionBuilder =
       Value<String> itemName,
       Value<int> quantity,
       Value<int> unitPricePaisa,
+      Value<int> discountPaisa,
+      Value<int> taxAmountPaisa,
+      Value<bool> isTaxable,
+      Value<int> costPriceAtSalePaisa,
       Value<int> lineTotalPaisa,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
@@ -34159,6 +37296,26 @@ class $$InvoiceItemsTableFilterComposer
 
   ColumnFilters<int> get unitPricePaisa => $composableBuilder(
     column: $table.unitPricePaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get taxAmountPaisa => $composableBuilder(
+    column: $table.taxAmountPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isTaxable => $composableBuilder(
+    column: $table.isTaxable,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get costPriceAtSalePaisa => $composableBuilder(
+    column: $table.costPriceAtSalePaisa,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -34291,6 +37448,26 @@ class $$InvoiceItemsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get taxAmountPaisa => $composableBuilder(
+    column: $table.taxAmountPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isTaxable => $composableBuilder(
+    column: $table.isTaxable,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get costPriceAtSalePaisa => $composableBuilder(
+    column: $table.costPriceAtSalePaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get lineTotalPaisa => $composableBuilder(
     column: $table.lineTotalPaisa,
     builder: (column) => ColumnOrderings(column),
@@ -34411,6 +37588,24 @@ class $$InvoiceItemsTableAnnotationComposer
 
   GeneratedColumn<int> get unitPricePaisa => $composableBuilder(
     column: $table.unitPricePaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get taxAmountPaisa => $composableBuilder(
+    column: $table.taxAmountPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isTaxable =>
+      $composableBuilder(column: $table.isTaxable, builder: (column) => column);
+
+  GeneratedColumn<int> get costPriceAtSalePaisa => $composableBuilder(
+    column: $table.costPriceAtSalePaisa,
     builder: (column) => column,
   );
 
@@ -34545,6 +37740,10 @@ class $$InvoiceItemsTableTableManager
                 Value<String> itemName = const Value.absent(),
                 Value<int> quantity = const Value.absent(),
                 Value<int> unitPricePaisa = const Value.absent(),
+                Value<int> discountPaisa = const Value.absent(),
+                Value<int> taxAmountPaisa = const Value.absent(),
+                Value<bool> isTaxable = const Value.absent(),
+                Value<int> costPriceAtSalePaisa = const Value.absent(),
                 Value<int> lineTotalPaisa = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
@@ -34560,6 +37759,10 @@ class $$InvoiceItemsTableTableManager
                 itemName: itemName,
                 quantity: quantity,
                 unitPricePaisa: unitPricePaisa,
+                discountPaisa: discountPaisa,
+                taxAmountPaisa: taxAmountPaisa,
+                isTaxable: isTaxable,
+                costPriceAtSalePaisa: costPriceAtSalePaisa,
                 lineTotalPaisa: lineTotalPaisa,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -34577,6 +37780,10 @@ class $$InvoiceItemsTableTableManager
                 required String itemName,
                 required int quantity,
                 required int unitPricePaisa,
+                Value<int> discountPaisa = const Value.absent(),
+                Value<int> taxAmountPaisa = const Value.absent(),
+                Value<bool> isTaxable = const Value.absent(),
+                Value<int> costPriceAtSalePaisa = const Value.absent(),
                 required int lineTotalPaisa,
                 required DateTime createdAt,
                 required DateTime updatedAt,
@@ -34592,6 +37799,10 @@ class $$InvoiceItemsTableTableManager
                 itemName: itemName,
                 quantity: quantity,
                 unitPricePaisa: unitPricePaisa,
+                discountPaisa: discountPaisa,
+                taxAmountPaisa: taxAmountPaisa,
+                isTaxable: isTaxable,
+                costPriceAtSalePaisa: costPriceAtSalePaisa,
                 lineTotalPaisa: lineTotalPaisa,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -34709,6 +37920,9 @@ typedef $$PaymentsTableCreateCompanionBuilder =
       Value<String?> supplierId,
       required String accountId,
       required String paymentDirection,
+      Value<String> paymentMethod,
+      Value<String> paymentCategory,
+      Value<String?> transactionId,
       required int amountPaisa,
       required DateTime paidAt,
       Value<String?> notes,
@@ -34729,6 +37943,9 @@ typedef $$PaymentsTableUpdateCompanionBuilder =
       Value<String?> supplierId,
       Value<String> accountId,
       Value<String> paymentDirection,
+      Value<String> paymentMethod,
+      Value<String> paymentCategory,
+      Value<String?> transactionId,
       Value<int> amountPaisa,
       Value<DateTime> paidAt,
       Value<String?> notes,
@@ -34847,6 +38064,21 @@ class $$PaymentsTableFilterComposer
 
   ColumnFilters<String> get paymentDirection => $composableBuilder(
     column: $table.paymentDirection,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentCategory => $composableBuilder(
+    column: $table.paymentCategory,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get transactionId => $composableBuilder(
+    column: $table.transactionId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -35030,6 +38262,21 @@ class $$PaymentsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentCategory => $composableBuilder(
+    column: $table.paymentCategory,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get transactionId => $composableBuilder(
+    column: $table.transactionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get amountPaisa => $composableBuilder(
     column: $table.amountPaisa,
     builder: (column) => ColumnOrderings(column),
@@ -35205,6 +38452,21 @@ class $$PaymentsTableAnnotationComposer
 
   GeneratedColumn<String> get paymentDirection => $composableBuilder(
     column: $table.paymentDirection,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get paymentCategory => $composableBuilder(
+    column: $table.paymentCategory,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get transactionId => $composableBuilder(
+    column: $table.transactionId,
     builder: (column) => column,
   );
 
@@ -35398,6 +38660,9 @@ class $$PaymentsTableTableManager
                 Value<String?> supplierId = const Value.absent(),
                 Value<String> accountId = const Value.absent(),
                 Value<String> paymentDirection = const Value.absent(),
+                Value<String> paymentMethod = const Value.absent(),
+                Value<String> paymentCategory = const Value.absent(),
+                Value<String?> transactionId = const Value.absent(),
                 Value<int> amountPaisa = const Value.absent(),
                 Value<DateTime> paidAt = const Value.absent(),
                 Value<String?> notes = const Value.absent(),
@@ -35416,6 +38681,9 @@ class $$PaymentsTableTableManager
                 supplierId: supplierId,
                 accountId: accountId,
                 paymentDirection: paymentDirection,
+                paymentMethod: paymentMethod,
+                paymentCategory: paymentCategory,
+                transactionId: transactionId,
                 amountPaisa: amountPaisa,
                 paidAt: paidAt,
                 notes: notes,
@@ -35436,6 +38704,9 @@ class $$PaymentsTableTableManager
                 Value<String?> supplierId = const Value.absent(),
                 required String accountId,
                 required String paymentDirection,
+                Value<String> paymentMethod = const Value.absent(),
+                Value<String> paymentCategory = const Value.absent(),
+                Value<String?> transactionId = const Value.absent(),
                 required int amountPaisa,
                 required DateTime paidAt,
                 Value<String?> notes = const Value.absent(),
@@ -35454,6 +38725,9 @@ class $$PaymentsTableTableManager
                 supplierId: supplierId,
                 accountId: accountId,
                 paymentDirection: paymentDirection,
+                paymentMethod: paymentMethod,
+                paymentCategory: paymentCategory,
+                transactionId: transactionId,
                 amountPaisa: amountPaisa,
                 paidAt: paidAt,
                 notes: notes,

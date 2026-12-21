@@ -47,4 +47,25 @@ abstract final class NprFormatter {
     }
     return '${groups.join(',')},$lastThree';
   }
+
+  /// Parses a user-entered NPR string (e.g. `"1,250.50"` or `"5000"`) into
+  /// exact integer paisa without IEEE-754 floating-point arithmetic.
+  static int? parsePaisa(String raw) {
+    final cleaned = raw.trim().replaceAll(',', '').replaceAll(' ', '');
+    if (cleaned.isEmpty) return null;
+    if (cleaned.startsWith('-')) return null;
+    final parts = cleaned.split('.');
+    if (parts.length > 2) return null;
+    final rupeesPart = parts[0].isEmpty ? '0' : parts[0];
+    final rupees = int.tryParse(rupeesPart);
+    if (rupees == null) return null;
+    var paisa = 0;
+    if (parts.length == 2) {
+      final frac = parts[1];
+      if (!RegExp(r'^\d*$').hasMatch(frac)) return null;
+      final padded = '${frac}00'.substring(0, 2);
+      paisa = int.parse(padded);
+    }
+    return rupees * 100 + paisa;
+  }
 }

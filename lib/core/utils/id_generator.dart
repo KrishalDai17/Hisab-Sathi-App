@@ -5,4 +5,6 @@ abstract final class IdGenerator {
   static const Uuid _uuid = Uuid();
 
   static String nextUuid() => _uuid.v4();
+
+  static String idempotencyKey(String prefix) => '$prefix-${_uuid.v4()}';
 }

@@ -85,6 +85,18 @@ class WorkspaceSettings extends Table {
       integer().withDefault(const Constant(70))();
   BoolColumn get appLockEnabled =>
       boolean().withDefault(const Constant(false))();
+  TextColumn get businessAddress => text().nullable()();
+  TextColumn get businessPhone => text().nullable()();
+  TextColumn get businessEmail => text().nullable()();
+  TextColumn get panNumber => text().nullable()();
+  TextColumn get vatNumber => text().nullable()();
+  IntColumn get defaultTaxRateBps =>
+      integer().withDefault(const Constant(0))();
+  BoolColumn get isTaxInclusive =>
+      boolean().withDefault(const Constant(false))();
+  BoolColumn get allowNegativeStock =>
+      boolean().withDefault(const Constant(false))();
+  TextColumn get businessLogoPath => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
   IntColumn get revision => integer().withDefault(const Constant(1))();

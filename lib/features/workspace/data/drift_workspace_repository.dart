@@ -4,6 +4,8 @@ import '../../../core/database/app_database.dart';
 import '../../../core/errors/app_exception.dart';
 import '../../../core/security/encryption_key_service.dart';
 import '../../../core/utils/id_generator.dart';
+import '../../business/data/drift_business_settings_repository.dart';
+import '../../personal_finance/data/drift_category_repository.dart';
 import '../domain/workspace_models.dart';
 import '../domain/workspace_repository.dart';
 
@@ -173,18 +175,21 @@ class DriftWorkspaceRepository implements WorkspaceRepository {
             ),
           );
 
-      // Default cash account isolated to this workspace
-      await _db.into(_db.accounts).insert(
-            AccountsCompanion.insert(
-              id: IdGenerator.nextUuid(),
-              workspaceId: workspaceId,
-              name: type == WorkspaceType.business ? 'Shop Cash' : 'Cash Wallet',
-              accountKind: type == WorkspaceType.business ? 'asset' : 'cash',
-              code: const Value('1001'),
-              createdAt: now,
-              updatedAt: now,
-            ),
-          );
+      // Default cash account isolated to personal workspace; business workspaces
+      // provision the full Chart of Accounts via ensureBusinessWorkspaceProvisioned.
+      if (type == WorkspaceType.personal) {
+        await _db.into(_db.accounts).insert(
+              AccountsCompanion.insert(
+                id: IdGenerator.nextUuid(),
+                workspaceId: workspaceId,
+                name: 'Cash Wallet',
+                accountKind: 'cash',
+                code: const Value('1001'),
+                createdAt: now,
+                updatedAt: now,
+              ),
+            );
+      }
 
       await _db.into(_db.syncQueue).insert(
             SyncQueueCompanion.insert(
@@ -200,6 +205,14 @@ class DriftWorkspaceRepository implements WorkspaceRepository {
             ),
           );
     });
+
+    if (type == WorkspaceType.personal) {
+      await DriftCategoryRepository(_db)
+          .ensureDefaultPersonalCategories(workspaceId);
+    } else {
+      await DriftBusinessSettingsRepository(_db)
+          .ensureBusinessWorkspaceProvisioned(workspaceId);
+    }
 
     return (await getWorkspaceById(workspaceId))!;
   }

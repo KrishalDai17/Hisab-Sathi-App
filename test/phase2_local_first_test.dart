@@ -80,10 +80,10 @@ void main() {
       expect(fkRows.first.read<int>('foreign_keys'), 1);
     });
 
-    test('migration strategy initializes schemaVersion 1 cleanly', () async {
+    test('migration strategy initializes current schemaVersion cleanly', () async {
       final db = DatabaseOpener.openInMemoryDatabase();
       addTearDown(db.close);
-      expect(db.schemaVersion, 1);
+      expect(db.schemaVersion, AppConstants.databaseSchemaVersion);
       await LocalSeedData.seedIfEmpty(db);
       // Re-seeding is idempotent
       await LocalSeedData.seedIfEmpty(db);

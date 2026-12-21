@@ -134,6 +134,9 @@ void main() {
 
       expect(find.text('Hi, Ram Kumar 👋'), findsOneWidget);
       expect(find.text('Total Balance'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(milliseconds: 10));
     });
 
     testWidgets(
@@ -173,26 +176,24 @@ void main() {
         await tester.tap(find.byIcon(Icons.visibility_off_outlined));
         await tester.pumpAndSettle();
 
-        // Record a real expense via Quick Action modal and verify SQLite balance updates
+        // Record a real expense via TransactionFormScreen and verify SQLite balance updates
         await tester.ensureVisible(find.text('Add\nExpense'));
         await tester.tap(find.text('Add\nExpense'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Record Expense (Personal)'), findsOneWidget);
+        expect(find.text('Add Expense'), findsOneWidget);
         await tester.enterText(
-          find.byKey(const ValueKey('quick_tx_amount')),
+          find.byKey(const ValueKey('tx_form_amount')),
           '500',
         );
         await tester.enterText(
-          find.byKey(const ValueKey('quick_tx_description')),
+          find.byKey(const ValueKey('tx_form_description')),
           'Momo Lunch',
         );
         await tester.ensureVisible(
           find.widgetWithText(ElevatedButton, 'Save Expense'),
         );
         await tester.tap(find.widgetWithText(ElevatedButton, 'Save Expense'));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 100));
         await tester.pumpAndSettle();
 
         expect(find.text('रू 1,24,950'), findsOneWidget);
@@ -210,6 +211,9 @@ void main() {
         expect(find.text('रू 2,50,000'), findsOneWidget);
         expect(find.text('Sale to Customer'), findsOneWidget);
         expect(find.text('Momo Lunch'), findsNothing);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump(const Duration(milliseconds: 10));
       },
     );
   });

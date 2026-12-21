@@ -4,8 +4,12 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/errors/app_exception.dart';
 import '../../../core/utils/id_generator.dart';
+import '../../accounting/domain/journal_models.dart';
 import '../domain/finance_models.dart';
 import '../domain/finance_repositories.dart';
+import 'drift_account_repository.dart';
+import 'drift_budget_repository.dart';
+import 'drift_savings_goal_repository.dart';
 
 class DriftTransactionRepository implements TransactionRepository {
   DriftTransactionRepository(this._db);
@@ -19,6 +23,11 @@ class DriftTransactionRepository implements TransactionRepository {
         'Transaction amount must be greater than zero paisa.',
       );
     }
+    if (input.transactionType == TransactionType.transfer) {
+      throw const ValidationException(
+        'Use AccountRepository.transferBetweenAccounts for transfers.',
+      );
+    }
     final trimmedDesc = input.description.trim();
     if (trimmedDesc.isEmpty) {
       throw const ValidationException('Description cannot be empty.');
@@ -30,7 +39,6 @@ class DriftTransactionRepository implements TransactionRepository {
     final now = DateTime.now().toUtc();
 
     await _db.transaction(() async {
-      // Idempotency duplicate check inside transaction boundary
       final duplicate = await (_db.select(_db.transactions)
             ..where(
               (t) =>
@@ -44,7 +52,6 @@ class DriftTransactionRepository implements TransactionRepository {
         );
       }
 
-      // Enforce workspace isolation on Account & Category
       final account = await (_db.select(_db.accounts)
             ..where((t) => t.id.equals(input.accountId)))
           .getSingleOrNull();
@@ -54,6 +61,11 @@ class DriftTransactionRepository implements TransactionRepository {
       if (account.workspaceId != input.workspaceId) {
         throw const WorkspaceIsolationException(
           'Cannot post a transaction to an account in another workspace.',
+        );
+      }
+      if (account.isArchived) {
+        throw const ValidationException(
+          'Cannot record transactions on an archived account.',
         );
       }
 
@@ -80,6 +92,7 @@ class DriftTransactionRepository implements TransactionRepository {
               transactionType: input.transactionType.value,
               amountPaisa: input.amountPaisa,
               description: trimmedDesc,
+              notes: Value(input.notes?.trim()),
               transactionDate: input.transactionDate.toUtc(),
               status: Value(input.status.value),
               idempotencyKey: idempotencyKey,
@@ -89,7 +102,6 @@ class DriftTransactionRepository implements TransactionRepository {
             ),
           );
 
-      // Update account balance atomically only when posted
       if (input.status == FinancialRecordStatus.posted) {
         final delta = _signedDeltaFor(
           type: input.transactionType,
@@ -107,7 +119,6 @@ class DriftTransactionRepository implements TransactionRepository {
         );
       }
 
-      // Audit log + Outbox event + SyncMetadata atomically
       await _writeAuditAndOutbox(
         workspaceId: input.workspaceId,
         entityType: 'transaction',
@@ -123,6 +134,7 @@ class DriftTransactionRepository implements TransactionRepository {
           'transaction_type': input.transactionType.value,
           'amount_paisa': input.amountPaisa,
           'description': trimmedDesc,
+          'notes': input.notes?.trim(),
           'status': input.status.value,
           'revision': 1,
         },
@@ -151,27 +163,84 @@ class DriftTransactionRepository implements TransactionRepository {
         .getSingleOrNull();
     if (row == null) return null;
     final categories = await _categoriesById(workspaceId);
-    return _mapTransaction(row, categories[row.categoryId]);
+    final accounts = await _accountsById(workspaceId);
+    return _mapTransaction(
+      row,
+      categories[row.categoryId],
+      accounts[row.accountId],
+      accounts[row.destinationAccountId],
+    );
   }
 
   @override
   Future<List<TransactionEntity>> listTransactions({
     required String workspaceId,
     int limit = 50,
-  }) async {
-    final rows = await (_db.select(_db.transactions)
-          ..where(
-            (t) => t.workspaceId.equals(workspaceId) & t.deletedAt.isNull(),
-          )
-          ..orderBy([
-            (t) => OrderingTerm.desc(t.transactionDate),
-            (t) => OrderingTerm.desc(t.createdAt),
-          ])
-          ..limit(limit))
-        .get();
-    final categories = await _categoriesById(workspaceId);
+  }) =>
+      listTransactionsFiltered(
+        TransactionFilter(workspaceId: workspaceId, limit: limit),
+      );
+
+  @override
+  Future<List<TransactionEntity>> listTransactionsFiltered(
+    TransactionFilter filter,
+  ) async {
+    final query = _db.select(_db.transactions)
+      ..where((t) {
+        var expr = t.workspaceId.equals(filter.workspaceId) & t.deletedAt.isNull();
+        if (filter.type != null) {
+          expr = expr & t.transactionType.equals(filter.type!.value);
+        }
+        if (filter.categoryId != null) {
+          expr = expr & t.categoryId.equals(filter.categoryId!);
+        }
+        if (filter.accountId != null) {
+          expr = expr &
+              (t.accountId.equals(filter.accountId!) |
+                  t.destinationAccountId.equals(filter.accountId!));
+        }
+        if (filter.dateRange != null) {
+          expr = expr &
+              t.transactionDate
+                  .isBiggerOrEqualValue(filter.dateRange!.startInclusive) &
+              t.transactionDate
+                  .isSmallerThanValue(filter.dateRange!.endExclusive);
+        }
+        final q = filter.searchQuery?.trim();
+        if (q != null && q.isNotEmpty) {
+          expr = expr &
+              (t.description.lower().contains(q.toLowerCase()) |
+                  t.notes.lower().contains(q.toLowerCase()));
+        }
+        return expr;
+      })
+      ..orderBy([
+        (t) => switch (filter.sortOrder) {
+              TransactionSortOrder.dateDesc =>
+                OrderingTerm.desc(t.transactionDate),
+              TransactionSortOrder.dateAsc =>
+                OrderingTerm.asc(t.transactionDate),
+              TransactionSortOrder.amountDesc =>
+                OrderingTerm.desc(t.amountPaisa),
+              TransactionSortOrder.amountAsc =>
+                OrderingTerm.asc(t.amountPaisa),
+            },
+        (t) => OrderingTerm.desc(t.createdAt),
+      ])
+      ..limit(filter.limit, offset: filter.offset);
+
+    final rows = await query.get();
+    final categories = await _categoriesById(filter.workspaceId);
+    final accounts = await _accountsById(filter.workspaceId);
     return rows
-        .map((r) => _mapTransaction(r, categories[r.categoryId]))
+        .map(
+          (r) => _mapTransaction(
+            r,
+            categories[r.categoryId],
+            accounts[r.accountId],
+            accounts[r.destinationAccountId],
+          ),
+        )
         .toList();
   }
 
@@ -192,8 +261,16 @@ class DriftTransactionRepository implements TransactionRepository {
         .watch()
         .asyncMap((rows) async {
           final categories = await _categoriesById(workspaceId);
+          final accounts = await _accountsById(workspaceId);
           return rows
-              .map((r) => _mapTransaction(r, categories[r.categoryId]))
+              .map(
+                (r) => _mapTransaction(
+                  r,
+                  categories[r.categoryId],
+                  accounts[r.accountId],
+                  accounts[r.destinationAccountId],
+                ),
+              )
               .toList();
         });
   }
@@ -250,6 +327,7 @@ class DriftTransactionRepository implements TransactionRepository {
       if (nextDesc.isEmpty) {
         throw const ValidationException('Description cannot be empty.');
       }
+      final nextNotes = input.notes ?? existing.notes;
       final nextRevision = existing.revision + 1;
 
       await (_db.update(_db.transactions)
@@ -261,6 +339,7 @@ class DriftTransactionRepository implements TransactionRepository {
           transactionType: Value(nextType.value),
           amountPaisa: Value(nextAmount),
           description: Value(nextDesc),
+          notes: Value(nextNotes?.trim()),
           transactionDate:
               Value((input.transactionDate ?? existing.transactionDate).toUtc()),
           status: Value(nextStatus.value),
@@ -316,6 +395,52 @@ class DriftTransactionRepository implements TransactionRepository {
   }
 
   @override
+  Future<void> deleteDraftTransaction({
+    required String workspaceId,
+    required String transactionId,
+  }) async {
+    await _db.transaction(() async {
+      final existing = await (_db.select(_db.transactions)
+            ..where(
+              (t) =>
+                  t.id.equals(transactionId) &
+                  t.workspaceId.equals(workspaceId) &
+                  t.deletedAt.isNull(),
+            ))
+          .getSingleOrNull();
+      if (existing == null) {
+        throw NotFoundException('Transaction $transactionId not found.');
+      }
+      if (existing.status != FinancialRecordStatus.draft.value) {
+        throw const ImmutableRecordException(
+          'Only unposted draft transactions can be deleted. Record a reversal for posted records.',
+        );
+      }
+
+      await (_db.delete(_db.transactions)
+            ..where((t) => t.id.equals(transactionId)))
+          .go();
+
+      final now = DateTime.now().toUtc();
+      await _db.into(_db.auditLogs).insert(
+            AuditLogsCompanion.insert(
+              id: IdGenerator.nextUuid(),
+              workspaceId: workspaceId,
+              entityType: 'transaction',
+              entityId: transactionId,
+              action: 'delete_draft',
+              previousSummary: Value(jsonEncode({
+                'description': existing.description,
+                'amount_paisa': existing.amountPaisa,
+              })),
+              newSummary: jsonEncode({'deleted': true}),
+              createdAt: now,
+            ),
+          );
+    });
+  }
+
+  @override
   Future<TransactionEntity> reversePostedTransaction({
     required String workspaceId,
     required String transactionId,
@@ -363,11 +488,7 @@ class DriftTransactionRepository implements TransactionRepository {
       }
 
       final origType = TransactionType.fromValue(original.transactionType);
-      final oppositeType = origType == TransactionType.income
-          ? TransactionType.expense
-          : TransactionType.income;
 
-      // Mark original as reversed without altering its amount or deleting it
       await (_db.update(_db.transactions)
             ..where((t) => t.id.equals(original.id)))
           .write(
@@ -379,43 +500,100 @@ class DriftTransactionRepository implements TransactionRepository {
         ),
       );
 
-      // Create explicit reversal record linked to original
-      await _db.into(_db.transactions).insert(
-            TransactionsCompanion.insert(
-              id: reversalId,
-              workspaceId: workspaceId,
-              accountId: original.accountId,
-              categoryId: Value(original.categoryId),
-              transactionType: oppositeType.value,
-              amountPaisa: original.amountPaisa,
-              description: 'Reversal (${original.description}): $trimmedReason',
-              transactionDate: now,
-              status: Value(FinancialRecordStatus.posted.value),
-              reversedTransactionId: Value(original.id),
-              idempotencyKey: reversalKey,
-              currencyCode: Value(original.currencyCode),
-              createdAt: now,
-              updatedAt: now,
-            ),
-          );
+      if (origType == TransactionType.transfer &&
+          original.destinationAccountId != null) {
+        // Reverse transfer: return money to source, deduct from destination
+        final source = await (_db.select(_db.accounts)
+              ..where((t) => t.id.equals(original.accountId)))
+            .getSingle();
+        final dest = await (_db.select(_db.accounts)
+              ..where((t) => t.id.equals(original.destinationAccountId!)))
+            .getSingle();
 
-      // Reverse account balance effect atomically
-      final account = await (_db.select(_db.accounts)
-            ..where((t) => t.id.equals(original.accountId)))
-          .getSingle();
-      final reversalDelta = _signedDeltaFor(
-        type: oppositeType,
-        amountPaisa: original.amountPaisa,
-      );
-      await (_db.update(_db.accounts)..where((t) => t.id.equals(account.id)))
-          .write(
-        AccountsCompanion(
-          currentBalancePaisa: Value(account.currentBalancePaisa + reversalDelta),
-          updatedAt: Value(now),
-          revision: Value(account.revision + 1),
-          syncStatus: Value(SyncStatus.pending.value),
-        ),
-      );
+        await _db.into(_db.transactions).insert(
+              TransactionsCompanion.insert(
+                id: reversalId,
+                workspaceId: workspaceId,
+                accountId: dest.id,
+                destinationAccountId: Value(source.id),
+                transferGroupId: Value(original.transferGroupId),
+                transactionType: TransactionType.transfer.value,
+                amountPaisa: original.amountPaisa,
+                description:
+                    'Reversal (${original.description}): $trimmedReason',
+                transactionDate: now,
+                status: Value(FinancialRecordStatus.posted.value),
+                reversedTransactionId: Value(original.id),
+                idempotencyKey: reversalKey,
+                currencyCode: Value(original.currencyCode),
+                createdAt: now,
+                updatedAt: now,
+              ),
+            );
+
+        await (_db.update(_db.accounts)..where((t) => t.id.equals(source.id)))
+            .write(
+          AccountsCompanion(
+            currentBalancePaisa:
+                Value(source.currentBalancePaisa + original.amountPaisa),
+            updatedAt: Value(now),
+            revision: Value(source.revision + 1),
+            syncStatus: Value(SyncStatus.pending.value),
+          ),
+        );
+        await (_db.update(_db.accounts)..where((t) => t.id.equals(dest.id)))
+            .write(
+          AccountsCompanion(
+            currentBalancePaisa:
+                Value(dest.currentBalancePaisa - original.amountPaisa),
+            updatedAt: Value(now),
+            revision: Value(dest.revision + 1),
+            syncStatus: Value(SyncStatus.pending.value),
+          ),
+        );
+      } else {
+        final oppositeType = origType == TransactionType.income
+            ? TransactionType.expense
+            : TransactionType.income;
+
+        await _db.into(_db.transactions).insert(
+              TransactionsCompanion.insert(
+                id: reversalId,
+                workspaceId: workspaceId,
+                accountId: original.accountId,
+                categoryId: Value(original.categoryId),
+                transactionType: oppositeType.value,
+                amountPaisa: original.amountPaisa,
+                description:
+                    'Reversal (${original.description}): $trimmedReason',
+                transactionDate: now,
+                status: Value(FinancialRecordStatus.posted.value),
+                reversedTransactionId: Value(original.id),
+                idempotencyKey: reversalKey,
+                currencyCode: Value(original.currencyCode),
+                createdAt: now,
+                updatedAt: now,
+              ),
+            );
+
+        final account = await (_db.select(_db.accounts)
+              ..where((t) => t.id.equals(original.accountId)))
+            .getSingle();
+        final reversalDelta = _signedDeltaFor(
+          type: oppositeType,
+          amountPaisa: original.amountPaisa,
+        );
+        await (_db.update(_db.accounts)..where((t) => t.id.equals(account.id)))
+            .write(
+          AccountsCompanion(
+            currentBalancePaisa:
+                Value(account.currentBalancePaisa + reversalDelta),
+            updatedAt: Value(now),
+            revision: Value(account.revision + 1),
+            syncStatus: Value(SyncStatus.pending.value),
+          ),
+        );
+      }
 
       await _writeAuditAndOutbox(
         workspaceId: workspaceId,
@@ -445,82 +623,170 @@ class DriftTransactionRepository implements TransactionRepository {
   }
 
   @override
-  Future<WorkspaceDashboardSummary> loadDashboardSummary({
+  Future<List<AuditLogEntity>> listEntityAuditLogs({
     required String workspaceId,
-    DateTime? referenceMonth,
+    required String entityId,
   }) async {
-    final target = (referenceMonth ?? DateTime.now()).toUtc();
-    final monthStart = DateTime.utc(target.year, target.month, 1);
-    final nextMonthStart = target.month == 12
-        ? DateTime.utc(target.year + 1, 1, 1)
-        : DateTime.utc(target.year, target.month + 1, 1);
-
-    final accounts = await (_db.select(_db.accounts)
+    final rows = await (_db.select(_db.auditLogs)
           ..where(
             (t) =>
                 t.workspaceId.equals(workspaceId) &
-                t.deletedAt.isNull() &
-                t.isArchived.equals(false),
-          ))
+                t.entityId.equals(entityId),
+          )
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
         .get();
+    return rows
+        .map(
+          (r) => AuditLogEntity(
+            id: r.id,
+            workspaceId: r.workspaceId,
+            entityType: r.entityType,
+            entityId: r.entityId,
+            action: r.action,
+            previousSummary: r.previousSummary,
+            newSummary: r.newSummary,
+            createdAt: r.createdAt,
+          ),
+        )
+        .toList();
+  }
+
+  @override
+  Future<WorkspaceDashboardSummary> loadDashboardSummary({
+    required String workspaceId,
+    DateRangeFilter? dateRange,
+  }) async {
+    final activeRange =
+        dateRange ?? DateRangeFilter.fromPreset(DatePeriodPreset.thisMonth);
+
+    final accounts = await DriftAccountRepository(_db).listAccounts(workspaceId);
     final totalBalancePaisa = accounts.fold<int>(
       0,
       (sum, a) => sum + a.currentBalancePaisa,
     );
 
-    // Exclude reversed originals & reversal offsets so net monthly totals are exact
-    final monthTx = await (_db.select(_db.transactions)
+    // Exclude drafts, reversed pairs, and transfers from income/expense totals
+    final periodTx = await (_db.select(_db.transactions)
           ..where(
             (t) =>
                 t.workspaceId.equals(workspaceId) &
                 t.deletedAt.isNull() &
                 t.status.equals(FinancialRecordStatus.posted.value) &
                 t.reversedTransactionId.isNull() &
-                t.transactionDate.isBiggerOrEqualValue(monthStart) &
-                t.transactionDate.isSmallerThanValue(nextMonthStart),
+                t.transactionDate
+                    .isBiggerOrEqualValue(activeRange.startInclusive) &
+                t.transactionDate.isSmallerThanValue(activeRange.endExclusive),
           ))
         .get();
 
-    var monthlyIncomePaisa = 0;
-    var monthlyExpensePaisa = 0;
-    for (final tx in monthTx) {
+    var periodIncomePaisa = 0;
+    var periodExpensePaisa = 0;
+    final expenseByCatId = <String?, int>{};
+
+    for (final tx in periodTx) {
       if (tx.transactionType == TransactionType.income.value) {
-        monthlyIncomePaisa += tx.amountPaisa;
+        periodIncomePaisa += tx.amountPaisa;
       } else if (tx.transactionType == TransactionType.expense.value) {
-        monthlyExpensePaisa += tx.amountPaisa;
+        periodExpensePaisa += tx.amountPaisa;
+        expenseByCatId[tx.categoryId] =
+            (expenseByCatId[tx.categoryId] ?? 0) + tx.amountPaisa;
       }
     }
 
-    final budgets = await (_db.select(_db.budgets)
+    final categories = await _categoriesById(workspaceId);
+    final breakdown = expenseByCatId.entries.map((entry) {
+      final cat = entry.key == null ? null : categories[entry.key];
+      final pct = periodExpensePaisa > 0
+          ? (entry.value * 100) ~/ periodExpensePaisa
+          : 0;
+      return CategoryBreakdownItem(
+        categoryId: entry.key,
+        categoryName: cat?.name ?? 'Uncategorized',
+        colorHex: cat?.colorHex ?? '#CF3131',
+        iconName: cat?.iconName ?? 'category',
+        totalPaisa: entry.value,
+        percentage: pct,
+      );
+    }).toList()
+      ..sort((a, b) => b.totalPaisa.compareTo(a.totalPaisa));
+
+    final refLocal = activeRange.startInclusive.toLocal();
+    final budgets = await DriftBudgetRepository(_db).listBudgetsForPeriod(
+      workspaceId: workspaceId,
+      year: refLocal.year,
+      month: refLocal.month,
+    );
+
+    // Prefer overall monthly budget (categoryId == null), else aggregate active budgets
+    final overallBudgets =
+        budgets.where((b) => b.categoryId == null).toList();
+    final hasActiveBudget = budgets.isNotEmpty;
+    var budgetLimitPaisa = 0;
+    var budgetSpentPaisa = 0;
+    var budgetUsedPercent = 0;
+    var healthStatus = BudgetHealthStatus.normal;
+
+    if (overallBudgets.isNotEmpty) {
+      final primary = overallBudgets.first;
+      budgetLimitPaisa = primary.limitPaisa;
+      budgetSpentPaisa = primary.spentPaisa;
+      budgetUsedPercent = primary.utilizationPercent;
+      healthStatus = primary.healthStatus;
+    } else if (budgets.isNotEmpty) {
+      budgetLimitPaisa = budgets.fold<int>(0, (s, b) => s + b.limitPaisa);
+      budgetSpentPaisa = budgets.fold<int>(0, (s, b) => s + b.spentPaisa);
+      budgetUsedPercent = budgetLimitPaisa > 0
+          ? (budgetSpentPaisa * 100) ~/ budgetLimitPaisa
+          : 0;
+      if (budgets.any((b) => b.healthStatus == BudgetHealthStatus.danger)) {
+        healthStatus = BudgetHealthStatus.danger;
+      } else if (budgets.any(
+        (b) => b.healthStatus == BudgetHealthStatus.warning,
+      )) {
+        healthStatus = BudgetHealthStatus.warning;
+      }
+    }
+
+    final goals = await DriftSavingsGoalRepository(_db).listGoals(workspaceId);
+
+    final nowEndOfDay = () {
+      final n = DateTime.now().toLocal();
+      return DateTime(n.year, n.month, n.day, 23, 59, 59).toUtc();
+    }();
+    final dueRecurring = await (_db.select(_db.recurringTransactions)
           ..where(
             (t) =>
                 t.workspaceId.equals(workspaceId) &
                 t.deletedAt.isNull() &
-                t.year.equals(target.year) &
-                t.month.equals(target.month),
+                t.isActive.equals(true) &
+                t.nextDueDate.isSmallerOrEqualValue(nowEndOfDay),
           ))
         .get();
-    final budgetLimitPaisa = budgets.fold<int>(
-      0,
-      (sum, b) => sum + b.limitPaisa,
-    );
-    final budgetUsedPercent = budgetLimitPaisa > 0
-        ? (monthlyExpensePaisa * 100) ~/ budgetLimitPaisa
-        : 0;
 
-    final recent = await listTransactions(
-      workspaceId: workspaceId,
-      limit: 5,
+    final recent = await listTransactionsFiltered(
+      TransactionFilter(
+        workspaceId: workspaceId,
+        dateRange: dateRange,
+        limit: 5,
+      ),
     );
 
     return WorkspaceDashboardSummary(
       workspaceId: workspaceId,
+      dateRange: activeRange,
       totalBalancePaisa: totalBalancePaisa,
-      monthlyIncomePaisa: monthlyIncomePaisa,
-      monthlyExpensePaisa: monthlyExpensePaisa,
+      monthlyIncomePaisa: periodIncomePaisa,
+      monthlyExpensePaisa: periodExpensePaisa,
       monthlyBudgetLimitPaisa: budgetLimitPaisa,
       budgetUsedPercent: budgetUsedPercent,
+      budgetHealthStatus: healthStatus,
+      hasActiveBudget: hasActiveBudget,
       recentTransactions: recent,
+      accounts: accounts,
+      expenseBreakdown: breakdown,
+      budgets: budgets,
+      savingsGoals: goals,
+      dueRecurringCount: dueRecurring.length,
     );
   }
 
@@ -537,6 +803,13 @@ class DriftTransactionRepository implements TransactionRepository {
 
   Future<Map<String, CategoryRow>> _categoriesById(String workspaceId) async {
     final rows = await (_db.select(_db.categories)
+          ..where((t) => t.workspaceId.equals(workspaceId)))
+        .get();
+    return {for (final r in rows) r.id: r};
+  }
+
+  Future<Map<String, AccountRow>> _accountsById(String workspaceId) async {
+    final rows = await (_db.select(_db.accounts)
           ..where((t) => t.workspaceId.equals(workspaceId)))
         .get();
     return {for (final r in rows) r.id: r};
@@ -614,11 +887,20 @@ class DriftTransactionRepository implements TransactionRepository {
     }
   }
 
-  TransactionEntity _mapTransaction(TransactionRow r, CategoryRow? cat) =>
+  TransactionEntity _mapTransaction(
+    TransactionRow r,
+    CategoryRow? cat,
+    AccountRow? sourceAcct,
+    AccountRow? destAcct,
+  ) =>
       TransactionEntity(
         id: r.id,
         workspaceId: r.workspaceId,
         accountId: r.accountId,
+        accountName: sourceAcct?.name,
+        destinationAccountId: r.destinationAccountId,
+        destinationAccountName: destAcct?.name,
+        transferGroupId: r.transferGroupId,
         categoryId: r.categoryId,
         categoryName: cat?.name,
         categoryIconName: cat?.iconName,
@@ -626,6 +908,7 @@ class DriftTransactionRepository implements TransactionRepository {
         transactionType: TransactionType.fromValue(r.transactionType),
         amountPaisa: r.amountPaisa,
         description: r.description,
+        notes: r.notes,
         transactionDate: r.transactionDate,
         status: FinancialRecordStatus.fromValue(r.status),
         reversedTransactionId: r.reversedTransactionId,

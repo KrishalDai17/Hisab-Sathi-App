@@ -45,5 +45,9 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Hisab Sathi uses the microphone when you tap the Voice AI button to transcribe Nepali or English financial entries. Raw audio is not stored.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Hisab Sathi uses speech recognition to convert your spoken Nepali or English commands into text for preview and confirmation.</string>
 </dict>
 </plist>

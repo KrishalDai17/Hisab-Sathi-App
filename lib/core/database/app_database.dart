@@ -61,9 +61,76 @@ class AppDatabase extends _$AppDatabase {
           await _createIntegrityTriggers();
         },
         onUpgrade: (Migrator m, int from, int to) async {
-          // Versioned migration path for future schema bumps.
+          // Versioned non-destructive migration path.
           if (from < 1) {
             await m.createAll();
+          }
+          if (from >= 1 && from < 2) {
+            await m.addColumn(transactions, transactions.notes);
+            await m.addColumn(transactions, transactions.destinationAccountId);
+            await m.addColumn(transactions, transactions.transferGroupId);
+            await m.addColumn(budgets, budgets.dangerThresholdPercent);
+            await m.addColumn(
+              recurringTransactions,
+              recurringTransactions.lastGeneratedDueDate,
+            );
+          }
+          if (from < 3) {
+            await m.addColumn(workspaceSettings, workspaceSettings.businessAddress);
+            await m.addColumn(workspaceSettings, workspaceSettings.businessPhone);
+            await m.addColumn(workspaceSettings, workspaceSettings.businessEmail);
+            await m.addColumn(workspaceSettings, workspaceSettings.panNumber);
+            await m.addColumn(workspaceSettings, workspaceSettings.vatNumber);
+            await m.addColumn(
+              workspaceSettings,
+              workspaceSettings.defaultTaxRateBps,
+            );
+            await m.addColumn(
+              workspaceSettings,
+              workspaceSettings.isTaxInclusive,
+            );
+            await m.addColumn(
+              workspaceSettings,
+              workspaceSettings.allowNegativeStock,
+            );
+            await m.addColumn(
+              workspaceSettings,
+              workspaceSettings.businessLogoPath,
+            );
+            await m.addColumn(customers, customers.email);
+            await m.addColumn(customers, customers.creditLimitPaisa);
+            await m.addColumn(customers, customers.isArchived);
+            await m.addColumn(customers, customers.notes);
+            await m.addColumn(suppliers, suppliers.email);
+            await m.addColumn(suppliers, suppliers.isArchived);
+            await m.addColumn(suppliers, suppliers.notes);
+            await m.addColumn(products, products.barcode);
+            await m.addColumn(products, products.categoryName);
+            await m.addColumn(products, products.description);
+            await m.addColumn(products, products.imagePath);
+            await m.addColumn(products, products.isTaxable);
+            await m.addColumn(products, products.isArchived);
+            await m.addColumn(inventory, inventory.weightedAvgCostPaisa);
+            await m.addColumn(stockMovements, stockMovements.unitCostPaisa);
+            await m.addColumn(stockMovements, stockMovements.notes);
+            await m.addColumn(invoices, invoices.subtotalPaisa);
+            await m.addColumn(invoices, invoices.discountPaisa);
+            await m.addColumn(invoices, invoices.taxAmountPaisa);
+            await m.addColumn(invoices, invoices.taxRateBasisPoints);
+            await m.addColumn(invoices, invoices.isTaxInclusive);
+            await m.addColumn(invoices, invoices.notes);
+            await m.addColumn(invoices, invoices.paymentTerms);
+            await m.addColumn(invoices, invoices.parentInvoiceId);
+            await m.addColumn(invoiceItems, invoiceItems.discountPaisa);
+            await m.addColumn(invoiceItems, invoiceItems.taxAmountPaisa);
+            await m.addColumn(invoiceItems, invoiceItems.isTaxable);
+            await m.addColumn(
+              invoiceItems,
+              invoiceItems.costPriceAtSalePaisa,
+            );
+            await m.addColumn(payments, payments.paymentMethod);
+            await m.addColumn(payments, payments.paymentCategory);
+            await m.addColumn(payments, payments.transactionId);
           }
           await _createIntegrityTriggers();
         },

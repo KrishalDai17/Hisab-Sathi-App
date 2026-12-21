@@ -1,4 +1,4 @@
-# Hisab Sathi — Local Database Schema (`schemaVersion = 1`)
+# Hisab Sathi — Local Database Schema (`schemaVersion = 2`)
 
 ## 1. Currency & Financial Conventions
 
@@ -25,10 +25,10 @@
 | :--- | :--- | :--- |
 | `accounts` | Workspace-scoped cash, bank, wallet, or chart accounts | `opening_balance_paisa`, `current_balance_paisa`, `workspace_id` FK |
 | `categories` | Workspace-scoped income/expense categories (EN + NE labels) | `category_type` (`income`/`expense`/`both`), `workspace_id` FK |
-| `transactions` | Income, expense, transfer, draft, posted, and reversal records | `CHECK (amount_paisa > 0)`, `UNIQUE(workspace_id, idempotency_key)`, immutability triggers |
-| `budgets` | Monthly/yearly spending limits & threshold alert percentages | `CHECK (limit_paisa >= 0)`, `year`, `month` |
+| `transactions` | Income, expense, transfer, draft, posted, and reversal records | `CHECK (amount_paisa > 0)`, `notes`, `destination_account_id`, `transfer_group_id`, `UNIQUE(workspace_id, idempotency_key)`, immutability triggers |
+| `budgets` | Monthly/yearly spending limits & threshold alert percentages | `CHECK (limit_paisa >= 0)`, `year`, `month`, `alert_threshold_percent` (default 80), `danger_threshold_percent` (default 100) |
 | `savings_goals` | Savings targets and saved paisa progress | `target_amount_paisa`, `saved_amount_paisa` |
-| `recurring_transactions` | Scheduled bills and recurring income/expenses | `frequency`, `next_due_date`, `is_active` |
+| `recurring_transactions` | Scheduled bills and recurring income/expenses | `frequency`, `next_due_date`, `last_generated_due_date`, `is_active` |
 
 ### C. Business Accounting
 | Table | Purpose | Key Constraints & Columns |
