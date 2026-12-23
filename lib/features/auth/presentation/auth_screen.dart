@@ -8,9 +8,10 @@ import '../../../core/theme/app_typography.dart';
 import '../../../shared/widgets/himalayan_backdrop.dart';
 import '../../../shared/widgets/hisab_buttons.dart';
 import '../../../shared/widgets/hisab_logo.dart';
+import '../../cloud_sync/domain/cloud_sync_models.dart';
 
-/// Authentication screen supporting Login & Register pill toggle,
-/// local profile persistence, and offline entry into the local-first dashboard.
+/// Authentication screen supporting Supabase Cloud Auth (email registration,
+/// login, email verification, password reset) alongside local-first offline entry.
 class AuthScreen extends ConsumerStatefulWidget {
   const AuthScreen({super.key});
 
@@ -42,7 +43,52 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
 
     try {
       final identifier = _identifierController.text.trim();
+      final password = _passwordController.text;
       final isEmail = identifier.contains('@');
+      final cloudAuth = ref.read(cloudAuthRepositoryProvider);
+
+      if (cloudAuth.isConfigured && isEmail) {
+        if (_isLoginMode) {
+          final session = await cloudAuth.loginWithEmail(
+            email: identifier,
+            password: password,
+          );
+          if (!session.emailVerified && mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: const Text(
+                  'Signed in. Please verify your email inbox to unlock full cloud recovery.',
+                ),
+                action: SnackBarAction(
+                  label: 'Resend',
+                  onPressed: () => cloudAuth.resendVerificationEmail(identifier),
+                ),
+              ),
+            );
+          }
+        } else {
+          final session = await cloudAuth.registerWithEmail(
+            fullName: _nameController.text.trim(),
+            email: identifier,
+            password: password,
+          );
+          if (mounted && !session.emailVerified) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'Account created! Check your email for the Supabase verification link.',
+                ),
+              ),
+            );
+          }
+        }
+        ref.invalidate(cloudSessionProvider);
+        ref.invalidate(localUserProfileProvider);
+        if (!mounted) return;
+        Navigator.of(context).pushReplacementNamed(AppRoutes.dashboard);
+        return;
+      }
+
       if (!_isLoginMode && _nameController.text.trim().isNotEmpty) {
         await ref.read(workspaceRepositoryProvider).upsertLocalProfile(
               fullName: _nameController.text.trim(),
@@ -53,6 +99,18 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
       }
       if (!mounted) return;
       Navigator.of(context).pushReplacementNamed(AppRoutes.dashboard);
+    } on SupabaseException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.message)),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.toString())),
+        );
+      }
     } finally {
       if (mounted) {
         setState(() => _isSubmitting = false);
@@ -60,42 +118,80 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     }
   }
 
-  void _continueWithProvider(String provider) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          '$provider cloud auth arrives with Supabase sync. Entering local-first workspace.',
-        ),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
-    Navigator.of(context).pushReplacementNamed(AppRoutes.dashboard);
-  }
-
   void _showForgotPasswordSheet() {
+    final cloudAuth = ref.read(cloudAuthRepositoryProvider);
+    final emailCtrl = TextEditingController(
+      text: _identifierController.text.contains('@')
+          ? _identifierController.text.trim()
+          : '',
+    );
+
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: AppColors.surfaceWhite,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (ctx) => Padding(
-        padding: const EdgeInsets.fromLTRB(24, 20, 24, 28),
+        padding: EdgeInsets.fromLTRB(
+          24,
+          20,
+          24,
+          MediaQuery.of(ctx).viewInsets.bottom + 28,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Local Profile & Password', style: AppTypography.headlineMedium),
+            Text('Reset Cloud Password', style: AppTypography.headlineMedium),
             const SizedBox(height: 8),
             Text(
-              'You are currently using local-first mode. Cloud password recovery via Supabase Auth will be enabled when cloud sync is connected.',
+              cloudAuth.isConfigured
+                  ? 'Enter your registered email address and Supabase Auth will send a password recovery link.'
+                  : 'Supabase Cloud Auth is not configured in this local build (provide SUPABASE_URL & SUPABASE_ANON_KEY via --dart-define). Local offline mode remains active.',
               style: AppTypography.bodyMedium,
             ),
-            const SizedBox(height: 20),
-            HisabPrimaryButton(
-              label: 'Got it',
-              onPressed: () => Navigator.of(ctx).pop(),
-            ),
+            if (cloudAuth.isConfigured) ...[
+              const SizedBox(height: 12),
+              TextField(
+                controller: emailCtrl,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(
+                  labelText: 'Registered Email',
+                  prefixIcon: Icon(Icons.mail_outline_rounded),
+                ),
+              ),
+              const SizedBox(height: 16),
+              HisabPrimaryButton(
+                label: 'Send Recovery Email',
+                onPressed: () async {
+                  try {
+                    await cloudAuth.sendPasswordReset(emailCtrl.text);
+                    if (ctx.mounted) Navigator.of(ctx).pop();
+                    if (mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Password reset link sent to your email.'),
+                        ),
+                      );
+                    }
+                  } catch (e) {
+                    if (ctx.mounted) {
+                      ScaffoldMessenger.of(ctx).showSnackBar(
+                        SnackBar(content: Text(e.toString())),
+                      );
+                    }
+                  }
+                },
+              ),
+            ] else ...[
+              const SizedBox(height: 20),
+              HisabPrimaryButton(
+                label: 'Got it',
+                onPressed: () => Navigator.of(ctx).pop(),
+              ),
+            ],
           ],
         ),
       ),
@@ -264,44 +360,46 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                         isLoading: _isSubmitting,
                         onPressed: _submit,
                       ),
-                      const SizedBox(height: 18),
-                      Row(
-                        children: [
-                          const Expanded(child: Divider(color: AppColors.borderLight)),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
-                            child: Text(
-                              'or continue with',
-                              style: AppTypography.bodySmall,
-                            ),
-                          ),
-                          const Expanded(child: Divider(color: AppColors.borderLight)),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: HisabSocialButton(
-                              label: 'Google',
-                              leading: const GoogleGMark(size: 18),
-                              onPressed: () => _continueWithProvider('Google'),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: HisabSocialButton(
-                              label: 'Apple',
-                              leading: const Icon(
-                                Icons.apple_rounded,
-                                size: 22,
-                                color: AppColors.textPrimary,
+                      if (ref.watch(cloudAuthRepositoryProvider).isOAuthConfigured) ...[
+                        const SizedBox(height: 18),
+                        Row(
+                          children: [
+                            const Expanded(child: Divider(color: AppColors.borderLight)),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              child: Text(
+                                'or continue with',
+                                style: AppTypography.bodySmall,
                               ),
-                              onPressed: () => _continueWithProvider('Apple'),
                             ),
-                          ),
-                        ],
-                      ),
+                            const Expanded(child: Divider(color: AppColors.borderLight)),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: HisabSocialButton(
+                                label: 'Google',
+                                leading: const GoogleGMark(size: 18),
+                                onPressed: () {},
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: HisabSocialButton(
+                                label: 'Apple',
+                                leading: const Icon(
+                                  Icons.apple_rounded,
+                                  size: 22,
+                                  color: AppColors.textPrimary,
+                                ),
+                                onPressed: () {},
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                       const SizedBox(height: 16),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,

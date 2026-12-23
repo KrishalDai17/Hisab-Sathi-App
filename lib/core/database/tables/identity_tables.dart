@@ -11,6 +11,10 @@ class UserProfiles extends Table {
   BoolColumn get isLocalOnly =>
       boolean().withDefault(const Constant(true))();
   TextColumn get authSubjectId => text().nullable()();
+  TextColumn get avatarUrl => text().nullable()();
+  TextColumn get accountStatus =>
+      text().withDefault(const Constant('active'))();
+  DateTimeColumn get lastLoginAt => dateTime().nullable()();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
   IntColumn get revision => integer().withDefault(const Constant(1))();

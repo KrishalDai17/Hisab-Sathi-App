@@ -86,6 +86,40 @@ class $UserProfilesTable extends UserProfiles
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _avatarUrlMeta = const VerificationMeta(
+    'avatarUrl',
+  );
+  @override
+  late final GeneratedColumn<String> avatarUrl = GeneratedColumn<String>(
+    'avatar_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _accountStatusMeta = const VerificationMeta(
+    'accountStatus',
+  );
+  @override
+  late final GeneratedColumn<String> accountStatus = GeneratedColumn<String>(
+    'account_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('active'),
+  );
+  static const VerificationMeta _lastLoginAtMeta = const VerificationMeta(
+    'lastLoginAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastLoginAt = GeneratedColumn<DateTime>(
+    'last_login_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -152,6 +186,9 @@ class $UserProfilesTable extends UserProfiles
     preferredLanguage,
     isLocalOnly,
     authSubjectId,
+    avatarUrl,
+    accountStatus,
+    lastLoginAt,
     createdAt,
     updatedAt,
     revision,
@@ -219,6 +256,30 @@ class $UserProfilesTable extends UserProfiles
         authSubjectId.isAcceptableOrUnknown(
           data['auth_subject_id']!,
           _authSubjectIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('avatar_url')) {
+      context.handle(
+        _avatarUrlMeta,
+        avatarUrl.isAcceptableOrUnknown(data['avatar_url']!, _avatarUrlMeta),
+      );
+    }
+    if (data.containsKey('account_status')) {
+      context.handle(
+        _accountStatusMeta,
+        accountStatus.isAcceptableOrUnknown(
+          data['account_status']!,
+          _accountStatusMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_login_at')) {
+      context.handle(
+        _lastLoginAtMeta,
+        lastLoginAt.isAcceptableOrUnknown(
+          data['last_login_at']!,
+          _lastLoginAtMeta,
         ),
       );
     }
@@ -293,6 +354,18 @@ class $UserProfilesTable extends UserProfiles
         DriftSqlType.string,
         data['${effectivePrefix}auth_subject_id'],
       ),
+      avatarUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}avatar_url'],
+      ),
+      accountStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_status'],
+      )!,
+      lastLoginAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_login_at'],
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -330,6 +403,9 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
   final String preferredLanguage;
   final bool isLocalOnly;
   final String? authSubjectId;
+  final String? avatarUrl;
+  final String accountStatus;
+  final DateTime? lastLoginAt;
   final DateTime createdAt;
   final DateTime updatedAt;
   final int revision;
@@ -343,6 +419,9 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
     required this.preferredLanguage,
     required this.isLocalOnly,
     this.authSubjectId,
+    this.avatarUrl,
+    required this.accountStatus,
+    this.lastLoginAt,
     required this.createdAt,
     required this.updatedAt,
     required this.revision,
@@ -364,6 +443,13 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
     map['is_local_only'] = Variable<bool>(isLocalOnly);
     if (!nullToAbsent || authSubjectId != null) {
       map['auth_subject_id'] = Variable<String>(authSubjectId);
+    }
+    if (!nullToAbsent || avatarUrl != null) {
+      map['avatar_url'] = Variable<String>(avatarUrl);
+    }
+    map['account_status'] = Variable<String>(accountStatus);
+    if (!nullToAbsent || lastLoginAt != null) {
+      map['last_login_at'] = Variable<DateTime>(lastLoginAt);
     }
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
@@ -390,6 +476,13 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
       authSubjectId: authSubjectId == null && nullToAbsent
           ? const Value.absent()
           : Value(authSubjectId),
+      avatarUrl: avatarUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(avatarUrl),
+      accountStatus: Value(accountStatus),
+      lastLoginAt: lastLoginAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastLoginAt),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       revision: Value(revision),
@@ -413,6 +506,9 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
       preferredLanguage: serializer.fromJson<String>(json['preferredLanguage']),
       isLocalOnly: serializer.fromJson<bool>(json['isLocalOnly']),
       authSubjectId: serializer.fromJson<String?>(json['authSubjectId']),
+      avatarUrl: serializer.fromJson<String?>(json['avatarUrl']),
+      accountStatus: serializer.fromJson<String>(json['accountStatus']),
+      lastLoginAt: serializer.fromJson<DateTime?>(json['lastLoginAt']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       revision: serializer.fromJson<int>(json['revision']),
@@ -431,6 +527,9 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
       'preferredLanguage': serializer.toJson<String>(preferredLanguage),
       'isLocalOnly': serializer.toJson<bool>(isLocalOnly),
       'authSubjectId': serializer.toJson<String?>(authSubjectId),
+      'avatarUrl': serializer.toJson<String?>(avatarUrl),
+      'accountStatus': serializer.toJson<String>(accountStatus),
+      'lastLoginAt': serializer.toJson<DateTime?>(lastLoginAt),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'revision': serializer.toJson<int>(revision),
@@ -447,6 +546,9 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
     String? preferredLanguage,
     bool? isLocalOnly,
     Value<String?> authSubjectId = const Value.absent(),
+    Value<String?> avatarUrl = const Value.absent(),
+    String? accountStatus,
+    Value<DateTime?> lastLoginAt = const Value.absent(),
     DateTime? createdAt,
     DateTime? updatedAt,
     int? revision,
@@ -462,6 +564,9 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
     authSubjectId: authSubjectId.present
         ? authSubjectId.value
         : this.authSubjectId,
+    avatarUrl: avatarUrl.present ? avatarUrl.value : this.avatarUrl,
+    accountStatus: accountStatus ?? this.accountStatus,
+    lastLoginAt: lastLoginAt.present ? lastLoginAt.value : this.lastLoginAt,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     revision: revision ?? this.revision,
@@ -483,6 +588,13 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
       authSubjectId: data.authSubjectId.present
           ? data.authSubjectId.value
           : this.authSubjectId,
+      avatarUrl: data.avatarUrl.present ? data.avatarUrl.value : this.avatarUrl,
+      accountStatus: data.accountStatus.present
+          ? data.accountStatus.value
+          : this.accountStatus,
+      lastLoginAt: data.lastLoginAt.present
+          ? data.lastLoginAt.value
+          : this.lastLoginAt,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       revision: data.revision.present ? data.revision.value : this.revision,
@@ -503,6 +615,9 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
           ..write('preferredLanguage: $preferredLanguage, ')
           ..write('isLocalOnly: $isLocalOnly, ')
           ..write('authSubjectId: $authSubjectId, ')
+          ..write('avatarUrl: $avatarUrl, ')
+          ..write('accountStatus: $accountStatus, ')
+          ..write('lastLoginAt: $lastLoginAt, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('revision: $revision, ')
@@ -521,6 +636,9 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
     preferredLanguage,
     isLocalOnly,
     authSubjectId,
+    avatarUrl,
+    accountStatus,
+    lastLoginAt,
     createdAt,
     updatedAt,
     revision,
@@ -538,6 +656,9 @@ class UserProfileRow extends DataClass implements Insertable<UserProfileRow> {
           other.preferredLanguage == this.preferredLanguage &&
           other.isLocalOnly == this.isLocalOnly &&
           other.authSubjectId == this.authSubjectId &&
+          other.avatarUrl == this.avatarUrl &&
+          other.accountStatus == this.accountStatus &&
+          other.lastLoginAt == this.lastLoginAt &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.revision == this.revision &&
@@ -553,6 +674,9 @@ class UserProfilesCompanion extends UpdateCompanion<UserProfileRow> {
   final Value<String> preferredLanguage;
   final Value<bool> isLocalOnly;
   final Value<String?> authSubjectId;
+  final Value<String?> avatarUrl;
+  final Value<String> accountStatus;
+  final Value<DateTime?> lastLoginAt;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> revision;
@@ -567,6 +691,9 @@ class UserProfilesCompanion extends UpdateCompanion<UserProfileRow> {
     this.preferredLanguage = const Value.absent(),
     this.isLocalOnly = const Value.absent(),
     this.authSubjectId = const Value.absent(),
+    this.avatarUrl = const Value.absent(),
+    this.accountStatus = const Value.absent(),
+    this.lastLoginAt = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.revision = const Value.absent(),
@@ -582,6 +709,9 @@ class UserProfilesCompanion extends UpdateCompanion<UserProfileRow> {
     this.preferredLanguage = const Value.absent(),
     this.isLocalOnly = const Value.absent(),
     this.authSubjectId = const Value.absent(),
+    this.avatarUrl = const Value.absent(),
+    this.accountStatus = const Value.absent(),
+    this.lastLoginAt = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
     this.revision = const Value.absent(),
@@ -600,6 +730,9 @@ class UserProfilesCompanion extends UpdateCompanion<UserProfileRow> {
     Expression<String>? preferredLanguage,
     Expression<bool>? isLocalOnly,
     Expression<String>? authSubjectId,
+    Expression<String>? avatarUrl,
+    Expression<String>? accountStatus,
+    Expression<DateTime>? lastLoginAt,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? revision,
@@ -615,6 +748,9 @@ class UserProfilesCompanion extends UpdateCompanion<UserProfileRow> {
       if (preferredLanguage != null) 'preferred_language': preferredLanguage,
       if (isLocalOnly != null) 'is_local_only': isLocalOnly,
       if (authSubjectId != null) 'auth_subject_id': authSubjectId,
+      if (avatarUrl != null) 'avatar_url': avatarUrl,
+      if (accountStatus != null) 'account_status': accountStatus,
+      if (lastLoginAt != null) 'last_login_at': lastLoginAt,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (revision != null) 'revision': revision,
@@ -632,6 +768,9 @@ class UserProfilesCompanion extends UpdateCompanion<UserProfileRow> {
     Value<String>? preferredLanguage,
     Value<bool>? isLocalOnly,
     Value<String?>? authSubjectId,
+    Value<String?>? avatarUrl,
+    Value<String>? accountStatus,
+    Value<DateTime?>? lastLoginAt,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<int>? revision,
@@ -647,6 +786,9 @@ class UserProfilesCompanion extends UpdateCompanion<UserProfileRow> {
       preferredLanguage: preferredLanguage ?? this.preferredLanguage,
       isLocalOnly: isLocalOnly ?? this.isLocalOnly,
       authSubjectId: authSubjectId ?? this.authSubjectId,
+      avatarUrl: avatarUrl ?? this.avatarUrl,
+      accountStatus: accountStatus ?? this.accountStatus,
+      lastLoginAt: lastLoginAt ?? this.lastLoginAt,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       revision: revision ?? this.revision,
@@ -680,6 +822,15 @@ class UserProfilesCompanion extends UpdateCompanion<UserProfileRow> {
     if (authSubjectId.present) {
       map['auth_subject_id'] = Variable<String>(authSubjectId.value);
     }
+    if (avatarUrl.present) {
+      map['avatar_url'] = Variable<String>(avatarUrl.value);
+    }
+    if (accountStatus.present) {
+      map['account_status'] = Variable<String>(accountStatus.value);
+    }
+    if (lastLoginAt.present) {
+      map['last_login_at'] = Variable<DateTime>(lastLoginAt.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -711,6 +862,9 @@ class UserProfilesCompanion extends UpdateCompanion<UserProfileRow> {
           ..write('preferredLanguage: $preferredLanguage, ')
           ..write('isLocalOnly: $isLocalOnly, ')
           ..write('authSubjectId: $authSubjectId, ')
+          ..write('avatarUrl: $avatarUrl, ')
+          ..write('accountStatus: $accountStatus, ')
+          ..write('lastLoginAt: $lastLoginAt, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('revision: $revision, ')
@@ -22186,6 +22340,39 @@ class $DeviceRegistryTable extends DeviceRegistry
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _appVersionMeta = const VerificationMeta(
+    'appVersion',
+  );
+  @override
+  late final GeneratedColumn<String> appVersion = GeneratedColumn<String>(
+    'app_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('1.0.0'),
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('active'),
+  );
+  static const VerificationMeta _lastSyncAtMeta = const VerificationMeta(
+    'lastSyncAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncAt = GeneratedColumn<DateTime>(
+    'last_sync_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _lastSeenAtMeta = const VerificationMeta(
     'lastSeenAt',
   );
@@ -22237,6 +22424,9 @@ class $DeviceRegistryTable extends DeviceRegistry
     userId,
     deviceName,
     platform,
+    appVersion,
+    status,
+    lastSyncAt,
     lastSeenAt,
     createdAt,
     updatedAt,
@@ -22282,6 +22472,27 @@ class $DeviceRegistryTable extends DeviceRegistry
       );
     } else if (isInserting) {
       context.missing(_platformMeta);
+    }
+    if (data.containsKey('app_version')) {
+      context.handle(
+        _appVersionMeta,
+        appVersion.isAcceptableOrUnknown(data['app_version']!, _appVersionMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('last_sync_at')) {
+      context.handle(
+        _lastSyncAtMeta,
+        lastSyncAt.isAcceptableOrUnknown(
+          data['last_sync_at']!,
+          _lastSyncAtMeta,
+        ),
+      );
     }
     if (data.containsKey('last_seen_at')) {
       context.handle(
@@ -22341,6 +22552,18 @@ class $DeviceRegistryTable extends DeviceRegistry
         DriftSqlType.string,
         data['${effectivePrefix}platform'],
       )!,
+      appVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}app_version'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      lastSyncAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_sync_at'],
+      ),
       lastSeenAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_seen_at'],
@@ -22372,6 +22595,9 @@ class DeviceRegistryRow extends DataClass
   final String userId;
   final String deviceName;
   final String platform;
+  final String appVersion;
+  final String status;
+  final DateTime? lastSyncAt;
   final DateTime lastSeenAt;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -22381,6 +22607,9 @@ class DeviceRegistryRow extends DataClass
     required this.userId,
     required this.deviceName,
     required this.platform,
+    required this.appVersion,
+    required this.status,
+    this.lastSyncAt,
     required this.lastSeenAt,
     required this.createdAt,
     required this.updatedAt,
@@ -22393,6 +22622,11 @@ class DeviceRegistryRow extends DataClass
     map['user_id'] = Variable<String>(userId);
     map['device_name'] = Variable<String>(deviceName);
     map['platform'] = Variable<String>(platform);
+    map['app_version'] = Variable<String>(appVersion);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || lastSyncAt != null) {
+      map['last_sync_at'] = Variable<DateTime>(lastSyncAt);
+    }
     map['last_seen_at'] = Variable<DateTime>(lastSeenAt);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
@@ -22406,6 +22640,11 @@ class DeviceRegistryRow extends DataClass
       userId: Value(userId),
       deviceName: Value(deviceName),
       platform: Value(platform),
+      appVersion: Value(appVersion),
+      status: Value(status),
+      lastSyncAt: lastSyncAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncAt),
       lastSeenAt: Value(lastSeenAt),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
@@ -22423,6 +22662,9 @@ class DeviceRegistryRow extends DataClass
       userId: serializer.fromJson<String>(json['userId']),
       deviceName: serializer.fromJson<String>(json['deviceName']),
       platform: serializer.fromJson<String>(json['platform']),
+      appVersion: serializer.fromJson<String>(json['appVersion']),
+      status: serializer.fromJson<String>(json['status']),
+      lastSyncAt: serializer.fromJson<DateTime?>(json['lastSyncAt']),
       lastSeenAt: serializer.fromJson<DateTime>(json['lastSeenAt']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
@@ -22437,6 +22679,9 @@ class DeviceRegistryRow extends DataClass
       'userId': serializer.toJson<String>(userId),
       'deviceName': serializer.toJson<String>(deviceName),
       'platform': serializer.toJson<String>(platform),
+      'appVersion': serializer.toJson<String>(appVersion),
+      'status': serializer.toJson<String>(status),
+      'lastSyncAt': serializer.toJson<DateTime?>(lastSyncAt),
       'lastSeenAt': serializer.toJson<DateTime>(lastSeenAt),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
@@ -22449,6 +22694,9 @@ class DeviceRegistryRow extends DataClass
     String? userId,
     String? deviceName,
     String? platform,
+    String? appVersion,
+    String? status,
+    Value<DateTime?> lastSyncAt = const Value.absent(),
     DateTime? lastSeenAt,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -22458,6 +22706,9 @@ class DeviceRegistryRow extends DataClass
     userId: userId ?? this.userId,
     deviceName: deviceName ?? this.deviceName,
     platform: platform ?? this.platform,
+    appVersion: appVersion ?? this.appVersion,
+    status: status ?? this.status,
+    lastSyncAt: lastSyncAt.present ? lastSyncAt.value : this.lastSyncAt,
     lastSeenAt: lastSeenAt ?? this.lastSeenAt,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -22471,6 +22722,13 @@ class DeviceRegistryRow extends DataClass
           ? data.deviceName.value
           : this.deviceName,
       platform: data.platform.present ? data.platform.value : this.platform,
+      appVersion: data.appVersion.present
+          ? data.appVersion.value
+          : this.appVersion,
+      status: data.status.present ? data.status.value : this.status,
+      lastSyncAt: data.lastSyncAt.present
+          ? data.lastSyncAt.value
+          : this.lastSyncAt,
       lastSeenAt: data.lastSeenAt.present
           ? data.lastSeenAt.value
           : this.lastSeenAt,
@@ -22489,6 +22747,9 @@ class DeviceRegistryRow extends DataClass
           ..write('userId: $userId, ')
           ..write('deviceName: $deviceName, ')
           ..write('platform: $platform, ')
+          ..write('appVersion: $appVersion, ')
+          ..write('status: $status, ')
+          ..write('lastSyncAt: $lastSyncAt, ')
           ..write('lastSeenAt: $lastSeenAt, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -22503,6 +22764,9 @@ class DeviceRegistryRow extends DataClass
     userId,
     deviceName,
     platform,
+    appVersion,
+    status,
+    lastSyncAt,
     lastSeenAt,
     createdAt,
     updatedAt,
@@ -22516,6 +22780,9 @@ class DeviceRegistryRow extends DataClass
           other.userId == this.userId &&
           other.deviceName == this.deviceName &&
           other.platform == this.platform &&
+          other.appVersion == this.appVersion &&
+          other.status == this.status &&
+          other.lastSyncAt == this.lastSyncAt &&
           other.lastSeenAt == this.lastSeenAt &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
@@ -22527,6 +22794,9 @@ class DeviceRegistryCompanion extends UpdateCompanion<DeviceRegistryRow> {
   final Value<String> userId;
   final Value<String> deviceName;
   final Value<String> platform;
+  final Value<String> appVersion;
+  final Value<String> status;
+  final Value<DateTime?> lastSyncAt;
   final Value<DateTime> lastSeenAt;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
@@ -22537,6 +22807,9 @@ class DeviceRegistryCompanion extends UpdateCompanion<DeviceRegistryRow> {
     this.userId = const Value.absent(),
     this.deviceName = const Value.absent(),
     this.platform = const Value.absent(),
+    this.appVersion = const Value.absent(),
+    this.status = const Value.absent(),
+    this.lastSyncAt = const Value.absent(),
     this.lastSeenAt = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -22548,6 +22821,9 @@ class DeviceRegistryCompanion extends UpdateCompanion<DeviceRegistryRow> {
     required String userId,
     required String deviceName,
     required String platform,
+    this.appVersion = const Value.absent(),
+    this.status = const Value.absent(),
+    this.lastSyncAt = const Value.absent(),
     required DateTime lastSeenAt,
     required DateTime createdAt,
     required DateTime updatedAt,
@@ -22565,6 +22841,9 @@ class DeviceRegistryCompanion extends UpdateCompanion<DeviceRegistryRow> {
     Expression<String>? userId,
     Expression<String>? deviceName,
     Expression<String>? platform,
+    Expression<String>? appVersion,
+    Expression<String>? status,
+    Expression<DateTime>? lastSyncAt,
     Expression<DateTime>? lastSeenAt,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
@@ -22576,6 +22855,9 @@ class DeviceRegistryCompanion extends UpdateCompanion<DeviceRegistryRow> {
       if (userId != null) 'user_id': userId,
       if (deviceName != null) 'device_name': deviceName,
       if (platform != null) 'platform': platform,
+      if (appVersion != null) 'app_version': appVersion,
+      if (status != null) 'status': status,
+      if (lastSyncAt != null) 'last_sync_at': lastSyncAt,
       if (lastSeenAt != null) 'last_seen_at': lastSeenAt,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -22589,6 +22871,9 @@ class DeviceRegistryCompanion extends UpdateCompanion<DeviceRegistryRow> {
     Value<String>? userId,
     Value<String>? deviceName,
     Value<String>? platform,
+    Value<String>? appVersion,
+    Value<String>? status,
+    Value<DateTime?>? lastSyncAt,
     Value<DateTime>? lastSeenAt,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
@@ -22600,6 +22885,9 @@ class DeviceRegistryCompanion extends UpdateCompanion<DeviceRegistryRow> {
       userId: userId ?? this.userId,
       deviceName: deviceName ?? this.deviceName,
       platform: platform ?? this.platform,
+      appVersion: appVersion ?? this.appVersion,
+      status: status ?? this.status,
+      lastSyncAt: lastSyncAt ?? this.lastSyncAt,
       lastSeenAt: lastSeenAt ?? this.lastSeenAt,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -22622,6 +22910,15 @@ class DeviceRegistryCompanion extends UpdateCompanion<DeviceRegistryRow> {
     }
     if (platform.present) {
       map['platform'] = Variable<String>(platform.value);
+    }
+    if (appVersion.present) {
+      map['app_version'] = Variable<String>(appVersion.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (lastSyncAt.present) {
+      map['last_sync_at'] = Variable<DateTime>(lastSyncAt.value);
     }
     if (lastSeenAt.present) {
       map['last_seen_at'] = Variable<DateTime>(lastSeenAt.value);
@@ -22648,6 +22945,9 @@ class DeviceRegistryCompanion extends UpdateCompanion<DeviceRegistryRow> {
           ..write('userId: $userId, ')
           ..write('deviceName: $deviceName, ')
           ..write('platform: $platform, ')
+          ..write('appVersion: $appVersion, ')
+          ..write('status: $status, ')
+          ..write('lastSyncAt: $lastSyncAt, ')
           ..write('lastSeenAt: $lastSeenAt, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -22742,6 +23042,29 @@ class $DocumentsTable extends Documents
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _cloudStoragePathMeta = const VerificationMeta(
+    'cloudStoragePath',
+  );
+  @override
+  late final GeneratedColumn<String> cloudStoragePath = GeneratedColumn<String>(
+    'cloud_storage_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cloudUploadedAtMeta = const VerificationMeta(
+    'cloudUploadedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> cloudUploadedAt =
+      GeneratedColumn<DateTime>(
+        'cloud_uploaded_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
   static const VerificationMeta _sha256ChecksumMeta = const VerificationMeta(
     'sha256Checksum',
   );
@@ -22830,6 +23153,8 @@ class $DocumentsTable extends Documents
     fileName,
     mimeType,
     localPrivatePath,
+    cloudStoragePath,
+    cloudUploadedAt,
     sha256Checksum,
     sizeBytes,
     createdAt,
@@ -22914,6 +23239,24 @@ class $DocumentsTable extends Documents
       );
     } else if (isInserting) {
       context.missing(_localPrivatePathMeta);
+    }
+    if (data.containsKey('cloud_storage_path')) {
+      context.handle(
+        _cloudStoragePathMeta,
+        cloudStoragePath.isAcceptableOrUnknown(
+          data['cloud_storage_path']!,
+          _cloudStoragePathMeta,
+        ),
+      );
+    }
+    if (data.containsKey('cloud_uploaded_at')) {
+      context.handle(
+        _cloudUploadedAtMeta,
+        cloudUploadedAt.isAcceptableOrUnknown(
+          data['cloud_uploaded_at']!,
+          _cloudUploadedAtMeta,
+        ),
+      );
     }
     if (data.containsKey('sha256_checksum')) {
       context.handle(
@@ -23005,6 +23348,14 @@ class $DocumentsTable extends Documents
         DriftSqlType.string,
         data['${effectivePrefix}local_private_path'],
       )!,
+      cloudStoragePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_storage_path'],
+      ),
+      cloudUploadedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}cloud_uploaded_at'],
+      ),
       sha256Checksum: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}sha256_checksum'],
@@ -23050,6 +23401,8 @@ class DocumentRow extends DataClass implements Insertable<DocumentRow> {
   final String fileName;
   final String mimeType;
   final String localPrivatePath;
+  final String? cloudStoragePath;
+  final DateTime? cloudUploadedAt;
   final String sha256Checksum;
   final int sizeBytes;
   final DateTime createdAt;
@@ -23065,6 +23418,8 @@ class DocumentRow extends DataClass implements Insertable<DocumentRow> {
     required this.fileName,
     required this.mimeType,
     required this.localPrivatePath,
+    this.cloudStoragePath,
+    this.cloudUploadedAt,
     required this.sha256Checksum,
     required this.sizeBytes,
     required this.createdAt,
@@ -23083,6 +23438,12 @@ class DocumentRow extends DataClass implements Insertable<DocumentRow> {
     map['file_name'] = Variable<String>(fileName);
     map['mime_type'] = Variable<String>(mimeType);
     map['local_private_path'] = Variable<String>(localPrivatePath);
+    if (!nullToAbsent || cloudStoragePath != null) {
+      map['cloud_storage_path'] = Variable<String>(cloudStoragePath);
+    }
+    if (!nullToAbsent || cloudUploadedAt != null) {
+      map['cloud_uploaded_at'] = Variable<DateTime>(cloudUploadedAt);
+    }
     map['sha256_checksum'] = Variable<String>(sha256Checksum);
     map['size_bytes'] = Variable<int>(sizeBytes);
     map['created_at'] = Variable<DateTime>(createdAt);
@@ -23104,6 +23465,12 @@ class DocumentRow extends DataClass implements Insertable<DocumentRow> {
       fileName: Value(fileName),
       mimeType: Value(mimeType),
       localPrivatePath: Value(localPrivatePath),
+      cloudStoragePath: cloudStoragePath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudStoragePath),
+      cloudUploadedAt: cloudUploadedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudUploadedAt),
       sha256Checksum: Value(sha256Checksum),
       sizeBytes: Value(sizeBytes),
       createdAt: Value(createdAt),
@@ -23129,6 +23496,8 @@ class DocumentRow extends DataClass implements Insertable<DocumentRow> {
       fileName: serializer.fromJson<String>(json['fileName']),
       mimeType: serializer.fromJson<String>(json['mimeType']),
       localPrivatePath: serializer.fromJson<String>(json['localPrivatePath']),
+      cloudStoragePath: serializer.fromJson<String?>(json['cloudStoragePath']),
+      cloudUploadedAt: serializer.fromJson<DateTime?>(json['cloudUploadedAt']),
       sha256Checksum: serializer.fromJson<String>(json['sha256Checksum']),
       sizeBytes: serializer.fromJson<int>(json['sizeBytes']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
@@ -23149,6 +23518,8 @@ class DocumentRow extends DataClass implements Insertable<DocumentRow> {
       'fileName': serializer.toJson<String>(fileName),
       'mimeType': serializer.toJson<String>(mimeType),
       'localPrivatePath': serializer.toJson<String>(localPrivatePath),
+      'cloudStoragePath': serializer.toJson<String?>(cloudStoragePath),
+      'cloudUploadedAt': serializer.toJson<DateTime?>(cloudUploadedAt),
       'sha256Checksum': serializer.toJson<String>(sha256Checksum),
       'sizeBytes': serializer.toJson<int>(sizeBytes),
       'createdAt': serializer.toJson<DateTime>(createdAt),
@@ -23167,6 +23538,8 @@ class DocumentRow extends DataClass implements Insertable<DocumentRow> {
     String? fileName,
     String? mimeType,
     String? localPrivatePath,
+    Value<String?> cloudStoragePath = const Value.absent(),
+    Value<DateTime?> cloudUploadedAt = const Value.absent(),
     String? sha256Checksum,
     int? sizeBytes,
     DateTime? createdAt,
@@ -23182,6 +23555,12 @@ class DocumentRow extends DataClass implements Insertable<DocumentRow> {
     fileName: fileName ?? this.fileName,
     mimeType: mimeType ?? this.mimeType,
     localPrivatePath: localPrivatePath ?? this.localPrivatePath,
+    cloudStoragePath: cloudStoragePath.present
+        ? cloudStoragePath.value
+        : this.cloudStoragePath,
+    cloudUploadedAt: cloudUploadedAt.present
+        ? cloudUploadedAt.value
+        : this.cloudUploadedAt,
     sha256Checksum: sha256Checksum ?? this.sha256Checksum,
     sizeBytes: sizeBytes ?? this.sizeBytes,
     createdAt: createdAt ?? this.createdAt,
@@ -23207,6 +23586,12 @@ class DocumentRow extends DataClass implements Insertable<DocumentRow> {
       localPrivatePath: data.localPrivatePath.present
           ? data.localPrivatePath.value
           : this.localPrivatePath,
+      cloudStoragePath: data.cloudStoragePath.present
+          ? data.cloudStoragePath.value
+          : this.cloudStoragePath,
+      cloudUploadedAt: data.cloudUploadedAt.present
+          ? data.cloudUploadedAt.value
+          : this.cloudUploadedAt,
       sha256Checksum: data.sha256Checksum.present
           ? data.sha256Checksum.value
           : this.sha256Checksum,
@@ -23231,6 +23616,8 @@ class DocumentRow extends DataClass implements Insertable<DocumentRow> {
           ..write('fileName: $fileName, ')
           ..write('mimeType: $mimeType, ')
           ..write('localPrivatePath: $localPrivatePath, ')
+          ..write('cloudStoragePath: $cloudStoragePath, ')
+          ..write('cloudUploadedAt: $cloudUploadedAt, ')
           ..write('sha256Checksum: $sha256Checksum, ')
           ..write('sizeBytes: $sizeBytes, ')
           ..write('createdAt: $createdAt, ')
@@ -23251,6 +23638,8 @@ class DocumentRow extends DataClass implements Insertable<DocumentRow> {
     fileName,
     mimeType,
     localPrivatePath,
+    cloudStoragePath,
+    cloudUploadedAt,
     sha256Checksum,
     sizeBytes,
     createdAt,
@@ -23270,6 +23659,8 @@ class DocumentRow extends DataClass implements Insertable<DocumentRow> {
           other.fileName == this.fileName &&
           other.mimeType == this.mimeType &&
           other.localPrivatePath == this.localPrivatePath &&
+          other.cloudStoragePath == this.cloudStoragePath &&
+          other.cloudUploadedAt == this.cloudUploadedAt &&
           other.sha256Checksum == this.sha256Checksum &&
           other.sizeBytes == this.sizeBytes &&
           other.createdAt == this.createdAt &&
@@ -23287,6 +23678,8 @@ class DocumentsCompanion extends UpdateCompanion<DocumentRow> {
   final Value<String> fileName;
   final Value<String> mimeType;
   final Value<String> localPrivatePath;
+  final Value<String?> cloudStoragePath;
+  final Value<DateTime?> cloudUploadedAt;
   final Value<String> sha256Checksum;
   final Value<int> sizeBytes;
   final Value<DateTime> createdAt;
@@ -23303,6 +23696,8 @@ class DocumentsCompanion extends UpdateCompanion<DocumentRow> {
     this.fileName = const Value.absent(),
     this.mimeType = const Value.absent(),
     this.localPrivatePath = const Value.absent(),
+    this.cloudStoragePath = const Value.absent(),
+    this.cloudUploadedAt = const Value.absent(),
     this.sha256Checksum = const Value.absent(),
     this.sizeBytes = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -23320,6 +23715,8 @@ class DocumentsCompanion extends UpdateCompanion<DocumentRow> {
     required String fileName,
     required String mimeType,
     required String localPrivatePath,
+    this.cloudStoragePath = const Value.absent(),
+    this.cloudUploadedAt = const Value.absent(),
     required String sha256Checksum,
     required int sizeBytes,
     required DateTime createdAt,
@@ -23347,6 +23744,8 @@ class DocumentsCompanion extends UpdateCompanion<DocumentRow> {
     Expression<String>? fileName,
     Expression<String>? mimeType,
     Expression<String>? localPrivatePath,
+    Expression<String>? cloudStoragePath,
+    Expression<DateTime>? cloudUploadedAt,
     Expression<String>? sha256Checksum,
     Expression<int>? sizeBytes,
     Expression<DateTime>? createdAt,
@@ -23364,6 +23763,8 @@ class DocumentsCompanion extends UpdateCompanion<DocumentRow> {
       if (fileName != null) 'file_name': fileName,
       if (mimeType != null) 'mime_type': mimeType,
       if (localPrivatePath != null) 'local_private_path': localPrivatePath,
+      if (cloudStoragePath != null) 'cloud_storage_path': cloudStoragePath,
+      if (cloudUploadedAt != null) 'cloud_uploaded_at': cloudUploadedAt,
       if (sha256Checksum != null) 'sha256_checksum': sha256Checksum,
       if (sizeBytes != null) 'size_bytes': sizeBytes,
       if (createdAt != null) 'created_at': createdAt,
@@ -23383,6 +23784,8 @@ class DocumentsCompanion extends UpdateCompanion<DocumentRow> {
     Value<String>? fileName,
     Value<String>? mimeType,
     Value<String>? localPrivatePath,
+    Value<String?>? cloudStoragePath,
+    Value<DateTime?>? cloudUploadedAt,
     Value<String>? sha256Checksum,
     Value<int>? sizeBytes,
     Value<DateTime>? createdAt,
@@ -23400,6 +23803,8 @@ class DocumentsCompanion extends UpdateCompanion<DocumentRow> {
       fileName: fileName ?? this.fileName,
       mimeType: mimeType ?? this.mimeType,
       localPrivatePath: localPrivatePath ?? this.localPrivatePath,
+      cloudStoragePath: cloudStoragePath ?? this.cloudStoragePath,
+      cloudUploadedAt: cloudUploadedAt ?? this.cloudUploadedAt,
       sha256Checksum: sha256Checksum ?? this.sha256Checksum,
       sizeBytes: sizeBytes ?? this.sizeBytes,
       createdAt: createdAt ?? this.createdAt,
@@ -23434,6 +23839,12 @@ class DocumentsCompanion extends UpdateCompanion<DocumentRow> {
     }
     if (localPrivatePath.present) {
       map['local_private_path'] = Variable<String>(localPrivatePath.value);
+    }
+    if (cloudStoragePath.present) {
+      map['cloud_storage_path'] = Variable<String>(cloudStoragePath.value);
+    }
+    if (cloudUploadedAt.present) {
+      map['cloud_uploaded_at'] = Variable<DateTime>(cloudUploadedAt.value);
     }
     if (sha256Checksum.present) {
       map['sha256_checksum'] = Variable<String>(sha256Checksum.value);
@@ -23472,6 +23883,8 @@ class DocumentsCompanion extends UpdateCompanion<DocumentRow> {
           ..write('fileName: $fileName, ')
           ..write('mimeType: $mimeType, ')
           ..write('localPrivatePath: $localPrivatePath, ')
+          ..write('cloudStoragePath: $cloudStoragePath, ')
+          ..write('cloudUploadedAt: $cloudUploadedAt, ')
           ..write('sha256Checksum: $sha256Checksum, ')
           ..write('sizeBytes: $sizeBytes, ')
           ..write('createdAt: $createdAt, ')
@@ -23479,6 +23892,1163 @@ class DocumentsCompanion extends UpdateCompanion<DocumentRow> {
           ..write('revision: $revision, ')
           ..write('syncStatus: $syncStatus, ')
           ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BackupRecordsTable extends BackupRecords
+    with TableInfo<$BackupRecordsTable, BackupRecordRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BackupRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES user_profiles (id)',
+    ),
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES workspaces (id)',
+    ),
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordCountMeta = const VerificationMeta(
+    'recordCount',
+  );
+  @override
+  late final GeneratedColumn<int> recordCount = GeneratedColumn<int>(
+    'record_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _checksumSha256Meta = const VerificationMeta(
+    'checksumSha256',
+  );
+  @override
+  late final GeneratedColumn<String> checksumSha256 = GeneratedColumn<String>(
+    'checksum_sha256',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _errorMessageMeta = const VerificationMeta(
+    'errorMessage',
+  );
+  @override
+  late final GeneratedColumn<String> errorMessage = GeneratedColumn<String>(
+    'error_message',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startedAt = GeneratedColumn<DateTime>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta(
+    'completedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> completedAt = GeneratedColumn<DateTime>(
+    'completed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    userId,
+    workspaceId,
+    status,
+    recordCount,
+    checksumSha256,
+    errorMessage,
+    startedAt,
+    completedAt,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'backup_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BackupRecordRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workspaceIdMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('record_count')) {
+      context.handle(
+        _recordCountMeta,
+        recordCount.isAcceptableOrUnknown(
+          data['record_count']!,
+          _recordCountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('checksum_sha256')) {
+      context.handle(
+        _checksumSha256Meta,
+        checksumSha256.isAcceptableOrUnknown(
+          data['checksum_sha256']!,
+          _checksumSha256Meta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_checksumSha256Meta);
+    }
+    if (data.containsKey('error_message')) {
+      context.handle(
+        _errorMessageMeta,
+        errorMessage.isAcceptableOrUnknown(
+          data['error_message']!,
+          _errorMessageMeta,
+        ),
+      );
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+        _completedAtMeta,
+        completedAt.isAcceptableOrUnknown(
+          data['completed_at']!,
+          _completedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BackupRecordRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BackupRecordRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      recordCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}record_count'],
+      )!,
+      checksumSha256: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}checksum_sha256'],
+      )!,
+      errorMessage: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}error_message'],
+      ),
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}started_at'],
+      )!,
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}completed_at'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $BackupRecordsTable createAlias(String alias) {
+    return $BackupRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class BackupRecordRow extends DataClass implements Insertable<BackupRecordRow> {
+  final String id;
+  final String userId;
+  final String workspaceId;
+  final String status;
+  final int recordCount;
+  final String checksumSha256;
+  final String? errorMessage;
+  final DateTime startedAt;
+  final DateTime? completedAt;
+  final DateTime createdAt;
+  const BackupRecordRow({
+    required this.id,
+    required this.userId,
+    required this.workspaceId,
+    required this.status,
+    required this.recordCount,
+    required this.checksumSha256,
+    this.errorMessage,
+    required this.startedAt,
+    this.completedAt,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['user_id'] = Variable<String>(userId);
+    map['workspace_id'] = Variable<String>(workspaceId);
+    map['status'] = Variable<String>(status);
+    map['record_count'] = Variable<int>(recordCount);
+    map['checksum_sha256'] = Variable<String>(checksumSha256);
+    if (!nullToAbsent || errorMessage != null) {
+      map['error_message'] = Variable<String>(errorMessage);
+    }
+    map['started_at'] = Variable<DateTime>(startedAt);
+    if (!nullToAbsent || completedAt != null) {
+      map['completed_at'] = Variable<DateTime>(completedAt);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  BackupRecordsCompanion toCompanion(bool nullToAbsent) {
+    return BackupRecordsCompanion(
+      id: Value(id),
+      userId: Value(userId),
+      workspaceId: Value(workspaceId),
+      status: Value(status),
+      recordCount: Value(recordCount),
+      checksumSha256: Value(checksumSha256),
+      errorMessage: errorMessage == null && nullToAbsent
+          ? const Value.absent()
+          : Value(errorMessage),
+      startedAt: Value(startedAt),
+      completedAt: completedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(completedAt),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory BackupRecordRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BackupRecordRow(
+      id: serializer.fromJson<String>(json['id']),
+      userId: serializer.fromJson<String>(json['userId']),
+      workspaceId: serializer.fromJson<String>(json['workspaceId']),
+      status: serializer.fromJson<String>(json['status']),
+      recordCount: serializer.fromJson<int>(json['recordCount']),
+      checksumSha256: serializer.fromJson<String>(json['checksumSha256']),
+      errorMessage: serializer.fromJson<String?>(json['errorMessage']),
+      startedAt: serializer.fromJson<DateTime>(json['startedAt']),
+      completedAt: serializer.fromJson<DateTime?>(json['completedAt']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'userId': serializer.toJson<String>(userId),
+      'workspaceId': serializer.toJson<String>(workspaceId),
+      'status': serializer.toJson<String>(status),
+      'recordCount': serializer.toJson<int>(recordCount),
+      'checksumSha256': serializer.toJson<String>(checksumSha256),
+      'errorMessage': serializer.toJson<String?>(errorMessage),
+      'startedAt': serializer.toJson<DateTime>(startedAt),
+      'completedAt': serializer.toJson<DateTime?>(completedAt),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  BackupRecordRow copyWith({
+    String? id,
+    String? userId,
+    String? workspaceId,
+    String? status,
+    int? recordCount,
+    String? checksumSha256,
+    Value<String?> errorMessage = const Value.absent(),
+    DateTime? startedAt,
+    Value<DateTime?> completedAt = const Value.absent(),
+    DateTime? createdAt,
+  }) => BackupRecordRow(
+    id: id ?? this.id,
+    userId: userId ?? this.userId,
+    workspaceId: workspaceId ?? this.workspaceId,
+    status: status ?? this.status,
+    recordCount: recordCount ?? this.recordCount,
+    checksumSha256: checksumSha256 ?? this.checksumSha256,
+    errorMessage: errorMessage.present ? errorMessage.value : this.errorMessage,
+    startedAt: startedAt ?? this.startedAt,
+    completedAt: completedAt.present ? completedAt.value : this.completedAt,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  BackupRecordRow copyWithCompanion(BackupRecordsCompanion data) {
+    return BackupRecordRow(
+      id: data.id.present ? data.id.value : this.id,
+      userId: data.userId.present ? data.userId.value : this.userId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      status: data.status.present ? data.status.value : this.status,
+      recordCount: data.recordCount.present
+          ? data.recordCount.value
+          : this.recordCount,
+      checksumSha256: data.checksumSha256.present
+          ? data.checksumSha256.value
+          : this.checksumSha256,
+      errorMessage: data.errorMessage.present
+          ? data.errorMessage.value
+          : this.errorMessage,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      completedAt: data.completedAt.present
+          ? data.completedAt.value
+          : this.completedAt,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BackupRecordRow(')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('status: $status, ')
+          ..write('recordCount: $recordCount, ')
+          ..write('checksumSha256: $checksumSha256, ')
+          ..write('errorMessage: $errorMessage, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    userId,
+    workspaceId,
+    status,
+    recordCount,
+    checksumSha256,
+    errorMessage,
+    startedAt,
+    completedAt,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BackupRecordRow &&
+          other.id == this.id &&
+          other.userId == this.userId &&
+          other.workspaceId == this.workspaceId &&
+          other.status == this.status &&
+          other.recordCount == this.recordCount &&
+          other.checksumSha256 == this.checksumSha256 &&
+          other.errorMessage == this.errorMessage &&
+          other.startedAt == this.startedAt &&
+          other.completedAt == this.completedAt &&
+          other.createdAt == this.createdAt);
+}
+
+class BackupRecordsCompanion extends UpdateCompanion<BackupRecordRow> {
+  final Value<String> id;
+  final Value<String> userId;
+  final Value<String> workspaceId;
+  final Value<String> status;
+  final Value<int> recordCount;
+  final Value<String> checksumSha256;
+  final Value<String?> errorMessage;
+  final Value<DateTime> startedAt;
+  final Value<DateTime?> completedAt;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const BackupRecordsCompanion({
+    this.id = const Value.absent(),
+    this.userId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.status = const Value.absent(),
+    this.recordCount = const Value.absent(),
+    this.checksumSha256 = const Value.absent(),
+    this.errorMessage = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BackupRecordsCompanion.insert({
+    required String id,
+    required String userId,
+    required String workspaceId,
+    required String status,
+    this.recordCount = const Value.absent(),
+    required String checksumSha256,
+    this.errorMessage = const Value.absent(),
+    required DateTime startedAt,
+    this.completedAt = const Value.absent(),
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       userId = Value(userId),
+       workspaceId = Value(workspaceId),
+       status = Value(status),
+       checksumSha256 = Value(checksumSha256),
+       startedAt = Value(startedAt),
+       createdAt = Value(createdAt);
+  static Insertable<BackupRecordRow> custom({
+    Expression<String>? id,
+    Expression<String>? userId,
+    Expression<String>? workspaceId,
+    Expression<String>? status,
+    Expression<int>? recordCount,
+    Expression<String>? checksumSha256,
+    Expression<String>? errorMessage,
+    Expression<DateTime>? startedAt,
+    Expression<DateTime>? completedAt,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (userId != null) 'user_id': userId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (status != null) 'status': status,
+      if (recordCount != null) 'record_count': recordCount,
+      if (checksumSha256 != null) 'checksum_sha256': checksumSha256,
+      if (errorMessage != null) 'error_message': errorMessage,
+      if (startedAt != null) 'started_at': startedAt,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BackupRecordsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? userId,
+    Value<String>? workspaceId,
+    Value<String>? status,
+    Value<int>? recordCount,
+    Value<String>? checksumSha256,
+    Value<String?>? errorMessage,
+    Value<DateTime>? startedAt,
+    Value<DateTime?>? completedAt,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return BackupRecordsCompanion(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      status: status ?? this.status,
+      recordCount: recordCount ?? this.recordCount,
+      checksumSha256: checksumSha256 ?? this.checksumSha256,
+      errorMessage: errorMessage ?? this.errorMessage,
+      startedAt: startedAt ?? this.startedAt,
+      completedAt: completedAt ?? this.completedAt,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (recordCount.present) {
+      map['record_count'] = Variable<int>(recordCount.value);
+    }
+    if (checksumSha256.present) {
+      map['checksum_sha256'] = Variable<String>(checksumSha256.value);
+    }
+    if (errorMessage.present) {
+      map['error_message'] = Variable<String>(errorMessage.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<DateTime>(startedAt.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<DateTime>(completedAt.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BackupRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('status: $status, ')
+          ..write('recordCount: $recordCount, ')
+          ..write('checksumSha256: $checksumSha256, ')
+          ..write('errorMessage: $errorMessage, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $WorkspaceInvitationsTable extends WorkspaceInvitations
+    with TableInfo<$WorkspaceInvitationsTable, WorkspaceInvitationRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WorkspaceInvitationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES workspaces (id)',
+    ),
+  );
+  static const VerificationMeta _invitedEmailMeta = const VerificationMeta(
+    'invitedEmail',
+  );
+  @override
+  late final GeneratedColumn<String> invitedEmail = GeneratedColumn<String>(
+    'invited_email',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _roleMeta = const VerificationMeta('role');
+  @override
+  late final GeneratedColumn<String> role = GeneratedColumn<String>(
+    'role',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tokenHashMeta = const VerificationMeta(
+    'tokenHash',
+  );
+  @override
+  late final GeneratedColumn<String> tokenHash = GeneratedColumn<String>(
+    'token_hash',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('pending'),
+  );
+  static const VerificationMeta _expiresAtMeta = const VerificationMeta(
+    'expiresAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> expiresAt = GeneratedColumn<DateTime>(
+    'expires_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    workspaceId,
+    invitedEmail,
+    role,
+    tokenHash,
+    status,
+    expiresAt,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'workspace_invitations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WorkspaceInvitationRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workspaceIdMeta);
+    }
+    if (data.containsKey('invited_email')) {
+      context.handle(
+        _invitedEmailMeta,
+        invitedEmail.isAcceptableOrUnknown(
+          data['invited_email']!,
+          _invitedEmailMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_invitedEmailMeta);
+    }
+    if (data.containsKey('role')) {
+      context.handle(
+        _roleMeta,
+        role.isAcceptableOrUnknown(data['role']!, _roleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_roleMeta);
+    }
+    if (data.containsKey('token_hash')) {
+      context.handle(
+        _tokenHashMeta,
+        tokenHash.isAcceptableOrUnknown(data['token_hash']!, _tokenHashMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tokenHashMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('expires_at')) {
+      context.handle(
+        _expiresAtMeta,
+        expiresAt.isAcceptableOrUnknown(data['expires_at']!, _expiresAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_expiresAtMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WorkspaceInvitationRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WorkspaceInvitationRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      )!,
+      invitedEmail: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}invited_email'],
+      )!,
+      role: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}role'],
+      )!,
+      tokenHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}token_hash'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      expiresAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}expires_at'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $WorkspaceInvitationsTable createAlias(String alias) {
+    return $WorkspaceInvitationsTable(attachedDatabase, alias);
+  }
+}
+
+class WorkspaceInvitationRow extends DataClass
+    implements Insertable<WorkspaceInvitationRow> {
+  final String id;
+  final String workspaceId;
+  final String invitedEmail;
+  final String role;
+  final String tokenHash;
+  final String status;
+  final DateTime expiresAt;
+  final DateTime createdAt;
+  const WorkspaceInvitationRow({
+    required this.id,
+    required this.workspaceId,
+    required this.invitedEmail,
+    required this.role,
+    required this.tokenHash,
+    required this.status,
+    required this.expiresAt,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['workspace_id'] = Variable<String>(workspaceId);
+    map['invited_email'] = Variable<String>(invitedEmail);
+    map['role'] = Variable<String>(role);
+    map['token_hash'] = Variable<String>(tokenHash);
+    map['status'] = Variable<String>(status);
+    map['expires_at'] = Variable<DateTime>(expiresAt);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  WorkspaceInvitationsCompanion toCompanion(bool nullToAbsent) {
+    return WorkspaceInvitationsCompanion(
+      id: Value(id),
+      workspaceId: Value(workspaceId),
+      invitedEmail: Value(invitedEmail),
+      role: Value(role),
+      tokenHash: Value(tokenHash),
+      status: Value(status),
+      expiresAt: Value(expiresAt),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory WorkspaceInvitationRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WorkspaceInvitationRow(
+      id: serializer.fromJson<String>(json['id']),
+      workspaceId: serializer.fromJson<String>(json['workspaceId']),
+      invitedEmail: serializer.fromJson<String>(json['invitedEmail']),
+      role: serializer.fromJson<String>(json['role']),
+      tokenHash: serializer.fromJson<String>(json['tokenHash']),
+      status: serializer.fromJson<String>(json['status']),
+      expiresAt: serializer.fromJson<DateTime>(json['expiresAt']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'workspaceId': serializer.toJson<String>(workspaceId),
+      'invitedEmail': serializer.toJson<String>(invitedEmail),
+      'role': serializer.toJson<String>(role),
+      'tokenHash': serializer.toJson<String>(tokenHash),
+      'status': serializer.toJson<String>(status),
+      'expiresAt': serializer.toJson<DateTime>(expiresAt),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  WorkspaceInvitationRow copyWith({
+    String? id,
+    String? workspaceId,
+    String? invitedEmail,
+    String? role,
+    String? tokenHash,
+    String? status,
+    DateTime? expiresAt,
+    DateTime? createdAt,
+  }) => WorkspaceInvitationRow(
+    id: id ?? this.id,
+    workspaceId: workspaceId ?? this.workspaceId,
+    invitedEmail: invitedEmail ?? this.invitedEmail,
+    role: role ?? this.role,
+    tokenHash: tokenHash ?? this.tokenHash,
+    status: status ?? this.status,
+    expiresAt: expiresAt ?? this.expiresAt,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  WorkspaceInvitationRow copyWithCompanion(WorkspaceInvitationsCompanion data) {
+    return WorkspaceInvitationRow(
+      id: data.id.present ? data.id.value : this.id,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      invitedEmail: data.invitedEmail.present
+          ? data.invitedEmail.value
+          : this.invitedEmail,
+      role: data.role.present ? data.role.value : this.role,
+      tokenHash: data.tokenHash.present ? data.tokenHash.value : this.tokenHash,
+      status: data.status.present ? data.status.value : this.status,
+      expiresAt: data.expiresAt.present ? data.expiresAt.value : this.expiresAt,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorkspaceInvitationRow(')
+          ..write('id: $id, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('invitedEmail: $invitedEmail, ')
+          ..write('role: $role, ')
+          ..write('tokenHash: $tokenHash, ')
+          ..write('status: $status, ')
+          ..write('expiresAt: $expiresAt, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    workspaceId,
+    invitedEmail,
+    role,
+    tokenHash,
+    status,
+    expiresAt,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WorkspaceInvitationRow &&
+          other.id == this.id &&
+          other.workspaceId == this.workspaceId &&
+          other.invitedEmail == this.invitedEmail &&
+          other.role == this.role &&
+          other.tokenHash == this.tokenHash &&
+          other.status == this.status &&
+          other.expiresAt == this.expiresAt &&
+          other.createdAt == this.createdAt);
+}
+
+class WorkspaceInvitationsCompanion
+    extends UpdateCompanion<WorkspaceInvitationRow> {
+  final Value<String> id;
+  final Value<String> workspaceId;
+  final Value<String> invitedEmail;
+  final Value<String> role;
+  final Value<String> tokenHash;
+  final Value<String> status;
+  final Value<DateTime> expiresAt;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const WorkspaceInvitationsCompanion({
+    this.id = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.invitedEmail = const Value.absent(),
+    this.role = const Value.absent(),
+    this.tokenHash = const Value.absent(),
+    this.status = const Value.absent(),
+    this.expiresAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WorkspaceInvitationsCompanion.insert({
+    required String id,
+    required String workspaceId,
+    required String invitedEmail,
+    required String role,
+    required String tokenHash,
+    this.status = const Value.absent(),
+    required DateTime expiresAt,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       workspaceId = Value(workspaceId),
+       invitedEmail = Value(invitedEmail),
+       role = Value(role),
+       tokenHash = Value(tokenHash),
+       expiresAt = Value(expiresAt),
+       createdAt = Value(createdAt);
+  static Insertable<WorkspaceInvitationRow> custom({
+    Expression<String>? id,
+    Expression<String>? workspaceId,
+    Expression<String>? invitedEmail,
+    Expression<String>? role,
+    Expression<String>? tokenHash,
+    Expression<String>? status,
+    Expression<DateTime>? expiresAt,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (invitedEmail != null) 'invited_email': invitedEmail,
+      if (role != null) 'role': role,
+      if (tokenHash != null) 'token_hash': tokenHash,
+      if (status != null) 'status': status,
+      if (expiresAt != null) 'expires_at': expiresAt,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WorkspaceInvitationsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? workspaceId,
+    Value<String>? invitedEmail,
+    Value<String>? role,
+    Value<String>? tokenHash,
+    Value<String>? status,
+    Value<DateTime>? expiresAt,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return WorkspaceInvitationsCompanion(
+      id: id ?? this.id,
+      workspaceId: workspaceId ?? this.workspaceId,
+      invitedEmail: invitedEmail ?? this.invitedEmail,
+      role: role ?? this.role,
+      tokenHash: tokenHash ?? this.tokenHash,
+      status: status ?? this.status,
+      expiresAt: expiresAt ?? this.expiresAt,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (invitedEmail.present) {
+      map['invited_email'] = Variable<String>(invitedEmail.value);
+    }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
+    if (tokenHash.present) {
+      map['token_hash'] = Variable<String>(tokenHash.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (expiresAt.present) {
+      map['expires_at'] = Variable<DateTime>(expiresAt.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorkspaceInvitationsCompanion(')
+          ..write('id: $id, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('invitedEmail: $invitedEmail, ')
+          ..write('role: $role, ')
+          ..write('tokenHash: $tokenHash, ')
+          ..write('status: $status, ')
+          ..write('expiresAt: $expiresAt, ')
+          ..write('createdAt: $createdAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -23520,6 +25090,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SyncMetadataTable syncMetadata = $SyncMetadataTable(this);
   late final $DeviceRegistryTable deviceRegistry = $DeviceRegistryTable(this);
   late final $DocumentsTable documents = $DocumentsTable(this);
+  late final $BackupRecordsTable backupRecords = $BackupRecordsTable(this);
+  late final $WorkspaceInvitationsTable workspaceInvitations =
+      $WorkspaceInvitationsTable(this);
   late final Index idxWorkspacesOwner = Index(
     'idx_workspaces_owner',
     'CREATE INDEX idx_workspaces_owner ON workspaces (owner_user_id)',
@@ -23648,6 +25221,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_documents_ws',
     'CREATE INDEX idx_documents_ws ON documents (workspace_id)',
   );
+  late final Index idxBackupRecordsWs = Index(
+    'idx_backup_records_ws',
+    'CREATE INDEX idx_backup_records_ws ON backup_records (workspace_id, created_at)',
+  );
+  late final Index idxWsInvitationsWs = Index(
+    'idx_ws_invitations_ws',
+    'CREATE INDEX idx_ws_invitations_ws ON workspace_invitations (workspace_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -23681,6 +25262,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     syncMetadata,
     deviceRegistry,
     documents,
+    backupRecords,
+    workspaceInvitations,
     idxWorkspacesOwner,
     idxWorkspacesSync,
     idxWorkspaceMembersWs,
@@ -23713,6 +25296,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxSyncQueueWs,
     idxSyncMetadataWs,
     idxDocumentsWs,
+    idxBackupRecordsWs,
+    idxWsInvitationsWs,
   ];
 }
 
@@ -23725,6 +25310,9 @@ typedef $$UserProfilesTableCreateCompanionBuilder =
       Value<String> preferredLanguage,
       Value<bool> isLocalOnly,
       Value<String?> authSubjectId,
+      Value<String?> avatarUrl,
+      Value<String> accountStatus,
+      Value<DateTime?> lastLoginAt,
       required DateTime createdAt,
       required DateTime updatedAt,
       Value<int> revision,
@@ -23741,6 +25329,9 @@ typedef $$UserProfilesTableUpdateCompanionBuilder =
       Value<String> preferredLanguage,
       Value<bool> isLocalOnly,
       Value<String?> authSubjectId,
+      Value<String?> avatarUrl,
+      Value<String> accountStatus,
+      Value<DateTime?> lastLoginAt,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> revision,
@@ -23808,6 +25399,24 @@ final class $$UserProfilesTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$BackupRecordsTable, List<BackupRecordRow>>
+  _backupRecordsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.backupRecords,
+    aliasName: 'user_profiles__id__backup_records__user_id',
+  );
+
+  $$BackupRecordsTableProcessedTableManager get backupRecordsRefs {
+    final manager = $$BackupRecordsTableTableManager(
+      $_db,
+      $_db.backupRecords,
+    ).filter((f) => f.userId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_backupRecordsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$UserProfilesTableFilterComposer
@@ -23851,6 +25460,21 @@ class $$UserProfilesTableFilterComposer
 
   ColumnFilters<String> get authSubjectId => $composableBuilder(
     column: $table.authSubjectId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get avatarUrl => $composableBuilder(
+    column: $table.avatarUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountStatus => $composableBuilder(
+    column: $table.accountStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastLoginAt => $composableBuilder(
+    column: $table.lastLoginAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -23953,6 +25577,31 @@ class $$UserProfilesTableFilterComposer
     );
     return f(composer);
   }
+
+  Expression<bool> backupRecordsRefs(
+    Expression<bool> Function($$BackupRecordsTableFilterComposer f) f,
+  ) {
+    final $$BackupRecordsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.backupRecords,
+      getReferencedColumn: (t) => t.userId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BackupRecordsTableFilterComposer(
+            $db: $db,
+            $table: $db.backupRecords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$UserProfilesTableOrderingComposer
@@ -23996,6 +25645,21 @@ class $$UserProfilesTableOrderingComposer
 
   ColumnOrderings<String> get authSubjectId => $composableBuilder(
     column: $table.authSubjectId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get avatarUrl => $composableBuilder(
+    column: $table.avatarUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountStatus => $composableBuilder(
+    column: $table.accountStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastLoginAt => $composableBuilder(
+    column: $table.lastLoginAt,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -24058,6 +25722,19 @@ class $$UserProfilesTableAnnotationComposer
 
   GeneratedColumn<String> get authSubjectId => $composableBuilder(
     column: $table.authSubjectId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get avatarUrl =>
+      $composableBuilder(column: $table.avatarUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get accountStatus => $composableBuilder(
+    column: $table.accountStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastLoginAt => $composableBuilder(
+    column: $table.lastLoginAt,
     builder: (column) => column,
   );
 
@@ -24152,6 +25829,31 @@ class $$UserProfilesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> backupRecordsRefs<T extends Object>(
+    Expression<T> Function($$BackupRecordsTableAnnotationComposer a) f,
+  ) {
+    final $$BackupRecordsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.backupRecords,
+      getReferencedColumn: (t) => t.userId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BackupRecordsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.backupRecords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$UserProfilesTableTableManager
@@ -24171,6 +25873,7 @@ class $$UserProfilesTableTableManager
             bool workspacesRefs,
             bool workspaceMembersRefs,
             bool deviceRegistryRefs,
+            bool backupRecordsRefs,
           })
         > {
   $$UserProfilesTableTableManager(_$AppDatabase db, $UserProfilesTable table)
@@ -24193,6 +25896,9 @@ class $$UserProfilesTableTableManager
                 Value<String> preferredLanguage = const Value.absent(),
                 Value<bool> isLocalOnly = const Value.absent(),
                 Value<String?> authSubjectId = const Value.absent(),
+                Value<String?> avatarUrl = const Value.absent(),
+                Value<String> accountStatus = const Value.absent(),
+                Value<DateTime?> lastLoginAt = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> revision = const Value.absent(),
@@ -24207,6 +25913,9 @@ class $$UserProfilesTableTableManager
                 preferredLanguage: preferredLanguage,
                 isLocalOnly: isLocalOnly,
                 authSubjectId: authSubjectId,
+                avatarUrl: avatarUrl,
+                accountStatus: accountStatus,
+                lastLoginAt: lastLoginAt,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 revision: revision,
@@ -24223,6 +25932,9 @@ class $$UserProfilesTableTableManager
                 Value<String> preferredLanguage = const Value.absent(),
                 Value<bool> isLocalOnly = const Value.absent(),
                 Value<String?> authSubjectId = const Value.absent(),
+                Value<String?> avatarUrl = const Value.absent(),
+                Value<String> accountStatus = const Value.absent(),
+                Value<DateTime?> lastLoginAt = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
                 Value<int> revision = const Value.absent(),
@@ -24237,6 +25949,9 @@ class $$UserProfilesTableTableManager
                 preferredLanguage: preferredLanguage,
                 isLocalOnly: isLocalOnly,
                 authSubjectId: authSubjectId,
+                avatarUrl: avatarUrl,
+                accountStatus: accountStatus,
+                lastLoginAt: lastLoginAt,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 revision: revision,
@@ -24257,6 +25972,7 @@ class $$UserProfilesTableTableManager
                 workspacesRefs = false,
                 workspaceMembersRefs = false,
                 deviceRegistryRefs = false,
+                backupRecordsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -24264,6 +25980,7 @@ class $$UserProfilesTableTableManager
                     if (workspacesRefs) db.workspaces,
                     if (workspaceMembersRefs) db.workspaceMembers,
                     if (deviceRegistryRefs) db.deviceRegistry,
+                    if (backupRecordsRefs) db.backupRecords,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -24331,6 +26048,27 @@ class $$UserProfilesTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (backupRecordsRefs)
+                        await $_getPrefetchedData<
+                          UserProfileRow,
+                          $UserProfilesTable,
+                          BackupRecordRow
+                        >(
+                          currentTable: table,
+                          referencedTable: $$UserProfilesTableReferences
+                              ._backupRecordsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$UserProfilesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).backupRecordsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.userId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -24355,6 +26093,7 @@ typedef $$UserProfilesTableProcessedTableManager =
         bool workspacesRefs,
         bool workspaceMembersRefs,
         bool deviceRegistryRefs,
+        bool backupRecordsRefs,
       })
     >;
 typedef $$WorkspacesTableCreateCompanionBuilder =
@@ -24870,6 +26609,49 @@ final class $$WorkspacesTableReferences
     ).filter((f) => f.workspaceId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_documentsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$BackupRecordsTable, List<BackupRecordRow>>
+  _backupRecordsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.backupRecords,
+    aliasName: 'workspaces__id__backup_records__workspace_id',
+  );
+
+  $$BackupRecordsTableProcessedTableManager get backupRecordsRefs {
+    final manager = $$BackupRecordsTableTableManager(
+      $_db,
+      $_db.backupRecords,
+    ).filter((f) => f.workspaceId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_backupRecordsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $WorkspaceInvitationsTable,
+    List<WorkspaceInvitationRow>
+  >
+  _workspaceInvitationsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.workspaceInvitations,
+        aliasName: 'workspaces__id__workspace_invitations__workspace_id',
+      );
+
+  $$WorkspaceInvitationsTableProcessedTableManager
+  get workspaceInvitationsRefs {
+    final manager = $$WorkspaceInvitationsTableTableManager(
+      $_db,
+      $_db.workspaceInvitations,
+    ).filter((f) => f.workspaceId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _workspaceInvitationsRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -25580,6 +27362,56 @@ class $$WorkspacesTableFilterComposer
           }) => $$DocumentsTableFilterComposer(
             $db: $db,
             $table: $db.documents,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> backupRecordsRefs(
+    Expression<bool> Function($$BackupRecordsTableFilterComposer f) f,
+  ) {
+    final $$BackupRecordsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.backupRecords,
+      getReferencedColumn: (t) => t.workspaceId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BackupRecordsTableFilterComposer(
+            $db: $db,
+            $table: $db.backupRecords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> workspaceInvitationsRefs(
+    Expression<bool> Function($$WorkspaceInvitationsTableFilterComposer f) f,
+  ) {
+    final $$WorkspaceInvitationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.workspaceInvitations,
+      getReferencedColumn: (t) => t.workspaceId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WorkspaceInvitationsTableFilterComposer(
+            $db: $db,
+            $table: $db.workspaceInvitations,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -26377,6 +28209,57 @@ class $$WorkspacesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> backupRecordsRefs<T extends Object>(
+    Expression<T> Function($$BackupRecordsTableAnnotationComposer a) f,
+  ) {
+    final $$BackupRecordsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.backupRecords,
+      getReferencedColumn: (t) => t.workspaceId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BackupRecordsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.backupRecords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> workspaceInvitationsRefs<T extends Object>(
+    Expression<T> Function($$WorkspaceInvitationsTableAnnotationComposer a) f,
+  ) {
+    final $$WorkspaceInvitationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.workspaceInvitations,
+          getReferencedColumn: (t) => t.workspaceId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$WorkspaceInvitationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.workspaceInvitations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$WorkspacesTableTableManager
@@ -26419,6 +28302,8 @@ class $$WorkspacesTableTableManager
             bool syncQueueRefs,
             bool syncMetadataRefs,
             bool documentsRefs,
+            bool backupRecordsRefs,
+            bool workspaceInvitationsRefs,
           })
         > {
   $$WorkspacesTableTableManager(_$AppDatabase db, $WorkspacesTable table)
@@ -26528,6 +28413,8 @@ class $$WorkspacesTableTableManager
                 syncQueueRefs = false,
                 syncMetadataRefs = false,
                 documentsRefs = false,
+                backupRecordsRefs = false,
+                workspaceInvitationsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -26557,6 +28444,8 @@ class $$WorkspacesTableTableManager
                     if (syncQueueRefs) db.syncQueue,
                     if (syncMetadataRefs) db.syncMetadata,
                     if (documentsRefs) db.documents,
+                    if (backupRecordsRefs) db.backupRecords,
+                    if (workspaceInvitationsRefs) db.workspaceInvitations,
                   ],
                   addJoins:
                       <
@@ -27118,6 +29007,48 @@ class $$WorkspacesTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (backupRecordsRefs)
+                        await $_getPrefetchedData<
+                          WorkspaceRow,
+                          $WorkspacesTable,
+                          BackupRecordRow
+                        >(
+                          currentTable: table,
+                          referencedTable: $$WorkspacesTableReferences
+                              ._backupRecordsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$WorkspacesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).backupRecordsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.workspaceId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (workspaceInvitationsRefs)
+                        await $_getPrefetchedData<
+                          WorkspaceRow,
+                          $WorkspacesTable,
+                          WorkspaceInvitationRow
+                        >(
+                          currentTable: table,
+                          referencedTable: $$WorkspacesTableReferences
+                              ._workspaceInvitationsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$WorkspacesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).workspaceInvitationsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.workspaceId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -27165,6 +29096,8 @@ typedef $$WorkspacesTableProcessedTableManager =
         bool syncQueueRefs,
         bool syncMetadataRefs,
         bool documentsRefs,
+        bool backupRecordsRefs,
+        bool workspaceInvitationsRefs,
       })
     >;
 typedef $$WorkspaceMembersTableCreateCompanionBuilder =
@@ -43156,6 +45089,9 @@ typedef $$DeviceRegistryTableCreateCompanionBuilder =
       required String userId,
       required String deviceName,
       required String platform,
+      Value<String> appVersion,
+      Value<String> status,
+      Value<DateTime?> lastSyncAt,
       required DateTime lastSeenAt,
       required DateTime createdAt,
       required DateTime updatedAt,
@@ -43168,6 +45104,9 @@ typedef $$DeviceRegistryTableUpdateCompanionBuilder =
       Value<String> userId,
       Value<String> deviceName,
       Value<String> platform,
+      Value<String> appVersion,
+      Value<String> status,
+      Value<DateTime?> lastSyncAt,
       Value<DateTime> lastSeenAt,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
@@ -43223,6 +45162,21 @@ class $$DeviceRegistryTableFilterComposer
 
   ColumnFilters<String> get platform => $composableBuilder(
     column: $table.platform,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get appVersion => $composableBuilder(
+    column: $table.appVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncAt => $composableBuilder(
+    column: $table.lastSyncAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -43294,6 +45248,21 @@ class $$DeviceRegistryTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get appVersion => $composableBuilder(
+    column: $table.appVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncAt => $composableBuilder(
+    column: $table.lastSyncAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get lastSeenAt => $composableBuilder(
     column: $table.lastSeenAt,
     builder: (column) => ColumnOrderings(column),
@@ -43357,6 +45326,19 @@ class $$DeviceRegistryTableAnnotationComposer
 
   GeneratedColumn<String> get platform =>
       $composableBuilder(column: $table.platform, builder: (column) => column);
+
+  GeneratedColumn<String> get appVersion => $composableBuilder(
+    column: $table.appVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastSyncAt => $composableBuilder(
+    column: $table.lastSyncAt,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get lastSeenAt => $composableBuilder(
     column: $table.lastSeenAt,
@@ -43432,6 +45414,9 @@ class $$DeviceRegistryTableTableManager
                 Value<String> userId = const Value.absent(),
                 Value<String> deviceName = const Value.absent(),
                 Value<String> platform = const Value.absent(),
+                Value<String> appVersion = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime?> lastSyncAt = const Value.absent(),
                 Value<DateTime> lastSeenAt = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
@@ -43442,6 +45427,9 @@ class $$DeviceRegistryTableTableManager
                 userId: userId,
                 deviceName: deviceName,
                 platform: platform,
+                appVersion: appVersion,
+                status: status,
+                lastSyncAt: lastSyncAt,
                 lastSeenAt: lastSeenAt,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -43454,6 +45442,9 @@ class $$DeviceRegistryTableTableManager
                 required String userId,
                 required String deviceName,
                 required String platform,
+                Value<String> appVersion = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime?> lastSyncAt = const Value.absent(),
                 required DateTime lastSeenAt,
                 required DateTime createdAt,
                 required DateTime updatedAt,
@@ -43464,6 +45455,9 @@ class $$DeviceRegistryTableTableManager
                 userId: userId,
                 deviceName: deviceName,
                 platform: platform,
+                appVersion: appVersion,
+                status: status,
+                lastSyncAt: lastSyncAt,
                 lastSeenAt: lastSeenAt,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -43547,6 +45541,8 @@ typedef $$DocumentsTableCreateCompanionBuilder =
       required String fileName,
       required String mimeType,
       required String localPrivatePath,
+      Value<String?> cloudStoragePath,
+      Value<DateTime?> cloudUploadedAt,
       required String sha256Checksum,
       required int sizeBytes,
       required DateTime createdAt,
@@ -43565,6 +45561,8 @@ typedef $$DocumentsTableUpdateCompanionBuilder =
       Value<String> fileName,
       Value<String> mimeType,
       Value<String> localPrivatePath,
+      Value<String?> cloudStoragePath,
+      Value<DateTime?> cloudUploadedAt,
       Value<String> sha256Checksum,
       Value<int> sizeBytes,
       Value<DateTime> createdAt,
@@ -43633,6 +45631,16 @@ class $$DocumentsTableFilterComposer
 
   ColumnFilters<String> get localPrivatePath => $composableBuilder(
     column: $table.localPrivatePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cloudStoragePath => $composableBuilder(
+    column: $table.cloudStoragePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get cloudUploadedAt => $composableBuilder(
+    column: $table.cloudUploadedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -43734,6 +45742,16 @@ class $$DocumentsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get cloudStoragePath => $composableBuilder(
+    column: $table.cloudStoragePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get cloudUploadedAt => $composableBuilder(
+    column: $table.cloudUploadedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get sha256Checksum => $composableBuilder(
     column: $table.sha256Checksum,
     builder: (column) => ColumnOrderings(column),
@@ -43826,6 +45844,16 @@ class $$DocumentsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get cloudStoragePath => $composableBuilder(
+    column: $table.cloudStoragePath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get cloudUploadedAt => $composableBuilder(
+    column: $table.cloudUploadedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get sha256Checksum => $composableBuilder(
     column: $table.sha256Checksum,
     builder: (column) => column,
@@ -43910,6 +45938,8 @@ class $$DocumentsTableTableManager
                 Value<String> fileName = const Value.absent(),
                 Value<String> mimeType = const Value.absent(),
                 Value<String> localPrivatePath = const Value.absent(),
+                Value<String?> cloudStoragePath = const Value.absent(),
+                Value<DateTime?> cloudUploadedAt = const Value.absent(),
                 Value<String> sha256Checksum = const Value.absent(),
                 Value<int> sizeBytes = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
@@ -43926,6 +45956,8 @@ class $$DocumentsTableTableManager
                 fileName: fileName,
                 mimeType: mimeType,
                 localPrivatePath: localPrivatePath,
+                cloudStoragePath: cloudStoragePath,
+                cloudUploadedAt: cloudUploadedAt,
                 sha256Checksum: sha256Checksum,
                 sizeBytes: sizeBytes,
                 createdAt: createdAt,
@@ -43944,6 +45976,8 @@ class $$DocumentsTableTableManager
                 required String fileName,
                 required String mimeType,
                 required String localPrivatePath,
+                Value<String?> cloudStoragePath = const Value.absent(),
+                Value<DateTime?> cloudUploadedAt = const Value.absent(),
                 required String sha256Checksum,
                 required int sizeBytes,
                 required DateTime createdAt,
@@ -43960,6 +45994,8 @@ class $$DocumentsTableTableManager
                 fileName: fileName,
                 mimeType: mimeType,
                 localPrivatePath: localPrivatePath,
+                cloudStoragePath: cloudStoragePath,
+                cloudUploadedAt: cloudUploadedAt,
                 sha256Checksum: sha256Checksum,
                 sizeBytes: sizeBytes,
                 createdAt: createdAt,
@@ -44036,6 +46072,912 @@ typedef $$DocumentsTableProcessedTableManager =
       DocumentRow,
       PrefetchHooks Function({bool workspaceId})
     >;
+typedef $$BackupRecordsTableCreateCompanionBuilder =
+    BackupRecordsCompanion Function({
+      required String id,
+      required String userId,
+      required String workspaceId,
+      required String status,
+      Value<int> recordCount,
+      required String checksumSha256,
+      Value<String?> errorMessage,
+      required DateTime startedAt,
+      Value<DateTime?> completedAt,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$BackupRecordsTableUpdateCompanionBuilder =
+    BackupRecordsCompanion Function({
+      Value<String> id,
+      Value<String> userId,
+      Value<String> workspaceId,
+      Value<String> status,
+      Value<int> recordCount,
+      Value<String> checksumSha256,
+      Value<String?> errorMessage,
+      Value<DateTime> startedAt,
+      Value<DateTime?> completedAt,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$BackupRecordsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $BackupRecordsTable, BackupRecordRow> {
+  $$BackupRecordsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $UserProfilesTable _userIdTable(_$AppDatabase db) =>
+      db.userProfiles.createAlias('backup_records__user_id__user_profiles__id');
+
+  $$UserProfilesTableProcessedTableManager get userId {
+    final $_column = $_itemColumn<String>('user_id')!;
+
+    final manager = $$UserProfilesTableTableManager(
+      $_db,
+      $_db.userProfiles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_userIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $WorkspacesTable _workspaceIdTable(_$AppDatabase db) =>
+      db.workspaces.createAlias('backup_records__workspace_id__workspaces__id');
+
+  $$WorkspacesTableProcessedTableManager get workspaceId {
+    final $_column = $_itemColumn<String>('workspace_id')!;
+
+    final manager = $$WorkspacesTableTableManager(
+      $_db,
+      $_db.workspaces,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_workspaceIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$BackupRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $BackupRecordsTable> {
+  $$BackupRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get recordCount => $composableBuilder(
+    column: $table.recordCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get checksumSha256 => $composableBuilder(
+    column: $table.checksumSha256,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get errorMessage => $composableBuilder(
+    column: $table.errorMessage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$UserProfilesTableFilterComposer get userId {
+    final $$UserProfilesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.userId,
+      referencedTable: $db.userProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$UserProfilesTableFilterComposer(
+            $db: $db,
+            $table: $db.userProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$WorkspacesTableFilterComposer get workspaceId {
+    final $$WorkspacesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.workspaceId,
+      referencedTable: $db.workspaces,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WorkspacesTableFilterComposer(
+            $db: $db,
+            $table: $db.workspaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BackupRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $BackupRecordsTable> {
+  $$BackupRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get recordCount => $composableBuilder(
+    column: $table.recordCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get checksumSha256 => $composableBuilder(
+    column: $table.checksumSha256,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get errorMessage => $composableBuilder(
+    column: $table.errorMessage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$UserProfilesTableOrderingComposer get userId {
+    final $$UserProfilesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.userId,
+      referencedTable: $db.userProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$UserProfilesTableOrderingComposer(
+            $db: $db,
+            $table: $db.userProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$WorkspacesTableOrderingComposer get workspaceId {
+    final $$WorkspacesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.workspaceId,
+      referencedTable: $db.workspaces,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WorkspacesTableOrderingComposer(
+            $db: $db,
+            $table: $db.workspaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BackupRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BackupRecordsTable> {
+  $$BackupRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<int> get recordCount => $composableBuilder(
+    column: $table.recordCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get checksumSha256 => $composableBuilder(
+    column: $table.checksumSha256,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get errorMessage => $composableBuilder(
+    column: $table.errorMessage,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$UserProfilesTableAnnotationComposer get userId {
+    final $$UserProfilesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.userId,
+      referencedTable: $db.userProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$UserProfilesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.userProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$WorkspacesTableAnnotationComposer get workspaceId {
+    final $$WorkspacesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.workspaceId,
+      referencedTable: $db.workspaces,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WorkspacesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.workspaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BackupRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BackupRecordsTable,
+          BackupRecordRow,
+          $$BackupRecordsTableFilterComposer,
+          $$BackupRecordsTableOrderingComposer,
+          $$BackupRecordsTableAnnotationComposer,
+          $$BackupRecordsTableCreateCompanionBuilder,
+          $$BackupRecordsTableUpdateCompanionBuilder,
+          (BackupRecordRow, $$BackupRecordsTableReferences),
+          BackupRecordRow,
+          PrefetchHooks Function({bool userId, bool workspaceId})
+        > {
+  $$BackupRecordsTableTableManager(_$AppDatabase db, $BackupRecordsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BackupRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BackupRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BackupRecordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> userId = const Value.absent(),
+                Value<String> workspaceId = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> recordCount = const Value.absent(),
+                Value<String> checksumSha256 = const Value.absent(),
+                Value<String?> errorMessage = const Value.absent(),
+                Value<DateTime> startedAt = const Value.absent(),
+                Value<DateTime?> completedAt = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BackupRecordsCompanion(
+                id: id,
+                userId: userId,
+                workspaceId: workspaceId,
+                status: status,
+                recordCount: recordCount,
+                checksumSha256: checksumSha256,
+                errorMessage: errorMessage,
+                startedAt: startedAt,
+                completedAt: completedAt,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String userId,
+                required String workspaceId,
+                required String status,
+                Value<int> recordCount = const Value.absent(),
+                required String checksumSha256,
+                Value<String?> errorMessage = const Value.absent(),
+                required DateTime startedAt,
+                Value<DateTime?> completedAt = const Value.absent(),
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => BackupRecordsCompanion.insert(
+                id: id,
+                userId: userId,
+                workspaceId: workspaceId,
+                status: status,
+                recordCount: recordCount,
+                checksumSha256: checksumSha256,
+                errorMessage: errorMessage,
+                startedAt: startedAt,
+                completedAt: completedAt,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$BackupRecordsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({userId = false, workspaceId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (userId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.userId,
+                                referencedTable: $$BackupRecordsTableReferences
+                                    ._userIdTable(db),
+                                referencedColumn: $$BackupRecordsTableReferences
+                                    ._userIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+                    if (workspaceId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.workspaceId,
+                                referencedTable: $$BackupRecordsTableReferences
+                                    ._workspaceIdTable(db),
+                                referencedColumn: $$BackupRecordsTableReferences
+                                    ._workspaceIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$BackupRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BackupRecordsTable,
+      BackupRecordRow,
+      $$BackupRecordsTableFilterComposer,
+      $$BackupRecordsTableOrderingComposer,
+      $$BackupRecordsTableAnnotationComposer,
+      $$BackupRecordsTableCreateCompanionBuilder,
+      $$BackupRecordsTableUpdateCompanionBuilder,
+      (BackupRecordRow, $$BackupRecordsTableReferences),
+      BackupRecordRow,
+      PrefetchHooks Function({bool userId, bool workspaceId})
+    >;
+typedef $$WorkspaceInvitationsTableCreateCompanionBuilder =
+    WorkspaceInvitationsCompanion Function({
+      required String id,
+      required String workspaceId,
+      required String invitedEmail,
+      required String role,
+      required String tokenHash,
+      Value<String> status,
+      required DateTime expiresAt,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$WorkspaceInvitationsTableUpdateCompanionBuilder =
+    WorkspaceInvitationsCompanion Function({
+      Value<String> id,
+      Value<String> workspaceId,
+      Value<String> invitedEmail,
+      Value<String> role,
+      Value<String> tokenHash,
+      Value<String> status,
+      Value<DateTime> expiresAt,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$WorkspaceInvitationsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $WorkspaceInvitationsTable,
+          WorkspaceInvitationRow
+        > {
+  $$WorkspaceInvitationsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $WorkspacesTable _workspaceIdTable(_$AppDatabase db) => db.workspaces
+      .createAlias('workspace_invitations__workspace_id__workspaces__id');
+
+  $$WorkspacesTableProcessedTableManager get workspaceId {
+    final $_column = $_itemColumn<String>('workspace_id')!;
+
+    final manager = $$WorkspacesTableTableManager(
+      $_db,
+      $_db.workspaces,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_workspaceIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$WorkspaceInvitationsTableFilterComposer
+    extends Composer<_$AppDatabase, $WorkspaceInvitationsTable> {
+  $$WorkspaceInvitationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get invitedEmail => $composableBuilder(
+    column: $table.invitedEmail,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tokenHash => $composableBuilder(
+    column: $table.tokenHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get expiresAt => $composableBuilder(
+    column: $table.expiresAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$WorkspacesTableFilterComposer get workspaceId {
+    final $$WorkspacesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.workspaceId,
+      referencedTable: $db.workspaces,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WorkspacesTableFilterComposer(
+            $db: $db,
+            $table: $db.workspaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$WorkspaceInvitationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WorkspaceInvitationsTable> {
+  $$WorkspaceInvitationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get invitedEmail => $composableBuilder(
+    column: $table.invitedEmail,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tokenHash => $composableBuilder(
+    column: $table.tokenHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get expiresAt => $composableBuilder(
+    column: $table.expiresAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$WorkspacesTableOrderingComposer get workspaceId {
+    final $$WorkspacesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.workspaceId,
+      referencedTable: $db.workspaces,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WorkspacesTableOrderingComposer(
+            $db: $db,
+            $table: $db.workspaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$WorkspaceInvitationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WorkspaceInvitationsTable> {
+  $$WorkspaceInvitationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get invitedEmail => $composableBuilder(
+    column: $table.invitedEmail,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => column);
+
+  GeneratedColumn<String> get tokenHash =>
+      $composableBuilder(column: $table.tokenHash, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get expiresAt =>
+      $composableBuilder(column: $table.expiresAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$WorkspacesTableAnnotationComposer get workspaceId {
+    final $$WorkspacesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.workspaceId,
+      referencedTable: $db.workspaces,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WorkspacesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.workspaces,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$WorkspaceInvitationsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WorkspaceInvitationsTable,
+          WorkspaceInvitationRow,
+          $$WorkspaceInvitationsTableFilterComposer,
+          $$WorkspaceInvitationsTableOrderingComposer,
+          $$WorkspaceInvitationsTableAnnotationComposer,
+          $$WorkspaceInvitationsTableCreateCompanionBuilder,
+          $$WorkspaceInvitationsTableUpdateCompanionBuilder,
+          (WorkspaceInvitationRow, $$WorkspaceInvitationsTableReferences),
+          WorkspaceInvitationRow,
+          PrefetchHooks Function({bool workspaceId})
+        > {
+  $$WorkspaceInvitationsTableTableManager(
+    _$AppDatabase db,
+    $WorkspaceInvitationsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WorkspaceInvitationsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WorkspaceInvitationsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$WorkspaceInvitationsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> workspaceId = const Value.absent(),
+                Value<String> invitedEmail = const Value.absent(),
+                Value<String> role = const Value.absent(),
+                Value<String> tokenHash = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime> expiresAt = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WorkspaceInvitationsCompanion(
+                id: id,
+                workspaceId: workspaceId,
+                invitedEmail: invitedEmail,
+                role: role,
+                tokenHash: tokenHash,
+                status: status,
+                expiresAt: expiresAt,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String workspaceId,
+                required String invitedEmail,
+                required String role,
+                required String tokenHash,
+                Value<String> status = const Value.absent(),
+                required DateTime expiresAt,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => WorkspaceInvitationsCompanion.insert(
+                id: id,
+                workspaceId: workspaceId,
+                invitedEmail: invitedEmail,
+                role: role,
+                tokenHash: tokenHash,
+                status: status,
+                expiresAt: expiresAt,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$WorkspaceInvitationsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({workspaceId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (workspaceId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.workspaceId,
+                                referencedTable:
+                                    $$WorkspaceInvitationsTableReferences
+                                        ._workspaceIdTable(db),
+                                referencedColumn:
+                                    $$WorkspaceInvitationsTableReferences
+                                        ._workspaceIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$WorkspaceInvitationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WorkspaceInvitationsTable,
+      WorkspaceInvitationRow,
+      $$WorkspaceInvitationsTableFilterComposer,
+      $$WorkspaceInvitationsTableOrderingComposer,
+      $$WorkspaceInvitationsTableAnnotationComposer,
+      $$WorkspaceInvitationsTableCreateCompanionBuilder,
+      $$WorkspaceInvitationsTableUpdateCompanionBuilder,
+      (WorkspaceInvitationRow, $$WorkspaceInvitationsTableReferences),
+      WorkspaceInvitationRow,
+      PrefetchHooks Function({bool workspaceId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -44096,4 +47038,8 @@ class $AppDatabaseManager {
       $$DeviceRegistryTableTableManager(_db, _db.deviceRegistry);
   $$DocumentsTableTableManager get documents =>
       $$DocumentsTableTableManager(_db, _db.documents);
+  $$BackupRecordsTableTableManager get backupRecords =>
+      $$BackupRecordsTableTableManager(_db, _db.backupRecords);
+  $$WorkspaceInvitationsTableTableManager get workspaceInvitations =>
+      $$WorkspaceInvitationsTableTableManager(_db, _db.workspaceInvitations);
 }

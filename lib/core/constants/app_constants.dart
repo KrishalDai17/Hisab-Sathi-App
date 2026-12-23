@@ -6,7 +6,7 @@ abstract final class AppConstants {
 
   /// Current Drift schema version. Increment with explicit MigrationStrategy
   /// steps whenever columns, constraints, or tables change.
-  static const int databaseSchemaVersion = 3;
+  static const int databaseSchemaVersion = 4;
 
   /// Primary currency across Nepal workspaces.
   /// All financial figures are stored as integer paisa (1 NPR = 100 paisa).

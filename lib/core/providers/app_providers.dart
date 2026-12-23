@@ -16,6 +16,11 @@ import '../../features/business/data/drift_inventory_repository.dart';
 import '../../features/business/data/drift_invoice_and_payment_repository.dart';
 import '../../features/business/domain/business_models.dart';
 import '../../features/business/domain/business_repositories.dart';
+import '../../features/cloud_sync/data/backup_and_document_sync_service.dart';
+import '../../features/cloud_sync/data/cloud_auth_repository.dart';
+import '../../features/cloud_sync/data/cloud_sync_engine.dart';
+import '../../features/cloud_sync/data/supabase_gateway.dart';
+import '../../features/cloud_sync/domain/cloud_sync_models.dart';
 import '../../features/personal_finance/data/drift_account_repository.dart';
 import '../../features/personal_finance/data/drift_budget_repository.dart';
 import '../../features/personal_finance/data/drift_category_repository.dart';
@@ -398,3 +403,60 @@ final aiAssistantServiceProvider = Provider<AiAssistantService>(
     provider: ref.watch(aiProviderServiceProvider),
   ),
 );
+
+// ---------------------------------------------------------------------------
+// Phase 6: Cloud Backup, Supabase Auth & Multi-Device Synchronisation Providers
+// ---------------------------------------------------------------------------
+
+final supabaseConfigProvider = Provider<SupabaseConfig>(
+  (ref) => SupabaseConfig.fromEnvironment(),
+);
+
+final supabaseGatewayProvider = Provider<SupabaseGateway>(
+  (ref) => HttpSupabaseGateway(config: ref.watch(supabaseConfigProvider)),
+);
+
+final cloudAuthRepositoryProvider = Provider<CloudAuthRepository>(
+  (ref) => CloudAuthRepository(
+    database: ref.watch(appDatabaseProvider),
+    secretStore: ref.watch(secretStoreProvider),
+    gateway: ref.watch(supabaseGatewayProvider),
+  ),
+);
+
+final cloudSyncEngineProvider = Provider<CloudSyncEngine>((ref) {
+  final engine = CloudSyncEngine(
+    database: ref.watch(appDatabaseProvider),
+    authRepository: ref.watch(cloudAuthRepositoryProvider),
+    gateway: ref.watch(supabaseGatewayProvider),
+  );
+  ref.onDispose(engine.dispose);
+  return engine;
+});
+
+final backupAndDocumentSyncServiceProvider =
+    Provider<BackupAndDocumentSyncService>(
+  (ref) => BackupAndDocumentSyncService(
+    database: ref.watch(appDatabaseProvider),
+    authRepository: ref.watch(cloudAuthRepositoryProvider),
+    syncEngine: ref.watch(cloudSyncEngineProvider),
+    gateway: ref.watch(supabaseGatewayProvider),
+  ),
+);
+
+final cloudSessionProvider = FutureProvider<CloudSessionModel?>((ref) {
+  ref.watch(businessRefreshTickProvider);
+  return ref.watch(cloudAuthRepositoryProvider).getStoredSession();
+});
+
+final cloudDevicesProvider = FutureProvider<List<CloudDeviceModel>>((ref) {
+  ref.watch(businessRefreshTickProvider);
+  return ref.watch(cloudAuthRepositoryProvider).listRegisteredDevices();
+});
+
+final workspaceCloudSyncStatusProvider =
+    FutureProvider.family<CloudSyncStatusSnapshot, String>((ref, workspaceId) {
+  ref.watch(dashboardRefreshTickProvider);
+  ref.watch(businessRefreshTickProvider);
+  return ref.watch(cloudSyncEngineProvider).getWorkspaceStatus(workspaceId);
+});

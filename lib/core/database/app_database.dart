@@ -46,6 +46,8 @@ part 'app_database.g.dart';
     SyncMetadata,
     DeviceRegistry,
     Documents,
+    BackupRecords,
+    WorkspaceInvitations,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -131,6 +133,18 @@ class AppDatabase extends _$AppDatabase {
             await m.addColumn(payments, payments.paymentMethod);
             await m.addColumn(payments, payments.paymentCategory);
             await m.addColumn(payments, payments.transactionId);
+          }
+          if (from < 4) {
+            await m.addColumn(userProfiles, userProfiles.avatarUrl);
+            await m.addColumn(userProfiles, userProfiles.accountStatus);
+            await m.addColumn(userProfiles, userProfiles.lastLoginAt);
+            await m.addColumn(deviceRegistry, deviceRegistry.appVersion);
+            await m.addColumn(deviceRegistry, deviceRegistry.status);
+            await m.addColumn(deviceRegistry, deviceRegistry.lastSyncAt);
+            await m.addColumn(documents, documents.cloudStoragePath);
+            await m.addColumn(documents, documents.cloudUploadedAt);
+            await m.createTable(backupRecords);
+            await m.createTable(workspaceInvitations);
           }
           await _createIntegrityTriggers();
         },

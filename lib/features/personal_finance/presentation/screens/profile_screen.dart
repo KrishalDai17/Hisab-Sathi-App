@@ -5,6 +5,7 @@ import '../../../../core/providers/app_providers.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../cloud_sync/presentation/sync_and_cloud_screen.dart';
 import 'accounts_screen.dart';
 import 'budgets_screen.dart';
 import 'recurring_transactions_screen.dart';
@@ -86,6 +87,10 @@ class ProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final profileAsync = ref.watch(localUserProfileProvider);
     final activeWorkspace = ref.watch(activeWorkspaceProvider).valueOrNull;
+    final cloudSession = ref.watch(cloudSessionProvider).valueOrNull;
+    final syncStatus = activeWorkspace != null
+        ? ref.watch(workspaceCloudSyncStatusProvider(activeWorkspace.id)).valueOrNull
+        : null;
     final profile = profileAsync.valueOrNull;
 
     return SafeArea(
@@ -136,9 +141,13 @@ class ProfileScreen extends ConsumerWidget {
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: Text(
-                          '★ Local-First Workspace',
+                          cloudSession != null
+                              ? '☁ Cloud Verified • ${cloudSession.emailVerified ? "Email Verified" : "Verify Email"}'
+                              : '★ Local-First Workspace',
                           style: AppTypography.labelSmall.copyWith(
-                            color: AppColors.warningAmber,
+                            color: cloudSession != null
+                                ? AppColors.forestGreen
+                                : AppColors.warningAmber,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -216,6 +225,20 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                   const Divider(height: 1, color: AppColors.divider),
                   _MenuTile(
+                    icon: Icons.cloud_sync_outlined,
+                    title: 'Cloud Backup & Multi-Device Sync',
+                    subtitle: syncStatus?.userStatusBanner ??
+                        'Manage Supabase sync, restore, devices & export',
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => SyncAndCloudScreen(
+                          workspaceId: activeWorkspace?.id,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const Divider(height: 1, color: AppColors.divider),
+                  _MenuTile(
                     icon: Icons.lock_outline_rounded,
                     title: 'App Lock & Security',
                     subtitle: 'SQLCipher encrypted storage active',
@@ -234,8 +257,12 @@ class ProfileScreen extends ConsumerWidget {
                   foregroundColor: AppColors.expenseRed,
                   elevation: 0,
                 ),
-                onPressed: () => Navigator.of(context)
-                    .pushNamedAndRemoveUntil(AppRoutes.auth, (_) => false),
+                onPressed: () async {
+                  await ref.read(cloudAuthRepositoryProvider).logout();
+                  if (!context.mounted) return;
+                  Navigator.of(context)
+                      .pushNamedAndRemoveUntil(AppRoutes.auth, (_) => false);
+                },
                 child: const Text('Switch User / Logout'),
               ),
             ),

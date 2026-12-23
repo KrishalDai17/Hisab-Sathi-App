@@ -8,6 +8,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/npr_formatter.dart';
+import '../../../cloud_sync/presentation/sync_and_cloud_screen.dart';
 import '../../../personal_finance/domain/finance_models.dart';
 import '../../../workspace/domain/workspace_models.dart';
 import '../../domain/business_models.dart';
@@ -273,6 +274,13 @@ class _BusinessDashboardScreenState
                                   ),
                                 ],
                               ),
+                            ),
+                          ),
+                          IconButton(
+                            tooltip: 'Cloud Sync & Backup',
+                            icon: const Icon(Icons.cloud_sync_outlined),
+                            onPressed: () => _open(
+                              SyncAndCloudScreen(workspaceId: ws.id),
                             ),
                           ),
                           IconButton(

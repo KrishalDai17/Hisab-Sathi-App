@@ -921,6 +921,32 @@ void main() {
           debit_amount_paisa INTEGER NOT NULL DEFAULT 0,
           credit_amount_paisa INTEGER NOT NULL DEFAULT 0
         );
+        CREATE TABLE device_registry (
+          id TEXT PRIMARY KEY NOT NULL,
+          user_id TEXT NOT NULL,
+          device_name TEXT NOT NULL,
+          platform TEXT NOT NULL,
+          last_seen_at INTEGER NOT NULL,
+          created_at INTEGER NOT NULL,
+          updated_at INTEGER NOT NULL,
+          sync_status TEXT NOT NULL DEFAULT 'pending'
+        );
+        CREATE TABLE documents (
+          id TEXT PRIMARY KEY NOT NULL,
+          workspace_id TEXT NOT NULL,
+          linked_entity_type TEXT NOT NULL,
+          linked_entity_id TEXT NOT NULL,
+          file_name TEXT NOT NULL,
+          mime_type TEXT NOT NULL,
+          local_private_path TEXT NOT NULL,
+          sha256_checksum TEXT NOT NULL,
+          size_bytes INTEGER NOT NULL,
+          created_at INTEGER NOT NULL,
+          updated_at INTEGER NOT NULL,
+          revision INTEGER NOT NULL DEFAULT 1,
+          sync_status TEXT NOT NULL DEFAULT 'pending',
+          deleted_at INTEGER
+        );
       ''');
 
       raw.execute(
@@ -948,7 +974,10 @@ void main() {
 
       final versionCheck =
           await upgradedDb.customSelect('PRAGMA user_version').getSingle();
-      expect(versionCheck.data.values.first, 3);
+      expect(
+        versionCheck.data.values.first,
+        AppConstants.databaseSchemaVersion,
+      );
     });
   });
 
